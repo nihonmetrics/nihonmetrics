@@ -1,0 +1,115 @@
+{
+  "contract": "1.0.0",
+  "synthetic": true,
+  "dataset_id": "mock.demographics.counts",
+  "version": "2",
+  "domain": "demographics",
+  "previous_sha256": "5d391da49d16481433eb3572d616fdfd1d36defd3f3968947fd34c41fdea1c1a",
+  "catalog_sha256": "0a48deffcecd96388d9929d71650d7f8a787220bc50a77c859ce95e6c343985a",
+  "dependencies": {
+    "core": "1.0.0",
+    "catalog": "1.0.0",
+    "encoder": "pyarrow-25.0.1",
+    "transform": "mock-identity-v1",
+    "joins": [],
+    "datasets": []
+  },
+  "coverage": {
+    "grain": "annual",
+    "earliest": "1998",
+    "latest": "2002",
+    "gaps": {
+      "2000": "mock archive unavailable"
+    }
+  },
+  "revision_note": "Mock source revised the 1998 count",
+  "rights": {
+    "dataset_id": "mock.demographics.counts",
+    "version": "2",
+    "sources": {
+      "archive": {
+        "publisher": "Fictional publisher",
+        "table_id": "mock.demographics.counts",
+        "revision": "mock-2",
+        "source_url": "https://source.example.invalid/mock.demographics.counts/2",
+        "released": "2020-01-01",
+        "retrieved": "2020-02-01T00:00:00Z",
+        "snapshot_sha256": "d384f0d7aa52e4f76a128c557deea17edf7e030a6ba6c38d7f853b5f6f4ea62d",
+        "terms_url": "https://source.example.invalid/mock-terms",
+        "terms_revision": "mock-1",
+        "terms_sha256": "0fded803b3e4d656e08cb67ba642ad9f703c160ffed6f38abd50f3758b8758b5",
+        "license": "PDL-1.0",
+        "citation": "Fictional test source only: mock.demographics.counts 2",
+        "transformation": "Synthetic identity transform v1",
+        "route": "download",
+        "api_credit": null,
+        "coverage": "{\"earliest\":\"1998\",\"gaps\":{\"2000\":\"mock archive unavailable\"},\"grain\":\"annual\",\"latest\":\"2002\"}",
+        "gaps": "{\"2000\":\"mock archive unavailable\"}"
+      }
+    }
+  },
+  "raw": {
+    "archive": {
+      "snapshot": {
+        "path": "raw-snapshot.json",
+        "bytes": 271,
+        "sha256": "d384f0d7aa52e4f76a128c557deea17edf7e030a6ba6c38d7f853b5f6f4ea62d"
+      },
+      "terms": {
+        "path": "raw-terms.txt",
+        "bytes": 81,
+        "sha256": "0fded803b3e4d656e08cb67ba642ad9f703c160ffed6f38abd50f3758b8758b5"
+      }
+    }
+  },
+  "partitions": [
+    {
+      "start": "1998",
+      "end": "2000",
+      "artifacts": {
+        "csv.gz": {
+          "path": "data-1998_2000.csv.gz",
+          "bytes": 76,
+          "sha256": "91b8694f470795fbe2141c0862509b316d8ae6578fe0451ea2a29eddf5b87c1e",
+          "rows": 2,
+          "format": "csv",
+          "compression": "gzip",
+          "schema": "1.0.0"
+        },
+        "parquet": {
+          "path": "data-1998_2000.parquet",
+          "bytes": 1150,
+          "sha256": "d63d4dea77169b475368bf23ee83e9983615ade70562ba455771b62b933c9021",
+          "rows": 2,
+          "format": "parquet",
+          "compression": "zstd",
+          "schema": "1.0.0"
+        }
+      }
+    },
+    {
+      "start": "2001",
+      "end": "2002",
+      "artifacts": {
+        "csv.gz": {
+          "path": "data-2001_2002.csv.gz",
+          "bytes": 84,
+          "sha256": "8270638867de7238200e41bf2971837004e25d7a2244410beed22e6c0e51500c",
+          "rows": 2,
+          "format": "csv",
+          "compression": "gzip",
+          "schema": "1.0.0"
+        },
+        "parquet": {
+          "path": "data-2001_2002.parquet",
+          "bytes": 1162,
+          "sha256": "e70119f46ffbec69445a2f714fa6406b4d4941a4e320b32f91c5a3b8fa733817",
+          "rows": 2,
+          "format": "parquet",
+          "compression": "zstd",
+          "schema": "1.0.0"
+        }
+      }
+    }
+  ]
+}

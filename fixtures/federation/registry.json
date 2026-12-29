@@ -1,0 +1,319 @@
+{
+  "contract": "1.0.0",
+  "catalog": {
+    "version": "1.0.0",
+    "datasets": {
+      "mock.demographics.counts": {
+        "domain": "demographics",
+        "indicator_id": "mock.demographics.counts.count",
+        "grain": "annual",
+        "geography": "MOCK",
+        "fields": {
+          "period": {
+            "id": "mock.demographics.counts.period",
+            "type": "string",
+            "unit": "period",
+            "definition": "Calendar period",
+            "original_ja": "期間",
+            "original_field": "period",
+            "localized": {
+              "en": {
+                "label": "Period",
+                "description": "Invented test field; no real statistics.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ja": {
+                "label": "期間",
+                "description": "架空のテスト項目。実際の統計ではありません。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "zh": {
+                "label": "期间",
+                "description": "虚构测试字段，非真实统计。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ko": {
+                "label": "기간",
+                "description": "가상의 테스트 필드이며 실제 통계가 아닙니다.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              }
+            }
+          },
+          "geography": {
+            "id": "mock.demographics.counts.geography",
+            "type": "string",
+            "unit": "code",
+            "definition": "Fictional geography",
+            "original_ja": "地域",
+            "original_field": "geography",
+            "localized": {
+              "en": {
+                "label": "Geography",
+                "description": "Invented test field; no real statistics.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ja": {
+                "label": "地域",
+                "description": "架空のテスト項目。実際の統計ではありません。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "zh": {
+                "label": "地区",
+                "description": "虚构测试字段，非真实统计。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ko": {
+                "label": "지역",
+                "description": "가상의 테스트 필드이며 실제 통계가 아닙니다.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              }
+            }
+          },
+          "value": {
+            "id": "mock.demographics.counts.value",
+            "type": "int64",
+            "unit": "count",
+            "definition": "Invented count",
+            "original_ja": "件数",
+            "original_field": "value",
+            "localized": {
+              "en": {
+                "label": "Count",
+                "description": "Invented test field; no real statistics.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ja": {
+                "label": "件数",
+                "description": "架空のテスト項目。実際の統計ではありません。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "zh": {
+                "label": "计数",
+                "description": "虚构测试字段，非真实统计。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ko": {
+                "label": "건수",
+                "description": "가상의 테스트 필드이며 실제 통계가 아닙니다.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              }
+            }
+          },
+          "state": {
+            "id": "mock.demographics.counts.state",
+            "type": "string",
+            "unit": "code",
+            "definition": "Missingness status",
+            "original_ja": "観測状態",
+            "original_field": "state",
+            "localized": {
+              "en": {
+                "label": "Observation status",
+                "description": "Invented test field; no real statistics.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ja": {
+                "label": "観測状態",
+                "description": "架空のテスト項目。実際の統計ではありません。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "zh": {
+                "label": "观测状态",
+                "description": "虚构测试字段，非真实统计。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ko": {
+                "label": "관측 상태",
+                "description": "가상의 테스트 필드이며 실제 통계가 아닙니다.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              }
+            }
+          }
+        }
+      },
+      "mock.economy.counts": {
+        "domain": "economy",
+        "indicator_id": "mock.economy.counts.count",
+        "grain": "monthly",
+        "geography": "MOCK",
+        "fields": {
+          "period": {
+            "id": "mock.economy.counts.period",
+            "type": "string",
+            "unit": "period",
+            "definition": "Calendar period",
+            "original_ja": "期間",
+            "original_field": "period",
+            "localized": {
+              "en": {
+                "label": "Period",
+                "description": "Invented test field; no real statistics.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ja": {
+                "label": "期間",
+                "description": "架空のテスト項目。実際の統計ではありません。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "zh": {
+                "label": "期间",
+                "description": "虚构测试字段，非真实统计。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ko": {
+                "label": "기간",
+                "description": "가상의 테스트 필드이며 실제 통계가 아닙니다.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              }
+            }
+          },
+          "geography": {
+            "id": "mock.economy.counts.geography",
+            "type": "string",
+            "unit": "code",
+            "definition": "Fictional geography",
+            "original_ja": "地域",
+            "original_field": "geography",
+            "localized": {
+              "en": {
+                "label": "Geography",
+                "description": "Invented test field; no real statistics.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ja": {
+                "label": "地域",
+                "description": "架空のテスト項目。実際の統計ではありません。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "zh": {
+                "label": "地区",
+                "description": "虚构测试字段，非真实统计。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ko": {
+                "label": "지역",
+                "description": "가상의 테스트 필드이며 실제 통계가 아닙니다.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              }
+            }
+          },
+          "value": {
+            "id": "mock.economy.counts.value",
+            "type": "int64",
+            "unit": "count",
+            "definition": "Invented count",
+            "original_ja": "件数",
+            "original_field": "value",
+            "localized": {
+              "en": {
+                "label": "Count",
+                "description": "Invented test field; no real statistics.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ja": {
+                "label": "件数",
+                "description": "架空のテスト項目。実際の統計ではありません。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "zh": {
+                "label": "计数",
+                "description": "虚构测试字段，非真实统计。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ko": {
+                "label": "건수",
+                "description": "가상의 테스트 필드이며 실제 통계가 아닙니다.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              }
+            }
+          },
+          "state": {
+            "id": "mock.economy.counts.state",
+            "type": "string",
+            "unit": "code",
+            "definition": "Missingness status",
+            "original_ja": "観測状態",
+            "original_field": "state",
+            "localized": {
+              "en": {
+                "label": "Observation status",
+                "description": "Invented test field; no real statistics.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ja": {
+                "label": "観測状態",
+                "description": "架空のテスト項目。実際の統計ではありません。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "zh": {
+                "label": "观测状态",
+                "description": "虚构测试字段，非真实统计。",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              },
+              "ko": {
+                "label": "관측 상태",
+                "description": "가상의 테스트 필드이며 실제 통계가 아닙니다.",
+                "translation_provenance": "Synthetic fixture draft v1",
+                "human_review": false
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "releases": [
+    {
+      "dataset_id": "mock.demographics.counts",
+      "version": "1",
+      "base_uri": "https://demographics.example.invalid/releases/1/",
+      "manifest_sha256": "5d391da49d16481433eb3572d616fdfd1d36defd3f3968947fd34c41fdea1c1a",
+      "previous_sha256": null
+    },
+    {
+      "dataset_id": "mock.demographics.counts",
+      "version": "2",
+      "base_uri": "https://demographics.example.invalid/releases/2/",
+      "manifest_sha256": "f04f0cb7bac7774318a9f3cb80997ec0bf0141bcfe86b37cb861f4aa9bab73f3",
+      "previous_sha256": "5d391da49d16481433eb3572d616fdfd1d36defd3f3968947fd34c41fdea1c1a"
+    },
+    {
+      "dataset_id": "mock.economy.counts",
+      "version": "1",
+      "base_uri": "https://economy.example.invalid/releases/1/",
+      "manifest_sha256": "515a1ebd5c08fe6bfca4c88b84dd2e8d463603f91f0e14cbba13e6f36dc98de8",
+      "previous_sha256": null
+    }
+  ]
+}

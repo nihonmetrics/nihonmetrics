@@ -3,7 +3,7 @@
 Independent, concept-stage public statistics workspace. Goal: make official Japanese aggregate data discoverable, reproducible, understandable in English, Japanese, Chinese and Korean. No government affiliation. Current demo uses **synthetic invented values only**; no official dataset is ingested or claimed.
 
 ## Start locally
-Run `python3 -m unittest discover -s tests`, `python3 -m nihonmetrics.validate`, then `python3 -m http.server 8000 --directory web` and open http://localhost:8000. Python standard library only; no paid service, API token or network access required.
+Install the pinned test dependency with `python3 -m pip install -r requirements.txt` on Python 3.12. Run `python3 -m unittest discover -s tests`, `python3 -m nihonmetrics.validate`, then `python3 -m http.server 8000 --directory web` and open http://localhost:8000. The original demo uses the standard library; the federation tests use pinned PyArrow; no paid service, API token or network access required.
 
 Read [roadmap](docs/ROADMAP.md), [source and license register](docs/SOURCES.md), [semantic layer](docs/SEMANTICS.md), [data ethics](docs/ETHICS.md) and [contribution guide](CONTRIBUTING.md). The published site is separate: https://github.com/nihonmetrics/nihonmetrics.github.io.
 
@@ -15,3 +15,7 @@ See [NOTICE](NOTICE) and the [review checklist and official terms](docs/RIGHTS.m
 Run `python3 -m nihonmetrics.validate --rights request.json` for a rights preflight.
 All real requests currently fail closed. The default command validates only the
 pinned demo. Neither command publishes data.
+
+## Federated releases
+
+[ADR 007 and manifest contract](docs/FEDERATION.md) describes the synthetic-only registry. Run `python3 -m tests.federation_fixture` to verify three pinned releases, including the compressed artifact encodings. No network acquisition or publication.

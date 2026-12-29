@@ -6,7 +6,7 @@ M0: establish public-data-only governance, schema, synthetic fixture, static dem
 
 Core owns shared validation, [rights review](RIGHTS.md) and the semantic catalog.
 Each future domain repository owns independently versioned aggregate releases.
-Before real ingestion, #7 must establish and test the portable manifest and
-domain repository plan. Separate authorization is required for provisioning.
+[#7](FEDERATION.md) defines and tests the portable synthetic manifest and domain plan.
+[#16](https://github.com/nihonmetrics/nihonmetrics/issues/16) tracks deferred real acquisition and scoped provisioning after source and semantic approval.
 Use synthetic inputs until then. One site must resolve charts, citations and
 downloads from the same exact release and verify its checksums.
