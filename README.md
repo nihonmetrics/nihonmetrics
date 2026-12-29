@@ -28,3 +28,11 @@ for metadata validation and `python3 -m tests.semantic_fixture` for the
 synthetic end-to-end bound release verifier. Official publication is disabled.
 
 Population/aging metadata: [four source candidates and research gate](docs/POPULATION-SOURCES.md) (no official data acquired or approved).
+
+## Observation normalization
+
+[ADR 008](docs/OBSERVATIONS.md) defines synthetic-only deterministic staging,
+exact typed values, original identifiers, explicit period/series inventory,
+lineage, revision and compressed round trips. Run
+`python3 -m tests.observations_fixture` for three independent staging
+batches and three exact #7 release bindings. No acquisition or publication.

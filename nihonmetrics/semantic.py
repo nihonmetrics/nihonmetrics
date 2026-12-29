@@ -11,10 +11,14 @@ from jsonschema import Draft202012Validator, FormatChecker
 from .rights import require
 
 VERSION = "2.0.0"
+STAGING_VERSION = "2.1.0"
 BINDING_PROFILE = "1.0.0"
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schema/semantic-registry-v2.schema.json"
 SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+STAGING_VALIDATOR = Draft202012Validator(
+    json.loads(SCHEMA_PATH.with_name("semantic-registry-v2.1.schema.json").read_text(encoding="utf-8")),
+    format_checker=FormatChecker())
 STATES = ["observed", "missing", "unknown", "suppressed", "not_available", "not_applicable"]
 # Core-controlled review inventories. No verified translations or comparisons yet.
 TRANSLATION_REVIEWS = {}
@@ -67,6 +71,14 @@ def date_today():
 def period_index(period, time):
     require(isinstance(period, str), "Invalid period type")
     grain = time["grain"]
+    if grain == "irregular":
+        pieces = period.split("/")
+        require(len(pieces) == (1 if time["period_basis"] == "point" else 2)
+                and all(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", p) for p in pieces),
+                "Invalid explicit irregular period")
+        dates = [date.fromisoformat(p).toordinal() for p in pieces]
+        require(dates[0] <= dates[-1], "Reversed irregular interval")
+        return dates[0], dates[-1]
     if grain == "annual":
         require(re.fullmatch(r"[0-9]{4}", period) and 1 <= int(period) <= 9999, "Invalid annual period")
         return int(period)
@@ -197,12 +209,15 @@ def meaning(entry):
 
 
 def validate_registry(registry, previous=None):
-    errors = sorted(VALIDATOR.iter_errors(registry), key=lambda e: str(list(e.absolute_path)))
+    validator = STAGING_VALIDATOR if isinstance(registry, dict) and registry.get("schema_version") == STAGING_VERSION else VALIDATOR
+    errors = sorted(validator.iter_errors(registry), key=lambda e: str(list(e.absolute_path)))
     require(not errors, "Semantic schema mismatch: "+(errors[0].message if errors else ""))
     entries, bindings = {}, {}
     all_ids, source_history, source_identity = {}, {}, {}
     for entry in registry["entries"]:
         validate_entry(entry)
+        require(registry["schema_version"] != STAGING_VERSION or entry["classification"] == "synthetic",
+                "v2.1 is synthetic staging only")
         dataset, version = entry["dataset_id"], entry["semantic_version"]
         key = (dataset, version)
         require(key not in entries, "Duplicate semantic version")
@@ -239,6 +254,8 @@ def validate_registry(registry, previous=None):
         require(entry["classification"] == "synthetic", "Official release bindings are not enabled")
         bindings[key] = item
     if previous is not None:
+        require(previous["schema_version"] == registry["schema_version"],
+                "Registry schema migration requires explicit separate registry")
         old_entries, old_bindings = validate_registry(previous)
         require(all(entries.get(k) == v for k,v in old_entries.items()), "Immutable semantic history changed")
         require(all(bindings.get(k) == v for k,v in old_bindings.items()), "Immutable release binding changed")
@@ -246,7 +263,7 @@ def validate_registry(registry, previous=None):
 
 
 def validate_observations(entry, rows):
-    """Check shape and meaning of normalized rows; full historical QA remains #8."""
+    """Check canonical row shape and meaning; observations.py adds inventory/lineage QA."""
     require(entry["classification"] == "synthetic", "Official observation validation not enabled")
     fields = {f["id"]: f for f in entry["fields"]}
     names = {f["name"] for f in fields.values()}

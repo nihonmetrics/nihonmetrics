@@ -21,3 +21,7 @@ jobs:
       - run: python3 -m nihonmetrics.validate --semantic fixtures/semantic/registry-v2.json
       - run: python3 -m tests.semantic_fixture
       - run: python3 -m nihonmetrics.validate --source-candidates sources/population
+      - run: python3 -m nihonmetrics.validate --observations fixtures/observations/annual-registry.json fixtures/observations/annual-mapping.json fixtures/observations/annual-raw.json
+      - run: python3 -m nihonmetrics.validate --observations fixtures/observations/survey-registry.json fixtures/observations/survey-mapping.json fixtures/observations/survey-raw.json
+      - run: python3 -m nihonmetrics.validate --observations fixtures/observations/interval-registry.json fixtures/observations/interval-mapping.json fixtures/observations/interval-raw.json
+      - run: python3 -m tests.observations_fixture
