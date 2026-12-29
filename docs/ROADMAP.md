@@ -10,3 +10,8 @@ Each future domain repository owns independently versioned aggregate releases.
 [#16](https://github.com/nihonmetrics/nihonmetrics/issues/16) tracks deferred real acquisition and scoped provisioning after source and semantic approval.
 Use synthetic inputs until then. One site must resolve charts, citations and
 downloads from the same exact release and verify its checksums.
+
+The [shared semantic registry v2 and release binding profile](SEMANTIC-REGISTRY.md)
+establish canonical metadata and evidence checks (#9). #10 owns human
+localization review operations, #11 comparison/join review and execution,
+and #16 real acquisition after source-specific rights and scope approval.

@@ -332,3 +332,76 @@ def resolve(registry, dataset, revision, reader):
     records = check_registry(registry)
     require((dataset, revision) in records, "Unknown release selection")
     return validate_release(registry, records[(dataset, revision)], reader)
+
+
+@dataclass(frozen=True)
+class SemanticRelease:
+    """Semantically bound synthetic release; never an official publication."""
+    release: VerifiedRelease
+    semantic_version: str
+    semantic_sha256: str
+    synthetic: bool = True
+
+
+def resolve_semantic(registry, semantic_registry, dataset, revision, reader):
+    """Semantic binding profile 1.0 wraps immutable v1 release manifests.
+
+    Both registries must be trusted core inputs. Sidecar pins preserve the
+    original manifest bytes and prevent silent semantic substitution.
+    """
+    from . import semantic as s
+
+    entries, bindings = s.validate_registry(semantic_registry)
+    records = check_registry(registry)
+    require(set(bindings) == set(records) and all(
+            bindings[k]["manifest_sha256"] == v["manifest_sha256"] for k,v in records.items()),
+            "Incomplete or mismatched semantic release inventory")
+    key = dataset, revision
+    record, binding = records.get(key), bindings.get(key)
+    require(record and binding and record["manifest_sha256"] == binding["manifest_sha256"],
+            "Missing or mismatched semantic release binding")
+    entry = entries[(dataset, binding["semantic_version"])]
+    spec = registry["catalog"]["datasets"][dataset]
+    require(entry["classification"] == "synthetic" and entry["domain"] == spec["domain"],
+            "Official or mismatched semantic release prohibited")
+    url = record["base_uri"] + "manifest.json"
+    manifest_bytes = reader(url)
+    require(digest(manifest_bytes) == record["manifest_sha256"], "Manifest checksum mismatch")
+    # Reuse exactly the pinned bytes for the original validator.
+    verified = validate_release(registry, record, lambda u: manifest_bytes if u == url else reader(u))
+    manifest = parse(manifest_bytes)
+    coverage = manifest["coverage"]
+    require(entry["time"]["grain"] == spec["grain"] and entry["time"]["calendar"] == "gregorian"
+            and entry["geography"] == {"system":"mock.geo","version":"1","level":"other","codes":[spec["geography"]]}
+            and entry["coverage"] == {"earliest":coverage["earliest"], "latest":coverage["latest"],
+                "gaps":[{"period":p,"geography":spec["geography"],"reason":r}
+                        for p,r in sorted(coverage["gaps"].items())], "breaks":[]},
+            "Semantic coverage, geography or time mismatch")
+    fmap = {f["name"]:f for f in entry["fields"]}
+    require(set(fmap) == set(COLUMNS) and len(entry["indicators"]) == 1, "Unsupported v1 semantic field profile")
+    require(entry["row_grain"] == [fmap["period"]["id"],fmap["geography"]["id"]], "Incompatible v1 grain")
+    for name, role, dtype, units in (
+        ("period","period","string",{"period"}), ("geography","geography","string",{"code"}),
+        ("value","value","integer",s.COUNTS), ("state","state","string",{"code"}),
+    ):
+        field = fmap[name]
+        legacy_unit = "count" if role == "value" else "period" if role == "period" else "code"
+        require(spec["fields"][name]["unit"] == legacy_unit
+                and field["id"] == spec["fields"][name]["id"] and field["role"] == role
+                and field["datatype"] == dtype and field["unit"] in units, "Incompatible physical/semantic field")
+    indicator = entry["indicators"][0]
+    require(indicator["id"] == spec["indicator_id"] and indicator["measure"]["kind"] == "count",
+            "Incompatible v1 indicator/measure")
+    scopes = manifest["rights"]["sources"]
+    require({source["id"] for source in entry["sources"]} == set(scopes), "Semantic source inventory mismatch")
+    for source in entry["sources"]:
+        scope = scopes[source["id"]]
+        require(all(source[k] == scope[k] for k in ("publisher","table_id","source_url","revision",
+                    "released","retrieved","snapshot_sha256")) and source["rights_scope_sha256"] == s.digest(scope),
+                "Semantic source or rights scope mismatch")
+    for name, field in fmap.items():
+        require(field["source_columns"] == [{"source_id":next(iter(scopes)),
+                    "original_field":spec["fields"][name]["original_field"],
+                    "label_ja":spec["fields"][name]["original_ja"]}], "Semantic source column mismatch")
+    s.validate_observations(entry, [dict(zip(COLUMNS,row)) for row in verified.rows])
+    return SemanticRelease(verified, binding["semantic_version"], binding["semantic_sha256"])
