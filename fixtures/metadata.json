@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_id": "synthetic.demo",
+  "revision": "1",
+  "synthetic": true,
+  "indicator_id": "synthetic.demo.count",
+  "field_id": "value",
+  "unit": "count",
+  "datatype": "integer",
+  "meaning": "Illustrative example count",
+  "definition": "Invented whole-number count used to demonstrate schema and chart rendering; not factual",
+  "source": {
+    "publisher": "NihonMetrics prototype",
+    "original_ja_label": "例示用件数",
+    "original_field": "synthetic_value",
+    "reference": "fixtures/demo.csv",
+    "accessed_at": null,
+    "license_status": "synthetic-only"
+  },
+  "geography": {
+    "level": "fictional",
+    "code_system": "demo",
+    "code": "DEMO"
+  },
+  "time": {
+    "grain": "example_period",
+    "calendar": "synthetic"
+  },
+  "grain": [
+    "indicator_id",
+    "geography",
+    "period"
+  ],
+  "missingness": {
+    "codes": [
+      "not_available",
+      "suppressed",
+      "not_applicable"
+    ],
+    "zero_is_missing": false
+  },
+  "revisions": {
+    "policy": "Immutable version, retain previous releases",
+    "source_version": "synthetic-v1"
+  },
+  "localized": {
+    "en": {
+      "label": "Illustrative count",
+      "description": "Invented example count; not a statistic.",
+      "translation_provenance": "Original prototype draft, not official translation",
+      "human_review": false
+    },
+    "ja": {
+      "label": "例示用件数",
+      "description": "架空の例示用件数であり、統計値ではありません。",
+      "translation_provenance": "Original prototype draft, not official translation",
+      "human_review": false
+    },
+    "zh": {
+      "label": "示例计数",
+      "description": "虚构示例计数，并非统计数据。",
+      "translation_provenance": "Original prototype draft, not official translation",
+      "human_review": false
+    },
+    "ko": {
+      "label": "예시 건수",
+      "description": "가상의 예시 건수이며 통계가 아닙니다.",
+      "translation_provenance": "Original prototype draft, not official translation",
+      "human_review": false
+    }
+  },
+  "comparability": {
+    "comparable_joins": [],
+    "unsupported_joins": [
+      "all joins to official or real-world datasets"
+    ],
+    "review_status": "draft"
+  }
+}
