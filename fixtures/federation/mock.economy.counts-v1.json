@@ -1,0 +1,91 @@
+{
+  "contract": "1.0.0",
+  "synthetic": true,
+  "dataset_id": "mock.economy.counts",
+  "version": "1",
+  "domain": "economy",
+  "previous_sha256": null,
+  "catalog_sha256": "c380251c9388678172e7182d3a7111038e5c7773097040a2a8005ab6bd268392",
+  "dependencies": {
+    "core": "1.0.0",
+    "catalog": "1.0.0",
+    "encoder": "pyarrow-25.0.1",
+    "transform": "mock-identity-v1",
+    "joins": [],
+    "datasets": []
+  },
+  "coverage": {
+    "grain": "monthly",
+    "earliest": "2000-11",
+    "latest": "2001-02",
+    "gaps": {
+      "2000-12": "mock archive unavailable"
+    }
+  },
+  "revision_note": "Initial invented monthly archive",
+  "rights": {
+    "dataset_id": "mock.economy.counts",
+    "version": "1",
+    "sources": {
+      "archive": {
+        "publisher": "Fictional publisher",
+        "table_id": "mock.economy.counts",
+        "revision": "mock-1",
+        "source_url": "https://source.example.invalid/mock.economy.counts/1",
+        "released": "2020-01-01",
+        "retrieved": "2020-02-01T00:00:00Z",
+        "snapshot_sha256": "f47ab88ce45500d64ec44ebbc8436aa85fde61a5f214279df9df8bd9201e3dc5",
+        "terms_url": "https://source.example.invalid/mock-terms",
+        "terms_revision": "mock-1",
+        "terms_sha256": "0fded803b3e4d656e08cb67ba642ad9f703c160ffed6f38abd50f3758b8758b5",
+        "license": "PDL-1.0",
+        "citation": "Fictional test source only: mock.economy.counts 1",
+        "transformation": "Synthetic identity transform v1",
+        "route": "download",
+        "api_credit": null,
+        "coverage": "{\"earliest\":\"2000-11\",\"gaps\":{\"2000-12\":\"mock archive unavailable\"},\"grain\":\"monthly\",\"latest\":\"2001-02\"}",
+        "gaps": "{\"2000-12\":\"mock archive unavailable\"}"
+      }
+    }
+  },
+  "raw": {
+    "archive": {
+      "snapshot": {
+        "path": "raw-snapshot.json",
+        "bytes": 217,
+        "sha256": "f47ab88ce45500d64ec44ebbc8436aa85fde61a5f214279df9df8bd9201e3dc5"
+      },
+      "terms": {
+        "path": "raw-terms.txt",
+        "bytes": 81,
+        "sha256": "0fded803b3e4d656e08cb67ba642ad9f703c160ffed6f38abd50f3758b8758b5"
+      }
+    }
+  },
+  "partitions": [
+    {
+      "start": "2000-11",
+      "end": "2001-02",
+      "artifacts": {
+        "csv.gz": {
+          "path": "data-2000-11_2001-02.csv.gz",
+          "bytes": 99,
+          "sha256": "143da523bbe75780a3e421696ce73b8032737e182fc18338c60d08956a8e77c6",
+          "rows": 3,
+          "format": "csv",
+          "compression": "gzip",
+          "schema": "1.0.0"
+        },
+        "parquet": {
+          "path": "data-2000-11_2001-02.parquet",
+          "bytes": 1204,
+          "sha256": "b11c0b4220a69cf4ae7ac108c1d5921d8b6ee2edd99f0da0f72da1cbe24b5bb1",
+          "rows": 3,
+          "format": "parquet",
+          "compression": "zstd",
+          "schema": "1.0.0"
+        }
+      }
+    }
+  ]
+}
