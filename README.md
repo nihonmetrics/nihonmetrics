@@ -7,4 +7,4 @@ Run `python3 -m unittest discover -s tests`, `python3 -m nihonmetrics.validate`,
 
 Read [roadmap](docs/ROADMAP.md), [source and license register](docs/SOURCES.md), [semantic layer](docs/SEMANTICS.md), [data ethics](docs/ETHICS.md) and [contribution guide](CONTRIBUTING.md). The published site is separate: https://github.com/nihonmetrics/nihonmetrics.github.io.
 
-Original-code licensing decision pending confirmation; no blanket grant for datasets, branding, or third-party content. Any later code license is separate from each dataset's verified terms.
+Original project software is licensed under [Apache License 2.0](LICENSE). Data, third-party content and branding are excluded from this blanket software grant; each official dataset's terms and attribution must be reviewed and recorded separately.
