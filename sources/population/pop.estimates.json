@@ -1,0 +1,985 @@
+{
+  "candidate_schema": "1.0.0",
+  "legacy_id": "pop.estimates",
+  "dataset_id": "demographics.estimates",
+  "publisher": "Statistics Bureau, Ministry of Internal Affairs and Communications",
+  "reviewed_metadata_on": "2026-12-29",
+  "status": "pending_rights_quality_acquisition",
+  "acquisition": {
+    "issue": 16,
+    "payload_acquired": false,
+    "publication_allowed": false,
+    "domain_repo": "demographics (proposed only; not provisioned)",
+    "snapshot_sha256": null,
+    "retrieved": null
+  },
+  "evidence": {
+    "tables": [
+      {
+        "id": "0003448237",
+        "kind": "db",
+        "number": "010",
+        "title_ja": "都道府県，年齢（5歳階級），男女別人口－総人口，日本人人口",
+        "url": "https://www.e-stat.go.jp/dbview?sid=0003448237",
+        "published_jst": "2025-04-14T14:00:00+09:00",
+        "axis": {
+          "observed_periods": [
+            "2020",
+            "2021",
+            "2022",
+            "2023",
+            "2024"
+          ],
+          "earliest": "2020",
+          "latest": "2024",
+          "declared_range": null,
+          "gaps": [],
+          "revision_variants": []
+        },
+        "dimensions_ja": [
+          "表章項目",
+          "男女別",
+          "年齢5歳階級",
+          "人口",
+          "全国・都道府県",
+          "時間軸（年月日現在）"
+        ],
+        "measures_ja": [
+          "人口"
+        ],
+        "geography": [
+          "national",
+          "prefecture"
+        ],
+        "population_scope": "Total population and Japanese population are distinct scopes; estimates based on 2020 census.",
+        "period_grain": "October 1 point",
+        "frequency": "annual",
+        "notes": [
+          "48 geography labels; age total plus five-year classes through 85+. Annual reference date Oct 1.",
+          "Agency 2024 report expresses counts in thousands of persons; exact DB unit per cell and rounding must be checked before scaling."
+        ]
+      },
+      {
+        "id": "0003448228",
+        "kind": "db",
+        "number": "001",
+        "title_ja": "年齢（各歳），男女別人口及び人口性比－総人口，日本人人口",
+        "url": "https://www.e-stat.go.jp/dbview?sid=0003448228",
+        "published_jst": "2025-04-14T14:00:00+09:00",
+        "axis": {
+          "observed_periods": [
+            "2020",
+            "2021",
+            "2022",
+            "2023",
+            "2024"
+          ],
+          "earliest": "2020",
+          "latest": "2024",
+          "declared_range": null,
+          "gaps": [],
+          "revision_variants": []
+        },
+        "dimensions_ja": [
+          "男女別・性比",
+          "人口",
+          "年齢各歳",
+          "全国",
+          "時間軸（年月日現在）"
+        ],
+        "measures_ja": [
+          "人口性比"
+        ],
+        "geography": [
+          "national"
+        ],
+        "population_scope": "Total population and Japanese population; 2020 census base.",
+        "period_grain": "October 1 point",
+        "frequency": "annual",
+        "notes": [
+          "Single-year age, sex and sex ratio; exclude ratio from count-only draft."
+        ]
+      },
+      {
+        "id": "000040526975",
+        "kind": "file",
+        "number": "2",
+        "title_ja": "都道府県、年齢（5歳階級）、男女別人口－総人口、日本人人口(2025年10月1日現在)",
+        "url": "https://www.e-stat.go.jp/stat-search/files?cycle=7&layout=dataset&stat_infid=000040526975&tclass1=000001011679&tclass2val=0&toukei=00200524&toukei_kind=6&tstat=000000090001",
+        "published_jst": "2026-11-20T14:00:00+09:00",
+        "axis": {
+          "observed_periods": [
+            "2025"
+          ],
+          "earliest": "2025",
+          "latest": "2025",
+          "declared_range": null,
+          "gaps": [],
+          "revision_variants": []
+        },
+        "dimensions_ja": [],
+        "measures_ja": [],
+        "geography": [
+          "national",
+          "prefecture"
+        ],
+        "population_scope": "Total and Japanese population; 2025 census base.",
+        "period_grain": "October 1 point",
+        "frequency": "annual",
+        "notes": [
+          "Excel catalog metadata only; reference year observed, exact workbook dimensions, units, geography codes and cells not inspected. November 2026 rebasing traces back to Oct 2025."
+        ]
+      },
+      {
+        "id": "000000090264",
+        "kind": "file",
+        "number": "4",
+        "title_ja": "年齢（各歳），男女別人口（各年10月1日現在）－総人口（大正9年～平成12年）",
+        "url": "https://www.e-stat.go.jp/stat-search/files?cycle=0&layout=datalist&stat_infid=000000090264&tclass1=000000090004&tclass2=000000090005&tclass3val=0&toukei=00200524&tstat=000000090001",
+        "published_jst": "2008-01-11T15:29:00+09:00",
+        "axis": {
+          "observed_periods": [],
+          "earliest": null,
+          "latest": null,
+          "declared_range": [
+            "1920",
+            "2000"
+          ],
+          "gaps": [],
+          "revision_variants": []
+        },
+        "dimensions_ja": [],
+        "measures_ja": [],
+        "geography": [
+          "national"
+        ],
+        "population_scope": "Total population; archive title only.",
+        "period_grain": "October 1 point",
+        "frequency": "annual",
+        "notes": [
+          "Declared 1920–2000 in title; annual estimates began 1921. Exact year list, historical gaps, geography and units require file inventory. Do not infer 81 observations.",
+          "Archive also has long-run 2000–2020 and intercensal adjustments on Bureau index."
+        ]
+      }
+    ],
+    "primary_sources": [
+      {
+        "url": "https://www.stat.go.jp/english/data/jinsui/1.html",
+        "language": "en",
+        "description": "English estimation scope, reference dates, original/rebased series and 2025 base effective Nov 2026."
+      },
+      {
+        "url": "https://www.stat.go.jp/data/jinsui/1.htm",
+        "language": "ja",
+        "description": "Japanese estimation methods and revisions."
+      },
+      {
+        "url": "https://www.stat.go.jp/data/jinsui/2.htm",
+        "language": "ja",
+        "description": "Archive index 1920–2000, 2000–2020 and intercensal corrections."
+      },
+      {
+        "url": "https://www.stat.go.jp/data/jinsui/2024np/pdf/2024np.pdf",
+        "language": "ja",
+        "description": "2024 annual report uses thousands of persons; verify actual DB scaling."
+      },
+      {
+        "url": "https://data.e-stat.go.jp/lodw/index.php/provdata/lodRegion",
+        "language": "ja",
+        "description": "Standard area-code system established April 1970; administrative boundary history from that date, not table-specific code proof."
+      },
+      {
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000007916805",
+        "language": "ja",
+        "description": "Official prefecture code reference lists 01 Hokkaido, 13 Tokyo, 47 Okinawa; all 01–47, not a mapping to exact selected DB class codes."
+      }
+    ],
+    "observed_bounds": [
+      "2020",
+      "2025"
+    ],
+    "coverage_limitations": "2020–2024 observed DB labels; 2025 file reference year observed only. 1920–2000 archive title not verified annual axis.",
+    "archive_inventory_pending": "Enumerate annual 1920–2000, 2000–2020 and corrected series; determine exact gaps and overlapping revisions, preserve monthly separately. Latest monthly not the same product.",
+    "geography": {
+      "allowed_levels": [
+        "national",
+        "prefecture"
+      ],
+      "code_system": "e-Stat standard area codes",
+      "code_reference": "https://data.e-stat.go.jp/lodw/index.php/provdata/lodRegion",
+      "system_since": "1970-04",
+      "source_codes": null,
+      "mapping_status": "pending_exact_source_codes_and_boundary_version",
+      "notes": "Prefecture codes are strings; standard 01–47 prefixes are not proof of exact source codes. Preserve leading zeros, never infer geography from position. National aggregate is not a prefecture. Restrict municipality variants. Official reference codes: 01 北海道, 13 東京都, 47 沖縄県; no national code asserted."
+    },
+    "rights": {
+      "status": "pending_exact_scope_review",
+      "publisher_policy_url": "https://www.stat.go.jp/info/riyou.html",
+      "publisher_policy": "PDL-1.0",
+      "publisher_policy_revision": "2025-03-07",
+      "pdl_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+      "pdl_revision": "2024-07-05",
+      "portal_url": "https://www.e-stat.go.jp/terms-of-use",
+      "portal_policy": "e-Stat-GJSTU-2.0",
+      "portal_policy_revision": "2016-01-29",
+      "api_terms_url": "https://www.e-stat.go.jp/api/terms-of-use",
+      "api_terms_revision": null,
+      "api_credit_url": "https://www.e-stat.go.jp/api/api-info/credit/",
+      "api_credit_ja": "このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。",
+      "exceptions_url": "https://www.stat.go.jp/info/riyou.html",
+      "exceptions_status": "not_cleared",
+      "exact_table_notes": "Bureau exceptions appendix and e-Stat conditions apply; 2025 and archive Excel workbooks not inspected. Census base and input Vital Statistics do not grant rights over every underlying contribution. Bureau appendix identifies logos/characters and third-party photos/maps/images; selected numeric table metadata does not resolve embedded or historical exceptions.",
+      "attribution": [
+        {
+          "table_id": "0003448237",
+          "citation": "Statistics Bureau, Ministry of Internal Affairs and Communications, 都道府県，年齢（5歳階級），男女別人口－総人口，日本人人口, table 0003448237, e-Stat, https://www.e-stat.go.jp/dbview?sid=0003448237; catalog publication 2025-04-14T14:00:00+09:00; add actual use date and exact terms revision on retrieval.",
+          "transformation": "Disclose specific modifications and NihonMetrics as processor separately; no government endorsement."
+        },
+        {
+          "table_id": "0003448228",
+          "citation": "Statistics Bureau, Ministry of Internal Affairs and Communications, 年齢（各歳），男女別人口及び人口性比－総人口，日本人人口, table 0003448228, e-Stat, https://www.e-stat.go.jp/dbview?sid=0003448228; catalog publication 2025-04-14T14:00:00+09:00; add actual use date and exact terms revision on retrieval.",
+          "transformation": "Disclose specific modifications and NihonMetrics as processor separately; no government endorsement."
+        },
+        {
+          "table_id": "000040526975",
+          "citation": "Statistics Bureau, Ministry of Internal Affairs and Communications, 都道府県、年齢（5歳階級）、男女別人口－総人口、日本人人口(2025年10月1日現在), table 000040526975, e-Stat, https://www.e-stat.go.jp/stat-search/files?cycle=7&layout=dataset&stat_infid=000040526975&tclass1=000001011679&tclass2val=0&toukei=00200524&toukei_kind=6&tstat=000000090001; catalog publication 2026-11-20T14:00:00+09:00; add actual use date and exact terms revision on retrieval.",
+          "transformation": "Disclose specific modifications and NihonMetrics as processor separately; no government endorsement."
+        },
+        {
+          "table_id": "000000090264",
+          "citation": "Statistics Bureau, Ministry of Internal Affairs and Communications, 年齢（各歳），男女別人口（各年10月1日現在）－総人口（大正9年～平成12年）, table 000000090264, e-Stat, https://www.e-stat.go.jp/stat-search/files?cycle=0&layout=datalist&stat_infid=000000090264&tclass1=000000090004&tclass2=000000090005&tclass3val=0&toukei=00200524&tstat=000000090001; catalog publication 2008-01-11T15:29:00+09:00; add actual use date and exact terms revision on retrieval.",
+          "transformation": "Disclose specific modifications and NihonMetrics as processor separately; no government endorsement."
+        }
+      ],
+      "conditions": [
+        "Publisher and e-Stat conditions both checked; cite exact provider/table/URL/date, identify derived work and processor, no implied official authorship.",
+        "PDL exceptions and third-party rights, specific notices, legal restrictions and logos excluded or require separate permission. No claim that numeric facts clear the entire payload.",
+        "API article 7 credit required if API-based service is provided; registration, no sharing app ID, no disruptive traffic. Route and exact terms bytes to be fixed later.",
+        "Historical file hosts and archived terms require individual review; no redistribution or acquisition authorization."
+      ],
+      "reviewed_metadata_on": "2026-12-29",
+      "reviewer": null,
+      "terms_sha256": null,
+      "snapshot_sha256": null,
+      "rights_scope_sha256": null,
+      "retrieved": null
+    }
+  },
+  "semantic_draft": {
+    "schema_target": "2.0.0",
+    "semantic_version": "1",
+    "classification": "official_candidate",
+    "dataset_id": "demographics.estimates",
+    "domain": "demographics",
+    "definition_ja": "10月1日現在の推計人口。国勢調査の実測値とは区別する。",
+    "localized": {
+      "en": {
+        "label": "Population Estimates",
+        "definition": "Estimated population at October 1, distinct from census counts.",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "ja": {
+        "label": "人口推計",
+        "definition": "10月1日現在の推計人口。国勢調査の実測値とは区別する。",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "zh": {
+        "label": "人口估计",
+        "definition": "10月1日估计人口，与人口普查实测值区分。",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "ko": {
+        "label": "인구추계",
+        "definition": "10월 1일 현재 추계인구. 인구총조사 실측치와 구분한다.",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      }
+    },
+    "anchor_table": "0003448237",
+    "fields": [
+      {
+        "id": "demographics.estimates.period",
+        "name": "period",
+        "role": "period",
+        "datatype": "string",
+        "unit": "period",
+        "definition_ja": "当年10月1日現在。",
+        "source_columns": [
+          {
+            "source_id": "0003448237",
+            "original_field": "時間軸（年月日現在）",
+            "label_ja": "時間軸（年月日現在）"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Period",
+            "definition": "October 1 of stated year.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "8e2b699df89d17aa82804200183953f803de3f023901a65ff4a4d2a0598dfb4c"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "対象期間",
+            "definition": "当年10月1日現在。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "8e2b699df89d17aa82804200183953f803de3f023901a65ff4a4d2a0598dfb4c"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "统计时期",
+            "definition": "当年10月1日时点。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "8e2b699df89d17aa82804200183953f803de3f023901a65ff4a4d2a0598dfb4c"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "대상 기간",
+            "definition": "해당 연도 10월 1일 현재.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "8e2b699df89d17aa82804200183953f803de3f023901a65ff4a4d2a0598dfb4c"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.estimates.geography",
+        "name": "geography",
+        "role": "geography",
+        "datatype": "string",
+        "unit": "code",
+        "definition_ja": "原表の地域名。コード対応は未確認。",
+        "source_columns": [
+          {
+            "source_id": "0003448237",
+            "original_field": "全国・都道府県",
+            "label_ja": "全国・都道府県"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Geography",
+            "definition": "Source region label; code mapping not yet verified.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9f6a4d7b428dc7cc0b69a00f34bc8be705009fa0223b840ae1287e2d38879a10"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "地域",
+            "definition": "原表の地域名。コード対応は未確認。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9f6a4d7b428dc7cc0b69a00f34bc8be705009fa0223b840ae1287e2d38879a10"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "地区",
+            "definition": "原表地区名称，代码映射尚未确认。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9f6a4d7b428dc7cc0b69a00f34bc8be705009fa0223b840ae1287e2d38879a10"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "지역",
+            "definition": "원표 지역명. 코드 대응은 미확인이다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9f6a4d7b428dc7cc0b69a00f34bc8be705009fa0223b840ae1287e2d38879a10"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.estimates.sex",
+        "name": "sex",
+        "role": "dimension",
+        "datatype": "string",
+        "unit": "code",
+        "definition_ja": "原表の男女区分。総数は区別する。",
+        "source_columns": [
+          {
+            "source_id": "0003448237",
+            "original_field": "男女別",
+            "label_ja": "男女別"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Sex",
+            "definition": "Source sex category; totals kept separate.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "男女",
+            "definition": "原表の男女区分。総数は区別する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "性别",
+            "definition": "原表性别类别，总计单列。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "성별",
+            "definition": "원표 성별 구분. 합계는 별도로 유지한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.estimates.age",
+        "name": "age",
+        "role": "dimension",
+        "datatype": "string",
+        "unit": "code",
+        "definition_ja": "原表の年齢区分。不詳と再掲を保持する。",
+        "source_columns": [
+          {
+            "source_id": "0003448237",
+            "original_field": "年齢5歳階級",
+            "label_ja": "年齢5歳階級"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Age",
+            "definition": "Source age band; preserve unknown and regrouped totals.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "24b7a55f5f43d362f03e1e7f5a43407e094435f2e63b5f6e8fe0c96fd36e2e4a"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "年齢",
+            "definition": "原表の年齢区分。不詳と再掲を保持する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "24b7a55f5f43d362f03e1e7f5a43407e094435f2e63b5f6e8fe0c96fd36e2e4a"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "年龄",
+            "definition": "原表年龄组，保留未知及重列合计。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "24b7a55f5f43d362f03e1e7f5a43407e094435f2e63b5f6e8fe0c96fd36e2e4a"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "연령",
+            "definition": "원표 연령 구간. 미상과 재집계 합계를 유지한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "24b7a55f5f43d362f03e1e7f5a43407e094435f2e63b5f6e8fe0c96fd36e2e4a"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.estimates.populationscope",
+        "name": "population_scope",
+        "role": "dimension",
+        "datatype": "string",
+        "unit": "code",
+        "definition_ja": "総人口と日本人人口を混同しない。",
+        "source_columns": [
+          {
+            "source_id": "0003448237",
+            "original_field": "人口",
+            "label_ja": "人口"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Population scope",
+            "definition": "Total and Japanese population must not be mixed.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "3ff14a114e08e72e3bb0a8e97b30e7ef81b4696aad6da760f8debdd63a51397f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "人口範囲",
+            "definition": "総人口と日本人人口を混同しない。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "3ff14a114e08e72e3bb0a8e97b30e7ef81b4696aad6da760f8debdd63a51397f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "人口范围",
+            "definition": "总人口与日本籍人口不得混用。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "3ff14a114e08e72e3bb0a8e97b30e7ef81b4696aad6da760f8debdd63a51397f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "인구 범위",
+            "definition": "총인구와 일본인 인구를 혼용하지 않는다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "3ff14a114e08e72e3bb0a8e97b30e7ef81b4696aad6da760f8debdd63a51397f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.estimates.population",
+        "name": "population",
+        "role": "value",
+        "datatype": "integer",
+        "unit": "person",
+        "definition_ja": "10月1日現在の推計人口。国勢調査の実測値とは区別する。",
+        "source_columns": [
+          {
+            "source_id": "0003448237",
+            "original_field": "人口",
+            "label_ja": "人口"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Population count",
+            "definition": "Estimated population at October 1, distinct from census counts.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "人口",
+            "definition": "10月1日現在の推計人口。国勢調査の実測値とは区別する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "人口数",
+            "definition": "10月1日估计人口，与人口普查实测值区分。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "인구수",
+            "definition": "10월 1일 현재 추계인구. 인구총조사 실측치와 구분한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.estimates.populationstate",
+        "name": "population_state",
+        "role": "state",
+        "datatype": "string",
+        "unit": "dimensionless",
+        "definition_ja": "数値のゼロと欠測・不詳を区別し、原表の記号は確認後に解釈する。",
+        "source_columns": [
+          {
+            "source_id": "0003448237",
+            "original_field": "人口",
+            "label_ja": "人口"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Value state",
+            "definition": "Distinguish numeric zero from missing or unknown; interpret source symbols after review.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "値の状態",
+            "definition": "数値のゼロと欠測・不詳を区別し、原表の記号は確認後に解釈する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "数值状态",
+            "definition": "区分数值零与缺失或未知；审核后解释原表符号。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "값 상태",
+            "definition": "수치 0과 결측·미상을 구분하고 원표 기호는 검토 후 해석한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      }
+    ],
+    "indicators": [
+      {
+        "id": "demographics.estimates.indicator.population",
+        "value_field": "demographics.estimates.population",
+        "state_field": "demographics.estimates.populationstate",
+        "definition_ja": "10月1日現在の推計人口。国勢調査の実測値とは区別する。",
+        "localized": {
+          "en": {
+            "label": "Population count",
+            "definition": "Estimated population at October 1, distinct from census counts.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "人口",
+            "definition": "10月1日現在の推計人口。国勢調査の実測値とは区別する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "人口数",
+            "definition": "10月1日估计人口，与人口普查实测值区分。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "인구수",
+            "definition": "10월 1일 현재 추계인구. 인구총조사 실측치와 구분한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "387d33dd38f412df5f613155c053be10545d05dacb952a669cf12feb659fdac0"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        },
+        "measure": {
+          "kind": "count",
+          "unit": "person",
+          "population_id": "demographics.estimatedresidents",
+          "population_definition_ja": "総人口又は日本人人口を区別する。",
+          "denominator": null,
+          "basis": null,
+          "methodology_id": "demographics.estimates.method",
+          "methodology_ja": "国勢調査基準の人口推計、原数値と補間補正を区別する。"
+        }
+      }
+    ],
+    "row_grain": [
+      "demographics.estimates.period",
+      "demographics.estimates.geography",
+      "demographics.estimates.sex",
+      "demographics.estimates.age",
+      "demographics.estimates.populationscope"
+    ],
+    "missingness": {
+      "zero_is_missing": false,
+      "states": [
+        "observed",
+        "missing",
+        "unknown",
+        "suppressed",
+        "not_available",
+        "not_applicable"
+      ]
+    },
+    "join_policy": "deny",
+    "field_binding_status": "display_labels_only",
+    "binding_blockers": [
+      "Exact raw column codes and source bytes not acquired; state fields are derived from measure, not source columns.",
+      "No approved rights scope hash, source retrieval timestamp or release binding; candidate is not a semantic registry entry.",
+      "Canonical person is intended normalized unit; exact per-cell source unit and scaling/rounding require payload confirmation."
+    ]
+  }
+}

@@ -1,0 +1,700 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Population source research candidate (not a release)",
+  "$defs": {
+    "localized": {
+      "$ref": "semantic-registry-v2.schema.json#/$defs/localized"
+    },
+    "field": {
+      "$ref": "semantic-registry-v2.schema.json#/$defs/field"
+    },
+    "indicator": {
+      "$ref": "semantic-registry-v2.schema.json#/$defs/indicator"
+    }
+  },
+  "type": "object",
+  "required": [
+    "candidate_schema",
+    "legacy_id",
+    "dataset_id",
+    "publisher",
+    "reviewed_metadata_on",
+    "status",
+    "acquisition",
+    "evidence",
+    "semantic_draft"
+  ],
+  "properties": {
+    "candidate_schema": {
+      "const": "1.0.0"
+    },
+    "legacy_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$"
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "reviewed_metadata_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "const": "pending_rights_quality_acquisition"
+    },
+    "acquisition": {
+      "type": "object",
+      "required": [
+        "issue",
+        "payload_acquired",
+        "publication_allowed",
+        "domain_repo",
+        "snapshot_sha256",
+        "retrieved"
+      ],
+      "properties": {
+        "issue": {
+          "const": 16
+        },
+        "payload_acquired": {
+          "const": false
+        },
+        "publication_allowed": {
+          "const": false
+        },
+        "domain_repo": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        "snapshot_sha256": {
+          "type": "null"
+        },
+        "retrieved": {
+          "type": "null"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "tables",
+        "primary_sources",
+        "observed_bounds",
+        "coverage_limitations",
+        "archive_inventory_pending",
+        "geography",
+        "rights"
+      ],
+      "properties": {
+        "tables": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "number",
+              "title_ja",
+              "url",
+              "published_jst",
+              "axis",
+              "dimensions_ja",
+              "measures_ja",
+              "geography",
+              "population_scope",
+              "period_grain",
+              "frequency",
+              "notes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[0-9]{10}([0-9]{2})?$"
+              },
+              "kind": {
+                "enum": [
+                  "db",
+                  "file"
+                ]
+              },
+              "number": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title_ja": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "published_jst": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "axis": {
+                "type": "object",
+                "required": [
+                  "observed_periods",
+                  "earliest",
+                  "latest",
+                  "declared_range",
+                  "gaps",
+                  "revision_variants"
+                ],
+                "properties": {
+                  "observed_periods": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[0-9]{4}$"
+                    },
+                    "minItems": 0,
+                    "uniqueItems": true
+                  },
+                  "earliest": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "latest": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[0-9]{4}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "declared_range": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[0-9]{4}$"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "gaps": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "period",
+                        "reason"
+                      ],
+                      "properties": {
+                        "period": {
+                          "type": "string",
+                          "pattern": "^[0-9]{4}$"
+                        },
+                        "reason": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "minItems": 0,
+                    "uniqueItems": true
+                  },
+                  "revision_variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+                    },
+                    "minItems": 0,
+                    "uniqueItems": true
+                  }
+                },
+                "additionalProperties": false
+              },
+              "dimensions_ja": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "measures_ja": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "geography": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "national",
+                    "prefecture",
+                    "municipality"
+                  ]
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "population_scope": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+              },
+              "period_grain": {
+                "enum": [
+                  "survey-year point",
+                  "October 1 point",
+                  "calendar year interval"
+                ]
+              },
+              "frequency": {
+                "enum": [
+                  "annual",
+                  "quinquennial"
+                ]
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "primary_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "url",
+              "language",
+              "description"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "language": {
+                "enum": [
+                  "en",
+                  "ja"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "observed_bounds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "coverage_limitations": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        "archive_inventory_pending": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        "geography": {
+          "type": "object",
+          "required": [
+            "allowed_levels",
+            "code_system",
+            "code_reference",
+            "system_since",
+            "source_codes",
+            "mapping_status",
+            "notes"
+          ],
+          "properties": {
+            "allowed_levels": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "national",
+                  "prefecture",
+                  "municipality"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "code_system": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+            },
+            "code_reference": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "system_since": {
+              "const": "1970-04"
+            },
+            "source_codes": {
+              "type": "null"
+            },
+            "mapping_status": {
+              "const": "pending_exact_source_codes_and_boundary_version"
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "rights": {
+          "type": "object",
+          "required": [
+            "status",
+            "publisher_policy_url",
+            "publisher_policy",
+            "publisher_policy_revision",
+            "pdl_url",
+            "pdl_revision",
+            "portal_url",
+            "portal_policy",
+            "portal_policy_revision",
+            "api_terms_url",
+            "api_terms_revision",
+            "api_credit_url",
+            "api_credit_ja",
+            "exceptions_url",
+            "exceptions_status",
+            "exact_table_notes",
+            "attribution",
+            "conditions",
+            "reviewed_metadata_on",
+            "reviewer",
+            "terms_sha256",
+            "snapshot_sha256",
+            "rights_scope_sha256",
+            "retrieved"
+          ],
+          "properties": {
+            "status": {
+              "const": "pending_exact_scope_review"
+            },
+            "publisher_policy_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "publisher_policy": {
+              "const": "PDL-1.0"
+            },
+            "publisher_policy_revision": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pdl_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "pdl_revision": {
+              "type": "string",
+              "format": "date"
+            },
+            "portal_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "portal_policy": {
+              "const": "e-Stat-GJSTU-2.0"
+            },
+            "portal_policy_revision": {
+              "type": "string",
+              "format": "date"
+            },
+            "api_terms_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "api_terms_revision": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "api_credit_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "api_credit_ja": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+            },
+            "exceptions_url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "exceptions_status": {
+              "const": "not_cleared"
+            },
+            "exact_table_notes": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+            },
+            "attribution": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "table_id",
+                  "citation",
+                  "transformation"
+                ],
+                "properties": {
+                  "table_id": {
+                    "type": "string",
+                    "pattern": "^[0-9]{10}([0-9]{2})?$"
+                  },
+                  "citation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+                  },
+                  "transformation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "conditions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "reviewed_metadata_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "reviewer": {
+              "type": "null"
+            },
+            "terms_sha256": {
+              "type": "null"
+            },
+            "snapshot_sha256": {
+              "type": "null"
+            },
+            "rights_scope_sha256": {
+              "type": "null"
+            },
+            "retrieved": {
+              "type": "null"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "semantic_draft": {
+      "type": "object",
+      "required": [
+        "schema_target",
+        "semantic_version",
+        "classification",
+        "dataset_id",
+        "domain",
+        "definition_ja",
+        "localized",
+        "anchor_table",
+        "fields",
+        "indicators",
+        "row_grain",
+        "missingness",
+        "join_policy",
+        "field_binding_status",
+        "binding_blockers"
+      ],
+      "properties": {
+        "schema_target": {
+          "const": "2.0.0"
+        },
+        "semantic_version": {
+          "const": "1"
+        },
+        "classification": {
+          "const": "official_candidate"
+        },
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$"
+        },
+        "domain": {
+          "const": "demographics"
+        },
+        "definition_ja": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        "localized": {
+          "$ref": "#/$defs/localized"
+        },
+        "anchor_table": {
+          "type": "string",
+          "pattern": "^[0-9]{10}([0-9]{2})?$"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "indicators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/indicator"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "row_grain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "missingness": {
+          "const": {
+            "zero_is_missing": false,
+            "states": [
+              "observed",
+              "missing",
+              "unknown",
+              "suppressed",
+              "not_available",
+              "not_applicable"
+            ]
+          }
+        },
+        "join_policy": {
+          "const": "deny"
+        },
+        "field_binding_status": {
+          "const": "display_labels_only"
+        },
+        "binding_blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

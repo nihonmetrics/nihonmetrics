@@ -1,0 +1,764 @@
+{
+  "candidate_schema": "1.0.0",
+  "legacy_id": "pop.life",
+  "dataset_id": "demographics.life",
+  "publisher": "Ministry of Health, Labour and Welfare",
+  "reviewed_metadata_on": "2026-12-29",
+  "status": "pending_rights_quality_acquisition",
+  "acquisition": {
+    "issue": 16,
+    "payload_acquired": false,
+    "publication_allowed": false,
+    "domain_repo": "demographics (proposed only; not provisioned)",
+    "snapshot_sha256": null,
+    "retrieved": null
+  },
+  "evidence": {
+    "tables": [
+      {
+        "id": "0003109558",
+        "kind": "db",
+        "number": null,
+        "title_ja": "簡易生命表",
+        "url": "https://www.e-stat.go.jp/dbview?sid=0003109558",
+        "published_jst": "2026-07-24T15:00:00+09:00",
+        "axis": {
+          "observed_periods": [
+            "2007",
+            "2008",
+            "2009",
+            "2010",
+            "2011",
+            "2012",
+            "2013",
+            "2014",
+            "2015",
+            "2016",
+            "2017",
+            "2018",
+            "2019",
+            "2020",
+            "2021",
+            "2022",
+            "2023",
+            "2024",
+            "2025"
+          ],
+          "earliest": "2007",
+          "latest": "2025",
+          "declared_range": null,
+          "gaps": [],
+          "revision_variants": []
+        },
+        "dimensions_ja": [
+          "表章項目",
+          "年齢区分（簡易生命表）",
+          "性別",
+          "時間軸（年次）"
+        ],
+        "measures_ja": [
+          "平均余命(ex)",
+          "生存数(lx)",
+          "定常人口(Tx)"
+        ],
+        "geography": [
+          "national"
+        ],
+        "population_scope": "Japanese nationals in Japan; hypothetical cohort under period mortality rates.",
+        "period_grain": "calendar year interval",
+        "frequency": "annual",
+        "notes": [
+          "Abridged tables use population estimates and provisional annual vital statistics; not identical to complete tables.",
+          "Age units weeks/months/years and open-ended age; no geographic dimension. *** no numerical value; … not surveyed."
+        ]
+      },
+      {
+        "id": "0003109570",
+        "kind": "db",
+        "number": null,
+        "title_ja": "完全生命表",
+        "url": "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003109570",
+        "published_jst": "2023-01-16T11:10:00+09:00",
+        "axis": {
+          "observed_periods": [
+            "2005",
+            "2010",
+            "2015",
+            "2020"
+          ],
+          "earliest": "2005",
+          "latest": "2020",
+          "declared_range": null,
+          "gaps": [],
+          "revision_variants": []
+        },
+        "dimensions_ja": [
+          "表章項目",
+          "年齢区分（完全生命表）",
+          "性別",
+          "時間軸（年次）"
+        ],
+        "measures_ja": [
+          "平均余命(ex)",
+          "生存数(lx)",
+          "定常人口(Tx)"
+        ],
+        "geography": [
+          "national"
+        ],
+        "population_scope": "Japanese nationals in Japan; final census and final vital statistics.",
+        "period_grain": "calendar year interval",
+        "frequency": "quinquennial",
+        "notes": [
+          "Earlier editions separately archived; not annual observations. Catalog metadata used because DB view unavailable."
+        ]
+      }
+    ],
+    "primary_sources": [
+      {
+        "url": "https://www.mhlw.go.jp/www1/english/database/lifetb99_8/part1.html",
+        "language": "en",
+        "description": "English MHLW 1999 explanation, first complete edition and annual abridged method; historical terminology, not current release."
+      },
+      {
+        "url": "https://www.mhlw.go.jp/toukei/saikin/hw/life/23th/dl/23th-10.pdf",
+        "language": "ja",
+        "description": "2020 complete scope and distinction from abridged."
+      },
+      {
+        "url": "https://www.mhlw.go.jp/toukei/saikin/hw/life/23th/dl/23th-02.pdf",
+        "language": "ja",
+        "description": "Complete historical periods table 2; 1891–1898 to 2020, 7th edition absent; 1947–1970 excludes Okinawa. Observed reported edition periods: 1891–1898, 1899–1903, 1909–1913, 1921–1925, 1926–1930, 1935–1936, 1947, 1950–1952, then five-year editions 1955–2020. The excluded periods are not annual missing values; 1995 includes earthquake-adjusted variant. 22 listed editions, not 22 annual values."
+      },
+      {
+        "url": "https://data.e-stat.go.jp/lodw/index.php/provdata/lodRegion",
+        "language": "ja",
+        "description": "Standard area-code system established April 1970; administrative boundary history from that date, not table-specific code proof."
+      }
+    ],
+    "observed_bounds": [
+      "2005",
+      "2025"
+    ],
+    "coverage_limitations": "Union of observed DB period labels is NOT continuous: complete 2005/2010/2015/2020 and abridged 2007–2025; 2006 absent from selected DBs, not evidence no edition exists. Historical periods 1891–1898 onward not annual.",
+    "archive_inventory_pending": "Inventory earlier abridged annual reports and all complete editions (including multi-year editions), exact period gaps and revisions, and separate prefecture life tables. Never merge abridged/complete versions or average life expectancy across geography.",
+    "geography": {
+      "allowed_levels": [
+        "national"
+      ],
+      "code_system": "e-Stat standard area codes",
+      "code_reference": "https://data.e-stat.go.jp/lodw/index.php/provdata/lodRegion",
+      "system_since": "1970-04",
+      "source_codes": null,
+      "mapping_status": "pending_exact_source_codes_and_boundary_version",
+      "notes": "Selected DB has no geography dimension; national scope is implicit, no source area code asserted; prefecture sources require separate review."
+    },
+    "rights": {
+      "status": "pending_exact_scope_review",
+      "publisher_policy_url": "https://www.mhlw.go.jp/chosakuken/index.html",
+      "publisher_policy": "PDL-1.0",
+      "publisher_policy_revision": null,
+      "pdl_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+      "pdl_revision": "2024-07-05",
+      "portal_url": "https://www.e-stat.go.jp/terms-of-use",
+      "portal_policy": "e-Stat-GJSTU-2.0",
+      "portal_policy_revision": "2016-01-29",
+      "api_terms_url": "https://www.e-stat.go.jp/api/terms-of-use",
+      "api_terms_revision": null,
+      "api_credit_url": "https://www.e-stat.go.jp/api/api-info/credit/",
+      "api_credit_ja": "このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。",
+      "exceptions_url": "https://www.mhlw.go.jp/chosakuken/exhibit.html",
+      "exceptions_status": "not_cleared",
+      "exact_table_notes": "MHLW policy and e-Stat applicable to catalog tables; historical tables and separate reference materials may contain external contributions. Check exception appendix and edition-specific notices; no approval. MHLW local appendix identifies separately governed symbols; numerical series still require per-edition exception review.",
+      "attribution": [
+        {
+          "table_id": "0003109558",
+          "citation": "Ministry of Health, Labour and Welfare, 簡易生命表, table 0003109558, e-Stat, https://www.e-stat.go.jp/dbview?sid=0003109558; catalog publication 2026-07-24T15:00:00+09:00; add actual use date and exact terms revision on retrieval.",
+          "transformation": "Disclose specific modifications and NihonMetrics as processor separately; no government endorsement."
+        },
+        {
+          "table_id": "0003109570",
+          "citation": "Ministry of Health, Labour and Welfare, 完全生命表, table 0003109570, e-Stat, https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003109570; catalog publication 2023-01-16T11:10:00+09:00; add actual use date and exact terms revision on retrieval.",
+          "transformation": "Disclose specific modifications and NihonMetrics as processor separately; no government endorsement."
+        }
+      ],
+      "conditions": [
+        "Publisher and e-Stat conditions both checked; cite exact provider/table/URL/date, identify derived work and processor, no implied official authorship.",
+        "PDL exceptions and third-party rights, specific notices, legal restrictions and logos excluded or require separate permission. No claim that numeric facts clear the entire payload.",
+        "API article 7 credit required if API-based service is provided; registration, no sharing app ID, no disruptive traffic. Route and exact terms bytes to be fixed later.",
+        "Historical file hosts and archived terms require individual review; no redistribution or acquisition authorization."
+      ],
+      "reviewed_metadata_on": "2026-12-29",
+      "reviewer": null,
+      "terms_sha256": null,
+      "snapshot_sha256": null,
+      "rights_scope_sha256": null,
+      "retrieved": null
+    }
+  },
+  "semantic_draft": {
+    "schema_target": "2.0.0",
+    "semantic_version": "1",
+    "classification": "official_candidate",
+    "dataset_id": "demographics.life",
+    "domain": "demographics",
+    "definition_ja": "当該期間の死亡率が続くと仮定した平均余命。将来予測ではない。",
+    "localized": {
+      "en": {
+        "label": "Abridged Life Tables",
+        "definition": "Expected remaining lifetime under the period mortality schedule; not a forecast.",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "ja": {
+        "label": "簡易生命表",
+        "definition": "当該期間の死亡率が続くと仮定した平均余命。将来予測ではない。",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "zh": {
+        "label": "简易生命表",
+        "definition": "假定当期死亡率持续时的平均剩余寿命，并非预测。",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "ko": {
+        "label": "간이 생명표",
+        "definition": "해당 기간 사망률이 지속된다고 가정한 평균 잔여수명. 예측이 아니다.",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      }
+    },
+    "anchor_table": "0003109558",
+    "fields": [
+      {
+        "id": "demographics.life.period",
+        "name": "period",
+        "role": "period",
+        "datatype": "string",
+        "unit": "period",
+        "definition_ja": "暦年の期間。時点ではない。",
+        "source_columns": [
+          {
+            "source_id": "0003109558",
+            "original_field": "時間軸（年次）",
+            "label_ja": "時間軸（年次）"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Period",
+            "definition": "Calendar year interval, not point-in-time.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "eb097a3d2daab781d0c5b6aeeefa114242437126fe4e31bda9245be4ebf6268e"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "対象期間",
+            "definition": "暦年の期間。時点ではない。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "eb097a3d2daab781d0c5b6aeeefa114242437126fe4e31bda9245be4ebf6268e"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "统计时期",
+            "definition": "公历全年期间，而非时点。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "eb097a3d2daab781d0c5b6aeeefa114242437126fe4e31bda9245be4ebf6268e"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "대상 기간",
+            "definition": "역년 기간이며 시점이 아니다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "eb097a3d2daab781d0c5b6aeeefa114242437126fe4e31bda9245be4ebf6268e"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.life.sex",
+        "name": "sex",
+        "role": "dimension",
+        "datatype": "string",
+        "unit": "code",
+        "definition_ja": "原表の男女区分。総数は区別する。",
+        "source_columns": [
+          {
+            "source_id": "0003109558",
+            "original_field": "性別",
+            "label_ja": "性別"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Sex",
+            "definition": "Source sex category; totals kept separate.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "男女",
+            "definition": "原表の男女区分。総数は区別する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "性别",
+            "definition": "原表性别类别，总计单列。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "성별",
+            "definition": "원표 성별 구분. 합계는 별도로 유지한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.life.age",
+        "name": "age",
+        "role": "dimension",
+        "datatype": "string",
+        "unit": "code",
+        "definition_ja": "週・月・年及び上限なしの年齢区分。",
+        "source_columns": [
+          {
+            "source_id": "0003109558",
+            "original_field": "年齢区分（簡易生命表）",
+            "label_ja": "年齢区分（簡易生命表）"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Age",
+            "definition": "Source exact age, including weeks/months and open ages.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "f9c7d515ba57fb70dd491af14a89aa9b7f88b7cf383586ff352fcc46625590ef"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "年齢",
+            "definition": "週・月・年及び上限なしの年齢区分。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "f9c7d515ba57fb70dd491af14a89aa9b7f88b7cf383586ff352fcc46625590ef"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "年龄",
+            "definition": "原表周、月、年及开放年龄组。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "f9c7d515ba57fb70dd491af14a89aa9b7f88b7cf383586ff352fcc46625590ef"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "연령",
+            "definition": "원표 주·월·년 및 개방 연령 구간.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "f9c7d515ba57fb70dd491af14a89aa9b7f88b7cf383586ff352fcc46625590ef"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.life.expectancy",
+        "name": "expectancy",
+        "role": "value",
+        "datatype": "decimal",
+        "unit": "year",
+        "definition_ja": "当該期間の死亡率が続くと仮定した平均余命。将来予測ではない。",
+        "source_columns": [
+          {
+            "source_id": "0003109558",
+            "original_field": "平均余命(ex)",
+            "label_ja": "平均余命(ex)"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Life expectancy at age x",
+            "definition": "Expected remaining lifetime under the period mortality schedule; not a forecast.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "平均余命(ex)",
+            "definition": "当該期間の死亡率が続くと仮定した平均余命。将来予測ではない。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "年龄x的平均剩余寿命",
+            "definition": "假定当期死亡率持续时的平均剩余寿命，并非预测。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "x세 기대여명",
+            "definition": "해당 기간 사망률이 지속된다고 가정한 평균 잔여수명. 예측이 아니다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.life.expectancystate",
+        "name": "expectancy_state",
+        "role": "state",
+        "datatype": "string",
+        "unit": "dimensionless",
+        "definition_ja": "数値のゼロと欠測・不詳を区別し、原表の記号は確認後に解釈する。",
+        "source_columns": [
+          {
+            "source_id": "0003109558",
+            "original_field": "平均余命(ex)",
+            "label_ja": "平均余命(ex)"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Value state",
+            "definition": "Distinguish numeric zero from missing or unknown; interpret source symbols after review.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "値の状態",
+            "definition": "数値のゼロと欠測・不詳を区別し、原表の記号は確認後に解釈する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "数值状态",
+            "definition": "区分数值零与缺失或未知；审核后解释原表符号。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "값 상태",
+            "definition": "수치 0과 결측·미상을 구분하고 원표 기호는 검토 후 해석한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      }
+    ],
+    "indicators": [
+      {
+        "id": "demographics.life.indicator.expectancy",
+        "value_field": "demographics.life.expectancy",
+        "state_field": "demographics.life.expectancystate",
+        "definition_ja": "当該期間の死亡率が続くと仮定した平均余命。将来予測ではない。",
+        "localized": {
+          "en": {
+            "label": "Life expectancy at age x",
+            "definition": "Expected remaining lifetime under the period mortality schedule; not a forecast.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "平均余命(ex)",
+            "definition": "当該期間の死亡率が続くと仮定した平均余命。将来予測ではない。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "年龄x的平均剩余寿命",
+            "definition": "假定当期死亡率持续时的平均剩余寿命，并非预测。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "x세 기대여명",
+            "definition": "해당 기간 사망률이 지속된다고 가정한 평균 잔여수명. 예측이 아니다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "c9ef15bc52e8e85b44451183a7e95f331a4b327f26ffd4ce881ff0be0d5a23e4"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        },
+        "measure": {
+          "kind": "mean",
+          "unit": "year",
+          "population_id": "demographics.hypotheticalcohort",
+          "population_definition_ja": "日本にいる日本人の死亡状況に基づく仮想集団。",
+          "denominator": {
+            "population_id": "demographics.survivors",
+            "definition_ja": "生命表の年齢 x における仮想生存数 l_x。",
+            "unit": "person"
+          },
+          "basis": "person-years / hypothetical survivors",
+          "methodology_id": "demographics.life.method",
+          "methodology_ja": "期間死亡率に基づき T_x を l_x で除す。"
+        }
+      }
+    ],
+    "row_grain": [
+      "demographics.life.period",
+      "demographics.life.sex",
+      "demographics.life.age"
+    ],
+    "missingness": {
+      "zero_is_missing": false,
+      "states": [
+        "observed",
+        "missing",
+        "unknown",
+        "suppressed",
+        "not_available",
+        "not_applicable"
+      ]
+    },
+    "join_policy": "deny",
+    "field_binding_status": "display_labels_only",
+    "binding_blockers": [
+      "Exact raw column codes and source bytes not acquired; state fields are derived from measure, not source columns.",
+      "No approved rights scope hash, source retrieval timestamp or release binding; candidate is not a semantic registry entry.",
+      "v2 mean unit vocabulary lacks year; complete editions also require irregular multi-year interval representation."
+    ]
+  }
+}

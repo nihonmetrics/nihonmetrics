@@ -59,6 +59,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--rights", type=Path, help="check a release rights request")
     mode.add_argument("--semantic", type=Path, help="check a semantic registry (metadata only)")
+    mode.add_argument("--source-candidates", type=Path, help="validate metadata-only population candidates")
     args = parser.parse_args()
     try:
         if args.rights:
@@ -70,6 +71,10 @@ def main():
             entries, bindings = semantic.validate_registry(semantic.load_json(args.semantic))
             print(f"Validated {len(entries)} semantic versions and {len(bindings)} binding records. "
                   "Metadata only; publication remains disabled.")
+        elif args.source_candidates:
+            from .source_candidates import validate_directory
+            records = validate_directory(args.source_candidates)
+            print(f"Validated {len(records)} population source candidates; no acquisition or publication approved.")
         else:
             print(f"Validated {validate()} synthetic rows and metadata. No official data verified.")
     except (OSError, ValueError) as error:

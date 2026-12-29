@@ -1,0 +1,767 @@
+{
+  "candidate_schema": "1.0.0",
+  "legacy_id": "pop.census",
+  "dataset_id": "demographics.census",
+  "publisher": "Statistics Bureau, Ministry of Internal Affairs and Communications",
+  "reviewed_metadata_on": "2026-12-29",
+  "status": "pending_rights_quality_acquisition",
+  "acquisition": {
+    "issue": 16,
+    "payload_acquired": false,
+    "publication_allowed": false,
+    "domain_repo": "demographics (proposed only; not provisioned)",
+    "snapshot_sha256": null,
+    "retrieved": null
+  },
+  "evidence": {
+    "tables": [
+      {
+        "id": "0003410380",
+        "kind": "db",
+        "number": "2",
+        "title_ja": "年齢（5歳階級），男女別人口及び人口性比 － 全国（大正9年～令和2年）",
+        "url": "https://www.e-stat.go.jp/dbview?sid=0003410380",
+        "published_jst": "2022-03-31T14:00:00+09:00",
+        "axis": {
+          "observed_periods": [
+            "1920",
+            "1925",
+            "1930",
+            "1935",
+            "1940",
+            "1945",
+            "1950",
+            "1955",
+            "1960",
+            "1965",
+            "1970",
+            "1975",
+            "1980",
+            "1985",
+            "1990",
+            "1995",
+            "2000",
+            "2005",
+            "2010",
+            "2015",
+            "2020"
+          ],
+          "earliest": "1920",
+          "latest": "2020",
+          "declared_range": null,
+          "gaps": [],
+          "revision_variants": [
+            "2015年_不詳補完値",
+            "2020年_不詳補完値"
+          ]
+        },
+        "dimensions_ja": [
+          "表章項目",
+          "男女_時系列",
+          "年齢（５歳階級）_時系列",
+          "時間軸（調査年）"
+        ],
+        "measures_ja": [
+          "人口",
+          "年齢，男女別割合",
+          "人口性比"
+        ],
+        "geography": [
+          "national"
+        ],
+        "population_scope": "Residents of Japan; historical territory and coverage exceptions, not a citizenship-only series.",
+        "period_grain": "survey-year point",
+        "frequency": "quinquennial",
+        "notes": [
+          "1940 excludes specified foreign nationals; 1945 uses traditional counted age and excludes Okinawa (wartime population survey, not ordinary census).",
+          "1950/1955 high-age Okinawa exclusions; 1960/1965 total includes Okinawa unknown age. Age unknown may be included in total but excluded from ratios.",
+          "1947 extraordinary census absent from this five-year axis; locate separately. Non-census years are not annual missing observations.",
+          "Original and imputed 2015/2020 variants are separate, never duplicate-count. Table legend *** and - mean no applicable numerical value; distinguish after payload review."
+        ]
+      },
+      {
+        "id": "0004065920",
+        "kind": "db",
+        "number": "2-7-1",
+        "title_ja": "男女、年齢（5歳階級）、国籍総数か日本人別人口－全国、都道府県、市区町村（2000年（平成12年）市区町村含む）",
+        "url": "https://www.e-stat.go.jp/dbview?sid=0004065920",
+        "published_jst": "2026-09-29T14:00:00+09:00",
+        "axis": {
+          "observed_periods": [
+            "2025"
+          ],
+          "earliest": "2025",
+          "latest": "2025",
+          "declared_range": null,
+          "gaps": [],
+          "revision_variants": []
+        },
+        "dimensions_ja": [
+          "表章事項",
+          "国籍総数か日本人",
+          "男女",
+          "年齢",
+          "全国、都道府県、市区町村（2000年市区町村含む）",
+          "時間軸（年次）"
+        ],
+        "measures_ja": [
+          "人口"
+        ],
+        "geography": [
+          "national",
+          "prefecture",
+          "municipality"
+        ],
+        "population_scope": "Residents; original values, total nationality and Japanese subset distinct.",
+        "period_grain": "survey-year point",
+        "frequency": "quinquennial",
+        "notes": [
+          "Original 2025 population basic tabulation; not the imputed version. Restrict initial candidate to national/prefecture; historical municipality boundaries and totals overlap."
+        ]
+      }
+    ],
+    "primary_sources": [
+      {
+        "url": "https://www.stat.go.jp/english/data/kokusei/2020/summary/pdf/01.pdf",
+        "language": "en",
+        "description": "2020 Census English summary; scope, survey series and units."
+      },
+      {
+        "url": "https://www.stat.go.jp/data/kokusei/2025/kekka/pdf/outline.pdf",
+        "language": "ja",
+        "description": "2025 preliminary summary historical counts and wartime notes; 2025 original age table is separate."
+      },
+      {
+        "url": "https://data.e-stat.go.jp/lodw/index.php/provdata/lodRegion",
+        "language": "ja",
+        "description": "Standard area-code system established April 1970; administrative boundary history from that date, not table-specific code proof."
+      },
+      {
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000007916805",
+        "language": "ja",
+        "description": "Official prefecture code reference lists 01 Hokkaido, 13 Tokyo, 47 Okinawa; all 01–47, not a mapping to exact selected DB class codes."
+      }
+    ],
+    "observed_bounds": [
+      "1920",
+      "2025"
+    ],
+    "coverage_limitations": "Four-year intervals are not missing annual Census observations. 1947 extraordinary census and earlier prefecture tables not inventoried.",
+    "archive_inventory_pending": "Inspect exact 1920–2025 survey editions, 1947 extraordinary data, original and imputed tables, historic prefecture coverage including Okinawa; never infer prefecture years from national table.",
+    "geography": {
+      "allowed_levels": [
+        "national",
+        "prefecture"
+      ],
+      "code_system": "e-Stat standard area codes",
+      "code_reference": "https://data.e-stat.go.jp/lodw/index.php/provdata/lodRegion",
+      "system_since": "1970-04",
+      "source_codes": null,
+      "mapping_status": "pending_exact_source_codes_and_boundary_version",
+      "notes": "Prefecture codes are strings; standard 01–47 prefixes are not proof of exact source codes. Preserve leading zeros, never infer geography from position. National aggregate is not a prefecture. Restrict municipality variants. Official reference codes: 01 北海道, 13 東京都, 47 沖縄県; no national code asserted."
+    },
+    "rights": {
+      "status": "pending_exact_scope_review",
+      "publisher_policy_url": "https://www.stat.go.jp/info/riyou.html",
+      "publisher_policy": "PDL-1.0",
+      "publisher_policy_revision": "2025-03-07",
+      "pdl_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+      "pdl_revision": "2024-07-05",
+      "portal_url": "https://www.e-stat.go.jp/terms-of-use",
+      "portal_policy": "e-Stat-GJSTU-2.0",
+      "portal_policy_revision": "2016-01-29",
+      "api_terms_url": "https://www.e-stat.go.jp/api/terms-of-use",
+      "api_terms_revision": null,
+      "api_credit_url": "https://www.e-stat.go.jp/api/api-info/credit/",
+      "api_credit_ja": "このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。",
+      "exceptions_url": "https://www.stat.go.jp/info/riyou.html",
+      "exceptions_status": "not_cleared",
+      "exact_table_notes": "Neither selected catalog record shows a table-specific rights grant; verify Bureau exceptions appendix, original/imputed versions and all historic payload notes. The historical table contains scope exceptions, not proof of rights clearance. Bureau appendix identifies logos/characters and third-party photos/maps/images; selected numeric table metadata does not resolve embedded or historical exceptions.",
+      "attribution": [
+        {
+          "table_id": "0003410380",
+          "citation": "Statistics Bureau, Ministry of Internal Affairs and Communications, 年齢（5歳階級），男女別人口及び人口性比 － 全国（大正9年～令和2年）, table 0003410380, e-Stat, https://www.e-stat.go.jp/dbview?sid=0003410380; catalog publication 2022-03-31T14:00:00+09:00; add actual use date and exact terms revision on retrieval.",
+          "transformation": "Disclose specific modifications and NihonMetrics as processor separately; no government endorsement."
+        },
+        {
+          "table_id": "0004065920",
+          "citation": "Statistics Bureau, Ministry of Internal Affairs and Communications, 男女、年齢（5歳階級）、国籍総数か日本人別人口－全国、都道府県、市区町村（2000年（平成12年）市区町村含む）, table 0004065920, e-Stat, https://www.e-stat.go.jp/dbview?sid=0004065920; catalog publication 2026-09-29T14:00:00+09:00; add actual use date and exact terms revision on retrieval.",
+          "transformation": "Disclose specific modifications and NihonMetrics as processor separately; no government endorsement."
+        }
+      ],
+      "conditions": [
+        "Publisher and e-Stat conditions both checked; cite exact provider/table/URL/date, identify derived work and processor, no implied official authorship.",
+        "PDL exceptions and third-party rights, specific notices, legal restrictions and logos excluded or require separate permission. No claim that numeric facts clear the entire payload.",
+        "API article 7 credit required if API-based service is provided; registration, no sharing app ID, no disruptive traffic. Route and exact terms bytes to be fixed later.",
+        "Historical file hosts and archived terms require individual review; no redistribution or acquisition authorization."
+      ],
+      "reviewed_metadata_on": "2026-12-29",
+      "reviewer": null,
+      "terms_sha256": null,
+      "snapshot_sha256": null,
+      "rights_scope_sha256": null,
+      "retrieved": null
+    }
+  },
+  "semantic_draft": {
+    "schema_target": "2.0.0",
+    "semantic_version": "1",
+    "classification": "official_candidate",
+    "dataset_id": "demographics.census",
+    "domain": "demographics",
+    "definition_ja": "国勢調査の調査時点で把握した男女・年齢別居住人口。",
+    "localized": {
+      "en": {
+        "label": "Population Census",
+        "definition": "Residents counted at census reference time, by age and sex.",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "ja": {
+        "label": "国勢調査",
+        "definition": "国勢調査の調査時点で把握した男女・年齢別居住人口。",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "zh": {
+        "label": "人口普查",
+        "definition": "人口普查时点按性别、年龄统计的居住人口。",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "ko": {
+        "label": "인구총조사",
+        "definition": "인구총조사 시점의 성별·연령별 거주 인구.",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      }
+    },
+    "anchor_table": "0003410380",
+    "fields": [
+      {
+        "id": "demographics.census.period",
+        "name": "period",
+        "role": "period",
+        "datatype": "string",
+        "unit": "period",
+        "definition_ja": "調査年。1945年は戦時の例外。",
+        "source_columns": [
+          {
+            "source_id": "0003410380",
+            "original_field": "時間軸（調査年）",
+            "label_ja": "時間軸（調査年）"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Period",
+            "definition": "Census survey-year label; 1945 is an exceptional wartime survey.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "352be2278d0d4466240be2c381d460ee66f484e02e838b7f264fb34963ac8eff"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "対象期間",
+            "definition": "調査年。1945年は戦時の例外。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "352be2278d0d4466240be2c381d460ee66f484e02e838b7f264fb34963ac8eff"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "统计时期",
+            "definition": "调查年份，1945年为战时例外。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "352be2278d0d4466240be2c381d460ee66f484e02e838b7f264fb34963ac8eff"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "대상 기간",
+            "definition": "조사 연도. 1945년은 전시 예외이다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "352be2278d0d4466240be2c381d460ee66f484e02e838b7f264fb34963ac8eff"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.census.sex",
+        "name": "sex",
+        "role": "dimension",
+        "datatype": "string",
+        "unit": "code",
+        "definition_ja": "原表の男女区分。総数は区別する。",
+        "source_columns": [
+          {
+            "source_id": "0003410380",
+            "original_field": "男女_時系列",
+            "label_ja": "男女_時系列"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Sex",
+            "definition": "Source sex category; totals kept separate.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "男女",
+            "definition": "原表の男女区分。総数は区別する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "性别",
+            "definition": "原表性别类别，总计单列。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "성별",
+            "definition": "원표 성별 구분. 합계는 별도로 유지한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "9b2cff8ee684bdbedc4c08a8f9cc3c1b4e3ebee682f33cb7a8d3c74d990fccd9"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.census.age",
+        "name": "age",
+        "role": "dimension",
+        "datatype": "string",
+        "unit": "code",
+        "definition_ja": "原表の年齢区分。不詳と再掲を保持する。",
+        "source_columns": [
+          {
+            "source_id": "0003410380",
+            "original_field": "年齢（５歳階級）_時系列",
+            "label_ja": "年齢（５歳階級）_時系列"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Age",
+            "definition": "Source age band; preserve unknown and regrouped totals.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "24b7a55f5f43d362f03e1e7f5a43407e094435f2e63b5f6e8fe0c96fd36e2e4a"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "年齢",
+            "definition": "原表の年齢区分。不詳と再掲を保持する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "24b7a55f5f43d362f03e1e7f5a43407e094435f2e63b5f6e8fe0c96fd36e2e4a"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "年龄",
+            "definition": "原表年龄组，保留未知及重列合计。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "24b7a55f5f43d362f03e1e7f5a43407e094435f2e63b5f6e8fe0c96fd36e2e4a"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "연령",
+            "definition": "원표 연령 구간. 미상과 재집계 합계를 유지한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "24b7a55f5f43d362f03e1e7f5a43407e094435f2e63b5f6e8fe0c96fd36e2e4a"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.census.population",
+        "name": "population",
+        "role": "value",
+        "datatype": "integer",
+        "unit": "person",
+        "definition_ja": "国勢調査の調査時点で把握した男女・年齢別居住人口。",
+        "source_columns": [
+          {
+            "source_id": "0003410380",
+            "original_field": "人口",
+            "label_ja": "人口"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Population count",
+            "definition": "Residents counted at census reference time, by age and sex.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "人口",
+            "definition": "国勢調査の調査時点で把握した男女・年齢別居住人口。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "人口数",
+            "definition": "人口普查时点按性别、年龄统计的居住人口。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "인구수",
+            "definition": "인구총조사 시점의 성별·연령별 거주 인구.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.census.populationstate",
+        "name": "population_state",
+        "role": "state",
+        "datatype": "string",
+        "unit": "dimensionless",
+        "definition_ja": "数値のゼロと欠測・不詳を区別し、原表の記号は確認後に解釈する。",
+        "source_columns": [
+          {
+            "source_id": "0003410380",
+            "original_field": "人口",
+            "label_ja": "人口"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Value state",
+            "definition": "Distinguish numeric zero from missing or unknown; interpret source symbols after review.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "値の状態",
+            "definition": "数値のゼロと欠測・不詳を区別し、原表の記号は確認後に解釈する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "数值状态",
+            "definition": "区分数值零与缺失或未知；审核后解释原表符号。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "값 상태",
+            "definition": "수치 0과 결측·미상을 구분하고 원표 기호는 검토 후 해석한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      }
+    ],
+    "indicators": [
+      {
+        "id": "demographics.census.indicator.population",
+        "value_field": "demographics.census.population",
+        "state_field": "demographics.census.populationstate",
+        "definition_ja": "国勢調査の調査時点で把握した男女・年齢別居住人口。",
+        "localized": {
+          "en": {
+            "label": "Population count",
+            "definition": "Residents counted at census reference time, by age and sex.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "人口",
+            "definition": "国勢調査の調査時点で把握した男女・年齢別居住人口。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "人口数",
+            "definition": "人口普查时点按性别、年龄统计的居住人口。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "인구수",
+            "definition": "인구총조사 시점의 성별·연령별 거주 인구.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "6a44275a8a37522a4e3ef857185381c37357b67f3c20aa603555e70b2c7660f1"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        },
+        "measure": {
+          "kind": "count",
+          "unit": "person",
+          "population_id": "demographics.residents",
+          "population_definition_ja": "日本の居住者（調査年別の例外あり）",
+          "denominator": null,
+          "basis": null,
+          "methodology_id": "demographics.census.method",
+          "methodology_ja": "国勢調査、戦時例外と不詳補完を区別する。"
+        }
+      }
+    ],
+    "row_grain": [
+      "demographics.census.period",
+      "demographics.census.sex",
+      "demographics.census.age"
+    ],
+    "missingness": {
+      "zero_is_missing": false,
+      "states": [
+        "observed",
+        "missing",
+        "unknown",
+        "suppressed",
+        "not_available",
+        "not_applicable"
+      ]
+    },
+    "join_policy": "deny",
+    "field_binding_status": "display_labels_only",
+    "binding_blockers": [
+      "Exact raw column codes and source bytes not acquired; state fields are derived from measure, not source columns.",
+      "No approved rights scope hash, source retrieval timestamp or release binding; candidate is not a semantic registry entry.",
+      "v2 frequency vocabulary lacks quinquennial/exceptional survey periods; preserve 1945 and imputed variants."
+    ]
+  }
+}
