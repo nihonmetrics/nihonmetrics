@@ -154,3 +154,10 @@ implement actual acquisition, scalable immutable source storage and
 reproducible official ETL after #9/#8 and applicable #4–6. No live access,
 official release, real source completeness claim, localization clearance
 or site automation is delivered by #7.
+
+## Shared semantics (#9)
+
+The [v2 semantic registry and binding profile](SEMANTIC-REGISTRY.md) extend
+this synthetic contract without rewriting its pinned v1 manifests.
+Use `resolve_semantic` for exact, source-rights-checked semantic binding.
+The site must consume both the manifest and semantic-entry pins.

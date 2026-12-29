@@ -18,3 +18,5 @@ jobs:
       - run: python3 -m unittest discover -s tests
       - run: python3 -m nihonmetrics.validate
       - run: python3 -m tests.federation_fixture
+      - run: python3 -m nihonmetrics.validate --semantic fixtures/semantic/registry-v2.json
+      - run: python3 -m tests.semantic_fixture

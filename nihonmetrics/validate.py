@@ -56,13 +56,20 @@ def unique_fields(pairs):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--rights", type=Path, help="check a release rights request")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--rights", type=Path, help="check a release rights request")
+    mode.add_argument("--semantic", type=Path, help="check a semantic registry (metadata only)")
     args = parser.parse_args()
     try:
         if args.rights:
             check_rights(json.loads(args.rights.read_text(encoding="utf-8"),
                                     object_pairs_hook=unique_fields))
             print("Rights preflight passed. Publication remains disabled.")
+        elif args.semantic:
+            from . import semantic
+            entries, bindings = semantic.validate_registry(semantic.load_json(args.semantic))
+            print(f"Validated {len(entries)} semantic versions and {len(bindings)} binding records. "
+                  "Metadata only; publication remains disabled.")
         else:
             print(f"Validated {validate()} synthetic rows and metadata. No official data verified.")
     except (OSError, ValueError) as error:

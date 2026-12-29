@@ -19,3 +19,10 @@ pinned demo. Neither command publishes data.
 ## Federated releases
 
 [ADR 007 and manifest contract](docs/FEDERATION.md) describes the synthetic-only registry. Run `python3 -m tests.federation_fixture` to verify three pinned releases, including the compressed artifact encodings. No network acquisition or publication.
+
+## Shared semantic registry
+
+[ADR 009](docs/SEMANTIC-REGISTRY.md) defines v2 metadata and exact bindings
+to existing immutable releases. Run `python3 -m nihonmetrics.validate --semantic fixtures/semantic/registry-v2.json`
+for metadata validation and `python3 -m tests.semantic_fixture` for the
+synthetic end-to-end bound release verifier. Official publication is disabled.
