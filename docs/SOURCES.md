@@ -4,10 +4,10 @@ All 12 entries are source-discovery candidates, not loaded or licensed yet. Veri
 
 | ID | Theme | Candidate dataset | Official landing/index | Status |
 |---|---|---|---|---|
-| pop.census | Population | Population Census | [Statistics Bureau](https://www.stat.go.jp/english/index.html) | pending |
-| pop.estimates | Population | Population Estimates | [Statistics Bureau](https://www.stat.go.jp/english/index.html) | pending |
-| pop.vital | Population | Vital Statistics | [MHLW](https://www.mhlw.go.jp/www1/english/database/populate/index.html) | pending |
-| pop.life | Population | Life Tables | [MHLW statistics](https://www.mhlw.go.jp/toukei/itiran/) | pending |
+| pop.census | Population | Population Census | [Statistics Bureau](https://www.stat.go.jp/english/index.html) | [metadata candidate](../sources/population/pop.census.json); rights/acquisition pending |
+| pop.estimates | Population | Population Estimates | [Statistics Bureau](https://www.stat.go.jp/english/index.html) | [metadata candidate](../sources/population/pop.estimates.json); rights/acquisition pending |
+| pop.vital | Population | Vital Statistics | [MHLW](https://www.mhlw.go.jp/www1/english/database/populate/index.html) | [metadata candidate](../sources/population/pop.vital.json); rights/acquisition pending |
+| pop.life | Population | Life Tables | [MHLW statistics](https://www.mhlw.go.jp/toukei/itiran/) | [metadata candidate](../sources/population/pop.life.json); rights/acquisition pending |
 | health.patient | Healthcare | Patient Survey | [MHLW statistics](https://www.mhlw.go.jp/itiran/index.html) | pending |
 | health.facilities | Healthcare | Survey of Medical Institutions | [MHLW statistics](https://www.mhlw.go.jp/itiran/index.html) | pending |
 | health.spend | Healthcare | National Medical Care Expenditure | [MHLW statistics](https://www.mhlw.go.jp/itiran/index.html) | pending |
@@ -24,3 +24,5 @@ Check the Statistics Bureau policy for pop.census, pop.estimates and cost.cpi,
 cost.households and cost.labour. Check MHLW for pop.vital, pop.life, health.*
 and cost.wages. Confirm the actual host of every historical file and apply
 portal and API conditions as well. These discovery links confer no approval.
+
+[Population/aging source review (#4)](POPULATION-SOURCES.md): exact table/catalog anchors and metadata-only gate; acquisition #16 remains blocked.

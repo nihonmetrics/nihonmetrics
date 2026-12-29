@@ -26,3 +26,5 @@ pinned demo. Neither command publishes data.
 to existing immutable releases. Run `python3 -m nihonmetrics.validate --semantic fixtures/semantic/registry-v2.json`
 for metadata validation and `python3 -m tests.semantic_fixture` for the
 synthetic end-to-end bound release verifier. Official publication is disabled.
+
+Population/aging metadata: [four source candidates and research gate](docs/POPULATION-SOURCES.md) (no official data acquired or approved).

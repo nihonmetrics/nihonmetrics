@@ -1,0 +1,1092 @@
+{
+  "candidate_schema": "1.0.0",
+  "legacy_id": "pop.vital",
+  "dataset_id": "demographics.vital",
+  "publisher": "Ministry of Health, Labour and Welfare",
+  "reviewed_metadata_on": "2026-12-29",
+  "status": "pending_rights_quality_acquisition",
+  "acquisition": {
+    "issue": 16,
+    "payload_acquired": false,
+    "publication_allowed": false,
+    "domain_repo": "demographics (proposed only; not provisioned)",
+    "snapshot_sha256": null,
+    "retrieved": null
+  },
+  "evidence": {
+    "tables": [
+      {
+        "id": "0003411561",
+        "kind": "db",
+        "number": "3-2-1",
+        "title_ja": "年次別にみた人口動態総覧",
+        "url": "https://www.e-stat.go.jp/dbview?sid=0003411561",
+        "published_jst": "2026-11-30T14:00:00+09:00",
+        "axis": {
+          "observed_periods": [
+            "1899",
+            "1900",
+            "1901",
+            "1902",
+            "1903",
+            "1904",
+            "1905",
+            "1906",
+            "1907",
+            "1908",
+            "1909",
+            "1910",
+            "1911",
+            "1912",
+            "1913",
+            "1914",
+            "1915",
+            "1916",
+            "1917",
+            "1918",
+            "1919",
+            "1920",
+            "1921",
+            "1922",
+            "1923",
+            "1924",
+            "1925",
+            "1926",
+            "1927",
+            "1928",
+            "1929",
+            "1930",
+            "1931",
+            "1932",
+            "1933",
+            "1934",
+            "1935",
+            "1936",
+            "1937",
+            "1938",
+            "1939",
+            "1940",
+            "1941",
+            "1942",
+            "1943",
+            "1947",
+            "1948",
+            "1949",
+            "1950",
+            "1951",
+            "1952",
+            "1953",
+            "1954",
+            "1955",
+            "1956",
+            "1957",
+            "1958",
+            "1959",
+            "1960",
+            "1961",
+            "1962",
+            "1963",
+            "1964",
+            "1965",
+            "1966",
+            "1967",
+            "1968",
+            "1969",
+            "1970",
+            "1971",
+            "1972",
+            "1973",
+            "1974",
+            "1975",
+            "1976",
+            "1977",
+            "1978",
+            "1979",
+            "1980",
+            "1981",
+            "1982",
+            "1983",
+            "1984",
+            "1985",
+            "1986",
+            "1987",
+            "1988",
+            "1989",
+            "1990",
+            "1991",
+            "1992",
+            "1993",
+            "1994",
+            "1995",
+            "1996",
+            "1997",
+            "1998",
+            "1999",
+            "2000",
+            "2001",
+            "2002",
+            "2003",
+            "2004",
+            "2005",
+            "2006",
+            "2007",
+            "2008",
+            "2009",
+            "2010",
+            "2011",
+            "2012",
+            "2013",
+            "2014",
+            "2015",
+            "2016",
+            "2017",
+            "2018",
+            "2019",
+            "2020",
+            "2021",
+            "2022",
+            "2023",
+            "2024"
+          ],
+          "earliest": "1899",
+          "latest": "2024",
+          "declared_range": null,
+          "gaps": [
+            {
+              "period": "1944",
+              "reason": "Wartime records lost or inadequate; explicitly omitted in table note."
+            },
+            {
+              "period": "1945",
+              "reason": "Wartime records lost or inadequate; explicitly omitted in table note."
+            },
+            {
+              "period": "1946",
+              "reason": "Wartime records lost or inadequate; explicitly omitted in table note."
+            }
+          ],
+          "revision_variants": []
+        },
+        "dimensions_ja": [
+          "人口動態総覧",
+          "時間軸(年次)"
+        ],
+        "measures_ja": [
+          "出生数",
+          "死亡数",
+          "出生率",
+          "死亡率",
+          "合計特殊出生率"
+        ],
+        "geography": [
+          "national"
+        ],
+        "population_scope": "Final registered events; modern main report Japanese nationals in Japan, historical coverage/denominator breaks apply.",
+        "period_grain": "calendar year interval",
+        "frequency": "annual",
+        "notes": [
+          "2025 final report released 2026-09-30, but database selector observed only through 2024 (123 years); catalog and report are not the same release.",
+          "1947–1972 excludes Okinawa; 1948/1949 asterisk denotes provisional values for certain measures. Neonatal definition changed after 1943.",
+          "Birth/death rates per 1,000; table uses total population including foreign residents in 1920–1966. Do not use one denominator for every period.",
+          "Official notes on 2021-04-20 reaggregation for 2004–2017 omissions; resolve relevant editions and corrected series before retrieval."
+        ]
+      },
+      {
+        "id": "0003411595",
+        "kind": "db",
+        "number": "4-1",
+        "title_ja": "年次別にみた出生数・出生率（人口千対）・出生性比及び合計特殊出生率",
+        "url": "https://www.e-stat.go.jp/dbview?sid=0003411595",
+        "published_jst": "2026-11-30T14:00:00+09:00",
+        "axis": {
+          "observed_periods": [
+            "1899",
+            "1900",
+            "1901",
+            "1902",
+            "1903",
+            "1904",
+            "1905",
+            "1906",
+            "1907",
+            "1908",
+            "1909",
+            "1910",
+            "1911",
+            "1912",
+            "1913",
+            "1914",
+            "1915",
+            "1916",
+            "1917",
+            "1918",
+            "1919",
+            "1920",
+            "1921",
+            "1922",
+            "1923",
+            "1924",
+            "1925",
+            "1926",
+            "1927",
+            "1928",
+            "1929",
+            "1930",
+            "1931",
+            "1932",
+            "1933",
+            "1934",
+            "1935",
+            "1936",
+            "1937",
+            "1938",
+            "1939",
+            "1940",
+            "1941",
+            "1942",
+            "1943",
+            "1947",
+            "1948",
+            "1949",
+            "1950",
+            "1951",
+            "1952",
+            "1953",
+            "1954",
+            "1955",
+            "1956",
+            "1957",
+            "1958",
+            "1959",
+            "1960",
+            "1961",
+            "1962",
+            "1963",
+            "1964",
+            "1965",
+            "1966",
+            "1967",
+            "1968",
+            "1969",
+            "1970",
+            "1971",
+            "1972",
+            "1973",
+            "1974",
+            "1975",
+            "1976",
+            "1977",
+            "1978",
+            "1979",
+            "1980",
+            "1981",
+            "1982",
+            "1983",
+            "1984",
+            "1985",
+            "1986",
+            "1987",
+            "1988",
+            "1989",
+            "1990",
+            "1991",
+            "1992",
+            "1993",
+            "1994",
+            "1995",
+            "1996",
+            "1997",
+            "1998",
+            "1999",
+            "2000",
+            "2001",
+            "2002",
+            "2003",
+            "2004",
+            "2005",
+            "2006",
+            "2007",
+            "2008",
+            "2009",
+            "2010",
+            "2011",
+            "2012",
+            "2013",
+            "2014",
+            "2015",
+            "2016",
+            "2017",
+            "2018",
+            "2019",
+            "2020",
+            "2021",
+            "2022",
+            "2023",
+            "2024"
+          ],
+          "earliest": "1899",
+          "latest": "2024",
+          "declared_range": null,
+          "gaps": [
+            {
+              "period": "1944",
+              "reason": "Wartime records lost or inadequate; explicitly omitted in table note."
+            },
+            {
+              "period": "1945",
+              "reason": "Wartime records lost or inadequate; explicitly omitted in table note."
+            },
+            {
+              "period": "1946",
+              "reason": "Wartime records lost or inadequate; explicitly omitted in table note."
+            }
+          ],
+          "revision_variants": []
+        },
+        "dimensions_ja": [
+          "出生数・出生率・出生性比",
+          "時間軸(年次)"
+        ],
+        "measures_ja": [],
+        "geography": [
+          "national"
+        ],
+        "population_scope": "Final birth statistics; historical population denominator and territory changes.",
+        "period_grain": "calendar year interval",
+        "frequency": "annual",
+        "notes": [
+          "Table explicitly credits National Institute of Population and Social Security Research (人口統計資料集) and MHLW (人口動態統計); precise contributed cells/rights unresolved.",
+          "Same missing 1944–1946 and Okinawa exclusion 1947–1972; births per 1,000 population and total fertility rate differ."
+        ]
+      }
+    ],
+    "primary_sources": [
+      {
+        "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku24/dl/01.pdf",
+        "language": "en",
+        "description": "Bilingual report 2024: events, notifications and main scope; separate appended populations."
+      },
+      {
+        "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei25/dl/04_houdouR07.pdf",
+        "language": "ja",
+        "description": "2025 final annual press release 2026-09-30; not proof DB axis includes 2025."
+      },
+      {
+        "url": "https://www.e-stat.go.jp/stat-search/files?cycle=7&layout=datalist&page=1&tclass1=000001053058&tclass2=000001053061&tclass3=000001053064&tclass4val=0&toukei=00450011&tstat=000001028897&year=20250",
+        "language": "ja",
+        "description": "2025 annual final birth file catalog, table 4-1 (CSV), public update 2026-11-27; file identifier not resolved from catalog view."
+      },
+      {
+        "url": "https://data.e-stat.go.jp/lodw/index.php/provdata/lodRegion",
+        "language": "ja",
+        "description": "Standard area-code system established April 1970; administrative boundary history from that date, not table-specific code proof."
+      },
+      {
+        "url": "https://www.ipss.go.jp/site-ad/link/anlink.html",
+        "language": "ja",
+        "description": "IPSS local PDL 1.0 default unless marked otherwise; cite IPSS and exact URL/use date, disclose transformations. Revision date not stated."
+      },
+      {
+        "url": "https://www.ipss.go.jp/syoushika/tohkei/Popular/Popular2026.asp?chap=0",
+        "language": "ja",
+        "description": "Population Statistics 2026 edition index; exact edition used by table 4-1 not stated; trace cited source by cell."
+      }
+    ],
+    "observed_bounds": [
+      "1899",
+      "2024"
+    ],
+    "coverage_limitations": "Exact observed DB gaps 1944–1946 and territory exclusions 1947–1972; 2025 final report separate, not represented as observed DB year.",
+    "archive_inventory_pending": "Inventory 2025 final files and any revised tables; prefecture residence/occurrence definitions and codes; compare corrected counts. Rates need historically varying denominators, not a generic join.",
+    "geography": {
+      "allowed_levels": [
+        "national"
+      ],
+      "code_system": "e-Stat standard area codes",
+      "code_reference": "https://data.e-stat.go.jp/lodw/index.php/provdata/lodRegion",
+      "system_since": "1970-04",
+      "source_codes": null,
+      "mapping_status": "pending_exact_source_codes_and_boundary_version",
+      "notes": "Selected DB has no geography dimension; national scope is implicit, no source area code asserted; prefecture sources require separate review."
+    },
+    "rights": {
+      "status": "pending_exact_scope_review",
+      "publisher_policy_url": "https://www.mhlw.go.jp/chosakuken/index.html",
+      "publisher_policy": "PDL-1.0",
+      "publisher_policy_revision": null,
+      "pdl_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+      "pdl_revision": "2024-07-05",
+      "portal_url": "https://www.e-stat.go.jp/terms-of-use",
+      "portal_policy": "e-Stat-GJSTU-2.0",
+      "portal_policy_revision": "2016-01-29",
+      "api_terms_url": "https://www.e-stat.go.jp/api/terms-of-use",
+      "api_terms_revision": null,
+      "api_credit_url": "https://www.e-stat.go.jp/api/api-info/credit/",
+      "api_credit_ja": "このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。",
+      "exceptions_url": "https://www.mhlw.go.jp/chosakuken/exhibit.html",
+      "exceptions_status": "not_cleared",
+      "exact_table_notes": "MHLW PDL website and e-Stat are defaults only. Table 4-1 explicitly credits IPSS population statistics compilation and MHLW Vital Statistics; trace per-cell inputs and obtain or document applicable permission. No third-party clearance. MHLW local appendix identifies separately governed symbols; numerical series still require per-edition exception review. IPSS policy https://www.ipss.go.jp/site-ad/link/anlink.html (PDL1.0 default, local revision undated) requires citation and separate modification notice; no evidence exact contributing edition or third-party materials cleared.",
+      "attribution": [
+        {
+          "table_id": "0003411561",
+          "citation": "Ministry of Health, Labour and Welfare, 年次別にみた人口動態総覧, table 0003411561, e-Stat, https://www.e-stat.go.jp/dbview?sid=0003411561; catalog publication 2026-11-30T14:00:00+09:00; add actual use date and exact terms revision on retrieval.",
+          "transformation": "Disclose specific modifications and NihonMetrics as processor separately; no government endorsement."
+        },
+        {
+          "table_id": "0003411595",
+          "citation": "Ministry of Health, Labour and Welfare, 年次別にみた出生数・出生率（人口千対）・出生性比及び合計特殊出生率, table 0003411595, e-Stat, https://www.e-stat.go.jp/dbview?sid=0003411595; catalog publication 2026-11-30T14:00:00+09:00; add actual use date and exact terms revision on retrieval. Also preserve explicit sources 国立社会保障・人口問題研究所「人口統計資料集」 and 厚生労働省「人口動態統計」; exact edition unresolved.",
+          "transformation": "Disclose specific modifications and NihonMetrics as processor separately; no government endorsement."
+        }
+      ],
+      "conditions": [
+        "Publisher and e-Stat conditions both checked; cite exact provider/table/URL/date, identify derived work and processor, no implied official authorship.",
+        "PDL exceptions and third-party rights, specific notices, legal restrictions and logos excluded or require separate permission. No claim that numeric facts clear the entire payload.",
+        "API article 7 credit required if API-based service is provided; registration, no sharing app ID, no disruptive traffic. Route and exact terms bytes to be fixed later.",
+        "Historical file hosts and archived terms require individual review; no redistribution or acquisition authorization."
+      ],
+      "reviewed_metadata_on": "2026-12-29",
+      "reviewer": null,
+      "terms_sha256": null,
+      "snapshot_sha256": null,
+      "rights_scope_sha256": null,
+      "retrieved": null
+    }
+  },
+  "semantic_draft": {
+    "schema_target": "2.0.0",
+    "semantic_version": "1",
+    "classification": "official_candidate",
+    "dataset_id": "demographics.vital",
+    "domain": "demographics",
+    "definition_ja": "暦年の届出に基づく人口動態事象。歴史的な対象範囲の変更に注意する。",
+    "localized": {
+      "en": {
+        "label": "Vital Statistics",
+        "definition": "Registered vital events in a calendar year, subject to historical scope changes.",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "2ca9f5596a1e426ca312bc79f2356168a318ee2430b1a94369d0386f5a8956fa"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "ja": {
+        "label": "人口動態統計",
+        "definition": "暦年の届出に基づく人口動態事象。歴史的な対象範囲の変更に注意する。",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "2ca9f5596a1e426ca312bc79f2356168a318ee2430b1a94369d0386f5a8956fa"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "zh": {
+        "label": "人口动态统计",
+        "definition": "历年登记的人口动态事件，须注意历史统计范围变化。",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "2ca9f5596a1e426ca312bc79f2356168a318ee2430b1a94369d0386f5a8956fa"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      },
+      "ko": {
+        "label": "인구동태통계",
+        "definition": "역년 신고에 따른 인구동태 사건. 역사적 범위 변경에 유의한다.",
+        "provenance": {
+          "method": "machine",
+          "author": "NihonMetrics AI-assisted metadata draft",
+          "created_at": "2026-12-29",
+          "source_definition_sha256": "2ca9f5596a1e426ca312bc79f2356168a318ee2430b1a94369d0386f5a8956fa"
+        },
+        "state": "needs_review",
+        "flags": [
+          "human_review_required"
+        ],
+        "review": null
+      }
+    },
+    "anchor_table": "0003411561",
+    "fields": [
+      {
+        "id": "demographics.vital.period",
+        "name": "period",
+        "role": "period",
+        "datatype": "string",
+        "unit": "period",
+        "definition_ja": "暦年の期間。時点ではない。",
+        "source_columns": [
+          {
+            "source_id": "0003411561",
+            "original_field": "時間軸(年次)",
+            "label_ja": "時間軸(年次)"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Period",
+            "definition": "Calendar year interval, not point-in-time.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "eb097a3d2daab781d0c5b6aeeefa114242437126fe4e31bda9245be4ebf6268e"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "対象期間",
+            "definition": "暦年の期間。時点ではない。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "eb097a3d2daab781d0c5b6aeeefa114242437126fe4e31bda9245be4ebf6268e"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "统计时期",
+            "definition": "公历全年期间，而非时点。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "eb097a3d2daab781d0c5b6aeeefa114242437126fe4e31bda9245be4ebf6268e"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "대상 기간",
+            "definition": "역년 기간이며 시점이 아니다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "eb097a3d2daab781d0c5b6aeeefa114242437126fe4e31bda9245be4ebf6268e"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.vital.births",
+        "name": "births",
+        "role": "value",
+        "datatype": "integer",
+        "unit": "person",
+        "definition_ja": "対象年の出生数。確定数の本表は日本における日本人を対象とする。",
+        "source_columns": [
+          {
+            "source_id": "0003411561",
+            "original_field": "出生数",
+            "label_ja": "出生数"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Live births",
+            "definition": "Live births registered for the reference year; main final report covers Japanese nationals in Japan.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "95c60d65cbf062235d3bc9c550dc21166997ac7e8b5d46ccd1a67568aab55b7f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "出生数",
+            "definition": "対象年の出生数。確定数の本表は日本における日本人を対象とする。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "95c60d65cbf062235d3bc9c550dc21166997ac7e8b5d46ccd1a67568aab55b7f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "活产数",
+            "definition": "统计年度的活产数；确定数主表涵盖在日本的日本籍人口。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "95c60d65cbf062235d3bc9c550dc21166997ac7e8b5d46ccd1a67568aab55b7f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "출생 수",
+            "definition": "대상 연도의 출생 수. 확정치 본표는 일본 내 일본인을 대상으로 한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "95c60d65cbf062235d3bc9c550dc21166997ac7e8b5d46ccd1a67568aab55b7f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.vital.birthsstate",
+        "name": "births_state",
+        "role": "state",
+        "datatype": "string",
+        "unit": "dimensionless",
+        "definition_ja": "数値のゼロと欠測・不詳を区別し、原表の記号は確認後に解釈する。",
+        "source_columns": [
+          {
+            "source_id": "0003411561",
+            "original_field": "出生数",
+            "label_ja": "出生数"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Value state",
+            "definition": "Distinguish numeric zero from missing or unknown; interpret source symbols after review.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "値の状態",
+            "definition": "数値のゼロと欠測・不詳を区別し、原表の記号は確認後に解釈する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "数值状态",
+            "definition": "区分数值零与缺失或未知；审核后解释原表符号。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "값 상태",
+            "definition": "수치 0과 결측·미상을 구분하고 원표 기호는 검토 후 해석한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.vital.deaths",
+        "name": "deaths",
+        "role": "value",
+        "datatype": "integer",
+        "unit": "person",
+        "definition_ja": "対象年の死亡数。歴史的な対象範囲の例外に注意する。",
+        "source_columns": [
+          {
+            "source_id": "0003411561",
+            "original_field": "死亡数",
+            "label_ja": "死亡数"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Deaths",
+            "definition": "Deaths in the reference year; historical scope exceptions apply.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "0f69107236293f140c97afdeb1a27a98fe13fbbac35ce5a44cfa843016220fbd"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "死亡数",
+            "definition": "対象年の死亡数。歴史的な対象範囲の例外に注意する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "0f69107236293f140c97afdeb1a27a98fe13fbbac35ce5a44cfa843016220fbd"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "死亡人数",
+            "definition": "统计年度的死亡人数；存在历史范围例外。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "0f69107236293f140c97afdeb1a27a98fe13fbbac35ce5a44cfa843016220fbd"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "사망 수",
+            "definition": "대상 연도의 사망 수. 역사적 범위 예외가 있다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "0f69107236293f140c97afdeb1a27a98fe13fbbac35ce5a44cfa843016220fbd"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      },
+      {
+        "id": "demographics.vital.deathsstate",
+        "name": "deaths_state",
+        "role": "state",
+        "datatype": "string",
+        "unit": "dimensionless",
+        "definition_ja": "数値のゼロと欠測・不詳を区別し、原表の記号は確認後に解釈する。",
+        "source_columns": [
+          {
+            "source_id": "0003411561",
+            "original_field": "死亡数",
+            "label_ja": "死亡数"
+          }
+        ],
+        "localized": {
+          "en": {
+            "label": "Value state",
+            "definition": "Distinguish numeric zero from missing or unknown; interpret source symbols after review.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "値の状態",
+            "definition": "数値のゼロと欠測・不詳を区別し、原表の記号は確認後に解釈する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "数值状态",
+            "definition": "区分数值零与缺失或未知；审核后解释原表符号。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "값 상태",
+            "definition": "수치 0과 결측·미상을 구분하고 원표 기호는 검토 후 해석한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "4c9710738c6e6aea21ae4deb4035482d11f21e15956055fed6648af72077d959"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        }
+      }
+    ],
+    "indicators": [
+      {
+        "id": "demographics.vital.indicator.births",
+        "value_field": "demographics.vital.births",
+        "state_field": "demographics.vital.birthsstate",
+        "definition_ja": "対象年の出生数。確定数の本表は日本における日本人を対象とする。",
+        "localized": {
+          "en": {
+            "label": "Live births",
+            "definition": "Live births registered for the reference year; main final report covers Japanese nationals in Japan.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "95c60d65cbf062235d3bc9c550dc21166997ac7e8b5d46ccd1a67568aab55b7f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "出生数",
+            "definition": "対象年の出生数。確定数の本表は日本における日本人を対象とする。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "95c60d65cbf062235d3bc9c550dc21166997ac7e8b5d46ccd1a67568aab55b7f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "活产数",
+            "definition": "统计年度的活产数；确定数主表涵盖在日本的日本籍人口。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "95c60d65cbf062235d3bc9c550dc21166997ac7e8b5d46ccd1a67568aab55b7f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "출생 수",
+            "definition": "대상 연도의 출생 수. 확정치 본표는 일본 내 일본인을 대상으로 한다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "95c60d65cbf062235d3bc9c550dc21166997ac7e8b5d46ccd1a67568aab55b7f"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        },
+        "measure": {
+          "kind": "count",
+          "unit": "person",
+          "population_id": "demographics.vitalevents",
+          "population_definition_ja": "日本における日本人の出生（歴史的例外あり）",
+          "denominator": null,
+          "basis": null,
+          "methodology_id": "demographics.vital.method",
+          "methodology_ja": "人口動態調査の確定数。届出、遡及訂正と地域範囲に注意する。"
+        }
+      },
+      {
+        "id": "demographics.vital.indicator.deaths",
+        "value_field": "demographics.vital.deaths",
+        "state_field": "demographics.vital.deathsstate",
+        "definition_ja": "対象年の死亡数。歴史的な対象範囲の例外に注意する。",
+        "localized": {
+          "en": {
+            "label": "Deaths",
+            "definition": "Deaths in the reference year; historical scope exceptions apply.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "0f69107236293f140c97afdeb1a27a98fe13fbbac35ce5a44cfa843016220fbd"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ja": {
+            "label": "死亡数",
+            "definition": "対象年の死亡数。歴史的な対象範囲の例外に注意する。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "0f69107236293f140c97afdeb1a27a98fe13fbbac35ce5a44cfa843016220fbd"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "zh": {
+            "label": "死亡人数",
+            "definition": "统计年度的死亡人数；存在历史范围例外。",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "0f69107236293f140c97afdeb1a27a98fe13fbbac35ce5a44cfa843016220fbd"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          },
+          "ko": {
+            "label": "사망 수",
+            "definition": "대상 연도의 사망 수. 역사적 범위 예외가 있다.",
+            "provenance": {
+              "method": "machine",
+              "author": "NihonMetrics AI-assisted metadata draft",
+              "created_at": "2026-12-29",
+              "source_definition_sha256": "0f69107236293f140c97afdeb1a27a98fe13fbbac35ce5a44cfa843016220fbd"
+            },
+            "state": "needs_review",
+            "flags": [
+              "human_review_required"
+            ],
+            "review": null
+          }
+        },
+        "measure": {
+          "kind": "count",
+          "unit": "person",
+          "population_id": "demographics.vitalevents",
+          "population_definition_ja": "日本における日本人の死亡（歴史的例外あり）",
+          "denominator": null,
+          "basis": null,
+          "methodology_id": "demographics.vital.method",
+          "methodology_ja": "人口動態調査の確定数。届出、遡及訂正と地域範囲に注意する。"
+        }
+      }
+    ],
+    "row_grain": [
+      "demographics.vital.period"
+    ],
+    "missingness": {
+      "zero_is_missing": false,
+      "states": [
+        "observed",
+        "missing",
+        "unknown",
+        "suppressed",
+        "not_available",
+        "not_applicable"
+      ]
+    },
+    "join_policy": "deny",
+    "field_binding_status": "display_labels_only",
+    "binding_blockers": [
+      "Exact raw column codes and source bytes not acquired; state fields are derived from measure, not source columns.",
+      "No approved rights scope hash, source retrieval timestamp or release binding; candidate is not a semantic registry entry.",
+      "Rate indicators excluded from this count draft: historical denominators and geography are not interchangeable."
+    ]
+  }
+}

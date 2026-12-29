@@ -1,0 +1,18 @@
+{
+  "pop.census": {
+    "evidence_sha256": "5814bea49322bdce58af61b192e97be4634a257df841a87af926243208acbd1a",
+    "semantic_scope_sha256": "39dee6151f094b7f3e704f6ee379583d9846c9aa4bf2de9888f3882db72a865a"
+  },
+  "pop.estimates": {
+    "evidence_sha256": "a3091c9101d75f9c5ae5e8363b93f5ddd4a143b5c1f7fdee62101ebddb1fbcb3",
+    "semantic_scope_sha256": "a072ecdad606f71d7787fbcdfac52df83cbcb4518dfee25a814da770b4141a36"
+  },
+  "pop.life": {
+    "evidence_sha256": "80c89abc8b6748125fbfbc7610b111f1859b255e50d5d754296d958c327f12a0",
+    "semantic_scope_sha256": "41345eb36502b36b3a957ef52cb879b0bc3882582d094a05c367ff4ac44afd8e"
+  },
+  "pop.vital": {
+    "evidence_sha256": "c3e3a85abe29a3c3c9c109da90ba2cef22a0367382d8e538a4849677938714da",
+    "semantic_scope_sha256": "3c82da07815f260e8495293e2a6edfe9342f7757f1d504e023be098f0ea33a51"
+  }
+}

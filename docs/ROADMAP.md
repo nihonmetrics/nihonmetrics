@@ -15,3 +15,7 @@ The [shared semantic registry v2 and release binding profile](SEMANTIC-REGISTRY.
 establish canonical metadata and evidence checks (#9). #10 owns human
 localization review operations, #11 comparison/join review and execution,
 and #16 real acquisition after source-specific rights and scope approval.
+
+[#4](POPULATION-SOURCES.md) establishes four population/aging metadata-only
+candidates; exact historical inventory, rights and domain acquisition remain
+blocked under #16. No source is approved for release.
