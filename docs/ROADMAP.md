@@ -4,4 +4,9 @@ M0: establish public-data-only governance, schema, synthetic fixture, static dem
 
 ## Curated source of truth and publication
 
-Repository is the canonical source for curated outputs. Fetch official aggregate resources → verify rights and source metadata → validate/transform deterministically → attach four-language semantic metadata and review flags → publish versioned curated outputs → website charts and downloads derive from those exact outputs, not independently copied values. Keep small validated datasets in the core repository; store large datasets as immutable versioned release artifacts with checksums/manifests instead of accumulating large Git history. Retain citations, revisions and exact release IDs; reject unknown rights or incomplete validation before redistribution. Site deployment requires matching release manifest and integrity checks.
+Core owns shared validation, [rights review](RIGHTS.md) and the semantic catalog.
+Each future domain repository owns independently versioned aggregate releases.
+Before real ingestion, #7 must establish and test the portable manifest and
+domain repository plan. Separate authorization is required for provisioning.
+Use synthetic inputs until then. One site must resolve charts, citations and
+downloads from the same exact release and verify its checksums.
