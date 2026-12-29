@@ -8,3 +8,10 @@ Run `python3 -m unittest discover -s tests`, `python3 -m nihonmetrics.validate`,
 Read [roadmap](docs/ROADMAP.md), [source and license register](docs/SOURCES.md), [semantic layer](docs/SEMANTICS.md), [data ethics](docs/ETHICS.md) and [contribution guide](CONTRIBUTING.md). The published site is separate: https://github.com/nihonmetrics/nihonmetrics.github.io.
 
 Original project software is licensed under [Apache License 2.0](LICENSE). Data, third-party content and branding are excluded from this blanket software grant; each official dataset's terms and attribution must be reviewed and recorded separately.
+
+## Source rights
+
+See [NOTICE](NOTICE) and the [review checklist and official terms](docs/RIGHTS.md).
+Run `python3 -m nihonmetrics.validate --rights request.json` for a rights preflight.
+All real requests currently fail closed. The default command validates only the
+pinned demo. Neither command publishes data.

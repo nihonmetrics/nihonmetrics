@@ -1,4 +1,8 @@
+import argparse
 import csv
+from hashlib import sha256
+
+from .rights import check_rights
 import json
 from pathlib import Path
 
@@ -20,6 +24,13 @@ def check_schema(schema, obj, path="metadata"):
             if field in obj: check_schema(item_schema, obj[field], f"{path}.{field}")
 
 def validate(root=ROOT):
+    # A synthetic flag alone cannot vouch for arbitrary replacement inputs.
+    for name, digest in (
+        ("demo.csv", "fd76c8d05e2e3d7d38ea06ddc62434d57ca7eec1f38800f69535420cf5c0a712"),
+        ("metadata.json", "e5f2769cdcb1222fbdf95612acbd2272d9badd9aa9ee057169e114ac81ec58f7"),
+    ):
+        if sha256((root / "fixtures" / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Unreviewed synthetic fixture: {name}")
     schema=json.loads((root/"schema/indicator.schema.json").read_text(encoding="utf-8"))
     meta=json.loads((root/"fixtures/metadata.json").read_text(encoding="utf-8"))
     check_schema(schema,meta)
@@ -35,4 +46,28 @@ def validate(root=ROOT):
     if not rows: raise ValueError("Empty fixture")
     return len(rows)
 
-if __name__=="__main__": print(f"Validated {validate()} synthetic rows and metadata; no official data verified.")
+
+def unique_fields(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("Duplicate JSON key")
+    return obj
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--rights", type=Path, help="check a release rights request")
+    args = parser.parse_args()
+    try:
+        if args.rights:
+            check_rights(json.loads(args.rights.read_text(encoding="utf-8"),
+                                    object_pairs_hook=unique_fields))
+            print("Rights preflight passed. Publication remains disabled.")
+        else:
+            print(f"Validated {validate()} synthetic rows and metadata. No official data verified.")
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

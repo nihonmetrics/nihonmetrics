@@ -18,3 +18,9 @@ All 12 entries are source-discovery candidates, not loaded or licensed yet. Veri
 | cost.wages | Cost/wages | Monthly Labour Survey | [MHLW](https://www.mhlw.go.jp/www2/info/toukei/english/m_explanation.htm) | pending |
 
 No personal, employer, private or microdata. If a source has unresolved terms, no ingestion or republication.
+
+[Review contract and dated publisher evidence](RIGHTS.md) for #3.
+Check the Statistics Bureau policy for pop.census, pop.estimates and cost.cpi,
+cost.households and cost.labour. Check MHLW for pop.vital, pop.life, health.*
+and cost.wages. Confirm the actual host of every historical file and apply
+portal and API conditions as well. These discovery links confer no approval.
