@@ -1,0 +1,3 @@
+# Data governance and attribution
+
+Use only public official aggregate data. Never use microdata, identifiers, private or employer information, or secrets. Suppressed records remain suppressed; avoid reconstructing them by joins. Preserve source Japanese text, exact table/revision and citation; label transformations and translations, distinguish verified from draft, identify limitations. No government affiliation, medical advice, or claims beyond the evidence. No blanket licensing claim; consult the publisher and record exact terms and attribution before ingesting data. If unclear, block publication. Candidate datasets are not approved data. The sample is entirely synthetic.

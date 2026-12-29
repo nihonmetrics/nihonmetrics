@@ -1,0 +1,215 @@
+{
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "revision",
+    "synthetic",
+    "indicator_id",
+    "field_id",
+    "unit",
+    "datatype",
+    "meaning",
+    "definition",
+    "source",
+    "geography",
+    "time",
+    "grain",
+    "missingness",
+    "revisions",
+    "localized",
+    "comparability"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "indicator_id": {
+      "type": "string"
+    },
+    "field_id": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "datatype": {
+      "enum": [
+        "integer",
+        "number",
+        "string",
+        "boolean"
+      ]
+    },
+    "meaning": {
+      "type": "string"
+    },
+    "definition": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "publisher",
+        "original_ja_label",
+        "original_field",
+        "reference",
+        "accessed_at",
+        "license_status"
+      ]
+    },
+    "geography": {
+      "type": "object",
+      "required": [
+        "level",
+        "code_system",
+        "code"
+      ]
+    },
+    "time": {
+      "type": "object",
+      "required": [
+        "grain",
+        "calendar"
+      ]
+    },
+    "grain": {
+      "type": "array"
+    },
+    "missingness": {
+      "type": "object",
+      "required": [
+        "codes",
+        "zero_is_missing"
+      ]
+    },
+    "revisions": {
+      "type": "object",
+      "required": [
+        "policy",
+        "source_version"
+      ]
+    },
+    "localized": {
+      "type": "object",
+      "required": [
+        "en",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "type": "object",
+          "required": [
+            "label",
+            "description",
+            "translation_provenance",
+            "human_review"
+          ],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "translation_provenance": {
+              "type": "string"
+            },
+            "human_review": {
+              "type": "boolean"
+            }
+          }
+        },
+        "ja": {
+          "type": "object",
+          "required": [
+            "label",
+            "description",
+            "translation_provenance",
+            "human_review"
+          ],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "translation_provenance": {
+              "type": "string"
+            },
+            "human_review": {
+              "type": "boolean"
+            }
+          }
+        },
+        "zh": {
+          "type": "object",
+          "required": [
+            "label",
+            "description",
+            "translation_provenance",
+            "human_review"
+          ],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "translation_provenance": {
+              "type": "string"
+            },
+            "human_review": {
+              "type": "boolean"
+            }
+          }
+        },
+        "ko": {
+          "type": "object",
+          "required": [
+            "label",
+            "description",
+            "translation_provenance",
+            "human_review"
+          ],
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "translation_provenance": {
+              "type": "string"
+            },
+            "human_review": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "comparability": {
+      "type": "object",
+      "required": [
+        "comparable_joins",
+        "unsupported_joins",
+        "review_status"
+      ]
+    }
+  }
+}
