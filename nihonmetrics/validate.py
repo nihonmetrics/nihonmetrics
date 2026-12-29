@@ -60,6 +60,8 @@ def main():
     mode.add_argument("--rights", type=Path, help="check a release rights request")
     mode.add_argument("--semantic", type=Path, help="check a semantic registry (metadata only)")
     mode.add_argument("--source-candidates", type=Path, help="validate metadata-only population candidates")
+    mode.add_argument("--observations", type=Path, nargs=3, metavar=("REGISTRY", "MAPPING", "RAW"),
+                      help="validate a trusted synthetic staging batch and compressed round trips")
     args = parser.parse_args()
     try:
         if args.rights:
@@ -75,6 +77,15 @@ def main():
             from .source_candidates import validate_directory
             records = validate_directory(args.source_candidates)
             print(f"Validated {len(records)} population source candidates; no acquisition or publication approved.")
+        elif args.observations:
+            from . import observations, semantic
+            registry, mapping, raw = args.observations
+            records = observations.normalize(semantic.load_json(registry), semantic.load_json(mapping), raw.read_bytes())
+            for fmt in ("csv.gz", "parquet"):
+                encoded = observations.encode(records, fmt)
+                if observations.decode(encoded, fmt) != records or observations.encode(records, fmt) != encoded:
+                    raise ValueError("Staging encoding mismatch")
+            print(f"Validated {len(records)} synthetic staging observations and both compressed round trips. No publication.")
         else:
             print(f"Validated {validate()} synthetic rows and metadata. No official data verified.")
     except (OSError, ValueError) as error:

@@ -19,3 +19,10 @@ and #16 real acquisition after source-specific rights and scope approval.
 [#4](POPULATION-SOURCES.md) establishes four population/aging metadata-only
 candidates; exact historical inventory, rights and domain acquisition remain
 blocked under #16. No source is approved for release.
+
+[#8](OBSERVATIONS.md) establishes a synthetic-only observation normalization
+and historical inventory validation contract; explicit irregular periods use
+separate staging-only semantic v2.1.0. Existing v1 release contracts are
+unchanged. The first official release still requires #16 source-specific
+rights, inventory, scoped domain provisioning and real release enablement,
+plus #10/#11 as applicable and #12–13 publication integrity.

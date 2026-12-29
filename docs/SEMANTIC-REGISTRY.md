@@ -190,3 +190,10 @@ and three exact immutable #7 release bindings. The last command exercises
 the actual compressed v1 artifacts with the bound resolver and test-only
 rights reviews. No real dataset, checked-in human approval, network
 acquisition or publication. #10 and #11 remain separate tasks.
+
+## Staging extension (ADR 008)
+
+The separate [v2.1.0 staging schema](../schema/semantic-registry-v2.1.schema.json)
+supports explicit irregular point dates and inclusive intervals. Only
+synthetic entries and zero release bindings are permitted; existing v2.0.0
+pins remain unchanged. See [normalization and migration rationale](OBSERVATIONS.md).
