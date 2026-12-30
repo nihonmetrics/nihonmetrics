@@ -301,18 +301,8 @@ def validate_observations(entry, rows):
                 require(value >= 0, "Negative count")
 
 
-def check_join(registry, left, right):
-    """Review gate for exact semantic pair, never performs a data join."""
-    entries, _ = validate_registry(registry)
-    pair = []
-    for dataset, version, indicator_id in (left, right):
-        entry = entries.get((dataset,version))
-        require(entry is not None, "Unknown join endpoint/version")
-        indicator = next((i for i in entry["indicators"] if i["id"] == indicator_id),None)
-        require(indicator is not None, "Unknown join indicator")
-        pair.append((entry,indicator))
-    (a, ai), (b, bi) = pair
-    require(left != right and a["classification"] == b["classification"], "Invalid comparison classification")
+def require_compatible_join(a, ai, b, bi):
+    """Strict metadata compatibility only; no review or observation authorization."""
     def types(entry, indicator):
         by_id = {f["id"]:f for f in entry["fields"]}
         return [tuple(by_id[indicator[k]][p] for p in ("datatype","unit","definition_ja"))
@@ -327,6 +317,21 @@ def check_join(registry, left, right):
     require(a["geography"] == b["geography"] and a["time"] == b["time"]
             and grain_signature(a) == grain_signature(b), "Incompatible geography/time/row grain")
     require(a["coverage"] == b["coverage"] and not a["coverage"]["breaks"], "Incompatible coverage or revision break")
+
+
+def check_join(registry, left, right):
+    """Review gate for exact semantic pair, never performs a data join."""
+    entries, _ = validate_registry(registry)
+    pair = []
+    for dataset, version, indicator_id in (left, right):
+        entry = entries.get((dataset,version))
+        require(entry is not None, "Unknown join endpoint/version")
+        indicator = next((i for i in entry["indicators"] if i["id"] == indicator_id),None)
+        require(indicator is not None, "Unknown join indicator")
+        pair.append((entry,indicator))
+    (a, ai), (b, bi) = pair
+    require(left != right and a["classification"] == b["classification"], "Invalid comparison classification")
+    require_compatible_join(a, ai, b, bi)
     evidence = JOIN_REVIEWS.get((left,right))
     expected = [digest(a),digest(b)]
     require(type(evidence) is dict and evidence.get("semantic_sha256") == expected

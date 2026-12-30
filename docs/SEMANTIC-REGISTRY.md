@@ -167,10 +167,12 @@ It also requires a separately controlled approved review for the exact
 ordered pair of dataset/semantic versions and indicator IDs, with both
 entry digests, reviewer, evidence URL and review date after latest
 source retrieval. Unknown pairs or changed revisions fail. The exact
-equal-coverage policy is deliberately conservative; #11 will define
-reviewed overlap, conversions, revision boundaries, suppression and
-execution rules. The function does not perform a join, approve source
-rights or certify data; #7 continues rejecting all joined releases.
+equal-coverage policy is deliberately conservative. [ADR 011](COMPARABILITY.md)
+adds an observation-level gate with exact bound release and batch selectors,
+review evidence, temporal continuity and suppression checks. Overlap-only
+joins and conversions remain unsupported. This preliminary function does
+not perform a join, approve source rights or certify data; #7 continues
+rejecting all joined releases.
 Only tests inject fictional compatible pair reviews.
 
 ## Verification
@@ -189,7 +191,8 @@ population revisions, monthly retail counts, and a synthetic wage mean)
 and three exact immutable #7 release bindings. The last command exercises
 the actual compressed v1 artifacts with the bound resolver and test-only
 rights reviews. No real dataset, checked-in human approval, network
-acquisition or publication. #10 and #11 remain separate tasks.
+acquisition or publication. #10 human localization review remains separate; see ADR 011 for the
+synthetic observation-pair policy.
 
 ## Staging extension (ADR 008)
 
