@@ -36,3 +36,10 @@ exact typed values, original identifiers, explicit period/series inventory,
 lineage, revision and compressed round trips. Run
 `python3 -m tests.observations_fixture` for three independent staging
 batches and three exact #7 release bindings. No acquisition or publication.
+
+## Comparability
+
+[ADR 011](docs/COMPARABILITY.md) defines the default-deny, synthetic-only
+exact observation-pair API. Run `python3 -m tests.comparability_fixture`
+for verified temporal and cross-domain mock pairs, including a true zero.
+No official joins, computed statistics or publication are authorized.

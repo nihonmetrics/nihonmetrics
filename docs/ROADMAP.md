@@ -25,4 +25,10 @@ and historical inventory validation contract; explicit irregular periods use
 separate staging-only semantic v2.1.0. Existing v1 release contracts are
 unchanged. The first official release still requires #16 source-specific
 rights, inventory, scoped domain provisioning and real release enablement,
-plus #10/#11 as applicable and #12–13 publication integrity.
+plus #10 and approved real comparison evidence as applicable and #12–13
+publication integrity.
+
+[#11](COMPARABILITY.md) adds the default-deny exact-pair policy for
+synthetic normalized observations. Temporal comparisons and cross-series
+joins use separate rules; no real comparison is approved, no new
+joined release is supported and #16 remains separate.

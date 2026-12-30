@@ -25,3 +25,4 @@ jobs:
       - run: python3 -m nihonmetrics.validate --observations fixtures/observations/survey-registry.json fixtures/observations/survey-mapping.json fixtures/observations/survey-raw.json
       - run: python3 -m nihonmetrics.validate --observations fixtures/observations/interval-registry.json fixtures/observations/interval-mapping.json fixtures/observations/interval-raw.json
       - run: python3 -m tests.observations_fixture
+      - run: python3 -m tests.comparability_fixture
