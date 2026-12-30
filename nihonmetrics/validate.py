@@ -62,6 +62,8 @@ def main():
     mode.add_argument("--source-candidates", type=Path, help="validate metadata-only population candidates")
     mode.add_argument("--observations", type=Path, nargs=3, metavar=("REGISTRY", "MAPPING", "RAW"),
                       help="validate a trusted synthetic staging batch and compressed round trips")
+    mode.add_argument("--multisource", nargs=3, metavar=("BUNDLE", "DATASET", "VERSION"),
+                      help="offline v2 exact-reviewed multi-source staging bundle (never publish)")
     args = parser.parse_args()
     try:
         if args.rights:
@@ -77,6 +79,12 @@ def main():
             from .source_candidates import validate_directory
             records = validate_directory(args.source_candidates)
             print(f"Validated {len(records)} population source candidates; no acquisition or publication approved.")
+        elif args.multisource:
+            from . import multisource
+            root, dataset, version = args.multisource
+            verified = multisource.validate_local_bundle(root,dataset,version)
+            print(f"Validated {len(verified.rows)} staged observations; manifest "
+                  f"{verified.manifest_sha256}. Publication disabled.")
         elif args.observations:
             from . import observations, semantic
             registry, mapping, raw = args.observations

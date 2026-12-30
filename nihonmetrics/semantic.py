@@ -1,4 +1,5 @@
 """Portable semantic registry v2. Structural evidence is not publication approval."""
+from copy import deepcopy
 import hashlib
 import json
 import re
@@ -12,6 +13,8 @@ from .rights import require
 
 VERSION = "2.0.0"
 STAGING_VERSION = "2.1.0"
+MULTISOURCE_VERSION = "2.2.0"
+MULTISOURCE_BINDING = "2.0.0"
 BINDING_PROFILE = "1.0.0"
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "schema/semantic-registry-v2.schema.json"
 SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -19,6 +22,13 @@ VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
 STAGING_VALIDATOR = Draft202012Validator(
     json.loads(SCHEMA_PATH.with_name("semantic-registry-v2.1.schema.json").read_text(encoding="utf-8")),
     format_checker=FormatChecker())
+# Same entry language as v2.1, separate envelope and binding profile.
+# Release bindings live in the independently verified v2 release registry.
+MULTISOURCE_SCHEMA = deepcopy(STAGING_VALIDATOR.schema)
+MULTISOURCE_SCHEMA["title"] = "NihonMetrics semantic registry v2.2 (multi-source staging)"
+MULTISOURCE_SCHEMA["properties"]["schema_version"]["const"] = MULTISOURCE_VERSION
+MULTISOURCE_SCHEMA["properties"]["binding_profile"]["const"] = MULTISOURCE_BINDING
+MULTISOURCE_VALIDATOR = Draft202012Validator(MULTISOURCE_SCHEMA, format_checker=FormatChecker())
 STATES = ["observed", "missing", "unknown", "suppressed", "not_available", "not_applicable"]
 # Core-controlled review inventories. No verified translations or comparisons yet.
 TRANSLATION_REVIEWS = {}
@@ -210,6 +220,15 @@ def meaning(entry):
 
 def validate_registry(registry, previous=None):
     validator = STAGING_VALIDATOR if isinstance(registry, dict) and registry.get("schema_version") == STAGING_VERSION else VALIDATOR
+    return _validate_registry(registry, validator, previous, validate_registry)
+
+
+def validate_multisource_registry(registry, previous=None):
+    """V2.2 metadata only; official staging requires the separate rights/plan gate."""
+    return _validate_registry(registry, MULTISOURCE_VALIDATOR, previous, validate_multisource_registry)
+
+
+def _validate_registry(registry, validator, previous, recurse):
     errors = sorted(validator.iter_errors(registry), key=lambda e: str(list(e.absolute_path)))
     require(not errors, "Semantic schema mismatch: "+(errors[0].message if errors else ""))
     entries, bindings = {}, {}
@@ -256,7 +275,7 @@ def validate_registry(registry, previous=None):
     if previous is not None:
         require(previous["schema_version"] == registry["schema_version"],
                 "Registry schema migration requires explicit separate registry")
-        old_entries, old_bindings = validate_registry(previous)
+        old_entries, old_bindings = recurse(previous)
         require(all(entries.get(k) == v for k,v in old_entries.items()), "Immutable semantic history changed")
         require(all(bindings.get(k) == v for k,v in old_bindings.items()), "Immutable release binding changed")
     return entries, bindings
@@ -265,6 +284,11 @@ def validate_registry(registry, previous=None):
 def validate_observations(entry, rows):
     """Check canonical row shape and meaning; observations.py adds inventory/lineage QA."""
     require(entry["classification"] == "synthetic", "Official observation validation not enabled")
+    _validate_observations(entry, rows)
+
+
+def _validate_observations(entry, rows):
+    """Shared internal physical checks; admission is owned by the caller's gate."""
     fields = {f["id"]: f for f in entry["fields"]}
     names = {f["name"] for f in fields.values()}
     keys = [fields[k]["name"] for k in entry["row_grain"]]
