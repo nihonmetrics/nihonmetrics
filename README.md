@@ -43,3 +43,12 @@ batches and three exact #7 release bindings. No acquisition or publication.
 exact observation-pair API. Run `python3 -m tests.comparability_fixture`
 for verified temporal and cross-domain mock pairs, including a true zero.
 No official joins, computed statistics or publication are authorized.
+
+## Multi-source release staging (#16)
+
+[ADR 016-A](docs/MULTISOURCE.md) adds a separate versioned, exact-reviewed
+offline multi-source staging contract. Run `python3 -m tests.multisource_fixture`
+for fictional replay and compressed round trips. The [Population Estimates
+rights dossier](docs/POPULATION-ESTIMATES-RIGHTS-DOSSIER.md) is separately
+reviewable catalog/terms evidence, not an approval. No official adapter,
+rights approval, acquisition, or publication is enabled.

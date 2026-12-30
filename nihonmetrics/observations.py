@@ -145,6 +145,12 @@ def _normalize(registry, profile, raw_bytes, bound=None):
     require((profile["source_id"],profile["source_revision"],profile["snapshot_sha256"]) ==
             (source["id"],source["revision"],source["snapshot_sha256"]) and
             f.digest(raw_bytes) == source["snapshot_sha256"], "Source revision/snapshot mismatch")
+    return _normalize_entry(entry, profile, source, f.parse(raw_bytes), registry["schema_version"], bound)
+
+
+def _normalize_entry(entry, profile, source, raw, schema_version, bound=None, *,
+                     synthetic=True, value_reader=None, expected_inventory=None):
+    """Internal deterministic replay after the calling boundary checks source pins."""
     fmap = {x["name"]:x for x in entry["fields"]}
     columns = profile["columns"]
     fields(columns, set(fmap))
@@ -170,10 +176,12 @@ def _normalize(registry, profile, raw_bytes, bound=None):
                 and all(t is None or not f.token(t,r"[+-]?[0-9]+(?:\.[0-9]+)?") for t in tokens)
                 for tokens in missing.values()), "Numeric zero/value cannot be missing token")
     expected = inventory(entry, profile, fmap, source)
-    raw = f.parse(raw_bytes)
+    if expected_inventory is not None:
+        require(expected_inventory <= expected, "Source-series inventory exceeds mapped coverage")
+        expected = expected_inventory
     if bound is None:
         fields(raw, {"synthetic","revision","table_id","measures","rows"})
-        require(raw["synthetic"] is True and raw["revision"] == source["revision"] and
+        require(raw["synthetic"] is synthetic and raw["revision"] == source["revision"] and
                 raw["table_id"] == source["table_id"] and raw["measures"] ==
                 {i: {k:m[k] for k in ("original_unit","original_denominator")}
                  for i,m in profile["measures"].items()}, "Source header revision/table/unit/denominator mismatch")
@@ -206,7 +214,8 @@ def _normalize(registry, profile, raw_bytes, bound=None):
             state = mapping_lookup(statuses,original[sn])
             dtype = fmap[vn]["datatype"]
             if state == "observed":
-                value = field_type(original[vn],dtype)
+                value = (value_reader(ident, original[vn], dtype) if value_reader else
+                         field_type(original[vn],dtype))
             else:
                 require(original[vn] in missing[state], "Missing/suppressed status conflicts with raw value")
                 value = None
@@ -233,12 +242,12 @@ def _normalize(registry, profile, raw_bytes, bound=None):
                 table_id=source["table_id"],source_url=source["source_url"],source_revision=source["revision"],
                 released=source["released"],retrieved=source["retrieved"],snapshot_sha256=source["snapshot_sha256"],
                 rights_scope_sha256=source["rights_scope_sha256"],raw_row_sha256=s.digest(row),raw_json=canonical(row),
-                semantic_schema_version=registry["schema_version"],semantic_version=entry["semantic_version"],
+                semantic_schema_version=schema_version,semantic_version=entry["semantic_version"],
                 semantic_sha256=profile["semantic_sha256"],mapping_sha256=profile_sha,
                 data_version=data_version,manifest_sha256=manifest_sha))
         rows.append(normalized)
     require(seen == expected, "Incomplete observation coverage; missing cells need explicit status or declared gap")
-    s.validate_observations(entry, rows)
+    s._validate_observations(entry, rows)
     return sorted(records,key=lambda r:(r["dataset_id"],r["indicator_id"],r["period_start"],r["period_end"],
                                         r["geography_code"],r["dimensions_json"])), rows
 
