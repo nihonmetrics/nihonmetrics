@@ -1,6 +1,6 @@
 # NihonMetrics — Japan, in data.
 
-Independent, concept-stage public statistics workspace. Goal: make official Japanese aggregate data discoverable, reproducible, understandable in English, Japanese, Chinese and Korean. No government affiliation. Current demo uses **synthetic invented values only**; no official dataset is ingested or claimed.
+Independent, concept-stage public statistics workspace. Goal: make official Japanese aggregate data discoverable, reproducible, understandable in English, Japanese, Chinese and Korean. No government affiliation. Current demo uses **synthetic invented values only**; no official dataset is publicly released or claimed available. A separate private four-row staging plan is reviewed; see below.
 
 ## Start locally
 Install the pinned test dependency with `python3 -m pip install -r requirements.txt` on Python 3.12. Run `python3 -m unittest discover -s tests`, `python3 -m nihonmetrics.validate`, then `python3 -m http.server 8000 --directory web` and open http://localhost:8000. The original demo uses the standard library; the federation tests use pinned PyArrow; no paid service, API token or network access required.
@@ -13,7 +13,8 @@ Original project software is licensed under [Apache License 2.0](LICENSE). Data,
 
 See [NOTICE](NOTICE) and the [review checklist and official terms](docs/RIGHTS.md).
 Run `python3 -m nihonmetrics.validate --rights request.json` for a rights preflight.
-All real requests currently fail closed. The default command validates only the
+Only the exact reviewed four-source scope can pass rights preflight; all other
+real scopes fail closed. The default command validates only the
 pinned demo. Neither command publishes data.
 
 ## Federated releases
@@ -27,7 +28,7 @@ to existing immutable releases. Run `python3 -m nihonmetrics.validate --semantic
 for metadata validation and `python3 -m tests.semantic_fixture` for the
 synthetic end-to-end bound release verifier. Official publication is disabled.
 
-Population/aging metadata: [four source candidates and research gate](docs/POPULATION-SOURCES.md) (no official data acquired or approved).
+Population/aging metadata: [four source candidates and research gate](docs/POPULATION-SOURCES.md) (discovery records, not release approvals).
 
 ## Observation normalization
 
@@ -50,5 +51,6 @@ No official joins, computed statistics or publication are authorized.
 offline multi-source staging contract. Run `python3 -m tests.multisource_fixture`
 for fictional replay and compressed round trips. The [Population Estimates
 rights dossier](docs/POPULATION-ESTIMATES-RIGHTS-DOSSIER.md) is separately
-reviewable catalog/terms evidence, not an approval. No official adapter,
-rights approval, acquisition, or publication is enabled.
+reviewable catalog/terms evidence, not blanket approval. The [exact four-source
+2021–2024 owner review](docs/POPULATION-TOTALS-REVIEW-V1.md) authorizes only
+its facts-only private staging plan. No official publication is enabled.

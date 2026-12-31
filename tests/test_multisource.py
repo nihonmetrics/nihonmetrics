@@ -1,4 +1,4 @@
-"""Negative and positive contract tests. Every approval is an isolated mock."""
+"""Synthetic replay tests; real review inventory boundaries are tested separately."""
 import contextlib
 import io
 import unittest
@@ -298,9 +298,9 @@ class MultiSourceTests(unittest.TestCase):
             m.validate_release(reg,other,"1",reader)
         self.assertEqual(reads,[record["base_uri"]+"manifest.json"])
 
-    def test_no_production_approvals(self):
-        self.assertEqual(rights.REVIEWS,{})
-        self.assertEqual(m.PLAN_REVIEWS,{})
+    def test_no_unscoped_production_approvals(self):
+        self.assertEqual(set(rights.REVIEWS),{("demographics.estimates.total","1")})
+        self.assertEqual(set(m.PLAN_REVIEWS),{("demographics.estimates.total","1")})
         self.assertNotIn(m.SYNTHETIC_ADAPTER,m.OFFICIAL_ADAPTERS)
         # Official-shaped candidate is not grandfathered by the legacy rights gate.
         candidate=deepcopy(self.manifest["rights"])

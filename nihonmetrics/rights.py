@@ -3,8 +3,8 @@ import re
 from datetime import date, datetime, timezone
 from urllib.parse import urlsplit
 
-# Keyed by (canonical dataset ID, immutable version). No real clearances.
-REVIEWS = {}
+# Keyed by (canonical dataset ID, immutable version). Exact scoped decisions only.
+from .population_total_reviews import RIGHTS_REVIEWS as REVIEWS
 SCOPE = {
     "publisher", "table_id", "source_url", "revision", "released", "retrieved",
     "snapshot_sha256", "coverage", "gaps", "terms_url", "terms_revision",
