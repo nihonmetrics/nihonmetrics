@@ -112,10 +112,11 @@ Fictional reviews only live in test mocks; fixture IDs/URLs/classes cannot
 be promoted by renaming. Translation review remains the existing separate
 trusted human inventory; draft translations do not imply verification.
 
-No official adapter is registered. A later reviewed, versioned source
-adapter must decode the exact original file bytes with original row locators
-and reconcile totals and units before any official candidate can pass the
-staging gate. There is no acquisition or network code in this contract.
+Five exact source-specific candidate decoders are registered by the
+[private totals adapter](POPULATION-TOTALS-STAGING.md); code registration
+is not review or admission. Actual official candidates still need exact
+source rights and human plan evidence before validation; unresolved
+archive comparison and held editions remain blocked. There is no acquisition or network code in this contract.
 No rights approvals exist. Even successful reviewed real candidate replay
 would return `publication=False`; the public registry, domain release assets,
 chart/download consumers and official joins remain disabled. Separate
