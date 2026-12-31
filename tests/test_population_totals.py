@@ -152,17 +152,17 @@ class PopulationTotalAdapterTests(unittest.TestCase):
                 self.assertEqual(loc["state"],"needs_review")
                 self.assertIsNone(loc["review"])
 
-    def test_changed_terms_denied_and_no_admission_review(self):
+    def test_changed_terms_denied_and_wider_candidate_not_admitted(self):
         with self.assertRaisesRegex(ValueError,"terms snapshot"):
             p.make_plan(b"fictional terms")
-        self.assertEqual(rights.REVIEWS,{})
-        self.assertEqual(m.PLAN_REVIEWS,{})
         self.assertEqual(s.TRANSLATION_REVIEWS,{})
         self.assertEqual(set(m.OFFICIAL_ADAPTERS),{e.adapter for e in p.EDITIONS})
         with self.assertRaisesRegex(ValueError,"No exact audited"):
             rights.check_rights({"dataset_id":p.DATASET,"version":"1","sources":{"fake":{}}})
-        with self.assertRaisesRegex(ValueError,"No trusted exact staging plan"):
-            m.plan_review({"dataset_id":p.DATASET,"version":"1"},{},{})
+        with self.assertRaisesRegex(ValueError,"Changed or incomplete staging plan"):
+            m.plan_review({"dataset_id":p.DATASET,"version":"1",
+                           "manifest_sha256":"0"*64,"semantic_sha256":"0"*64},
+                          {},{"classification":"official_candidate"})
 
 
 if __name__=="__main__":

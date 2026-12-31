@@ -2,7 +2,9 @@
 
 [Issue #3](https://github.com/nihonmetrics/nihonmetrics/issues/3) · 2026-12-29
 
-**Zero datasets approved.** All [12 candidates](SOURCES.md) remain pending.
+**Zero datasets approved for public release.** All [12 discovery candidates](SOURCES.md)
+remain subject to dataset-specific gates. One [exact four-source private staging
+rights decision](POPULATION-TOTALS-REVIEW-V1.md) is recorded; it is not a release grant.
 The Apache-2.0 text in LICENSE applies to original software only. README,
 CONTRIBUTING and [NOTICE](../NOTICE) exclude data, branding and third-party
 content. Retain upstream notices, mark modified files and distribute the
@@ -55,8 +57,9 @@ retrieval YYYY-MM-DDThh:mm:ssZ, lowercase SHA-256, explicit coverage and gaps
 or api with the exact visible credit. Supported policy identifiers are
 PDL-1.0 and e-Stat-GJSTU-2.0. Other regimes require separate review and code.
 
-The core REVIEWS mapping is intentionally empty. Only tests inject mock
-decisions. Each (dataset ID, version) must match the complete reviewed set
+The core REVIEWS mapping contains only protected, explicitly reviewed scopes;
+the first four-source private decision is documented above. Only tests inject
+mock decisions. Each (dataset ID, version) must match the complete reviewed set
 and each scope exactly. Approval expires at the start of the expiry date UTC,
 at most 365 days after review (project policy). A changed citation, period,
 snapshot, route or terms bundle needs a new decision. No caller approval

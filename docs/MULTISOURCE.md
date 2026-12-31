@@ -117,7 +117,9 @@ Five exact source-specific candidate decoders are registered by the
 is not review or admission. Actual official candidates still need exact
 source rights and human plan evidence before validation; unresolved
 archive comparison and held editions remain blocked. There is no acquisition or network code in this contract.
-No rights approvals exist. Even successful reviewed real candidate replay
+The [specific 2021–2024 owner-attested rights and plan decisions](POPULATION-TOTALS-REVIEW-V1.md)
+are recorded for one exact four-source candidate. The wider five-source draft
+and other official candidates remain unapproved. Even successful reviewed real candidate replay
 would return `publication=False`; the public registry, domain release assets,
 chart/download consumers and official joins remain disabled. Separate
 release/quality approval and publication integration (#12/#13) are required.

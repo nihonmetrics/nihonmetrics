@@ -432,10 +432,14 @@ def build_checkpoint(root):
     else:
         raise ValueError("Unexpected rights approval; this tool is for pre-review only")
     try:
-        m.plan_review({"dataset_id":DATASET,"version":"1"},manifest,entry)
+        m.plan_review({"dataset_id":DATASET,"version":"1",
+                       "manifest_sha256":f.digest(f.json_bytes(manifest)),
+                       "semantic_sha256":s.digest(entry)},manifest,entry)
     except ValueError as error:
         plan_error=str(error)
-        require(plan_error=="No trusted exact staging plan review","Unexpected plan review state")
+        require(plan_error in {"No trusted exact staging plan review",
+                               "Changed or incomplete staging plan review"},
+                "Unexpected plan review state")
     else:
         raise ValueError("Unexpected plan approval; use reviewed entry point")
     # Deliberately no registry / public location. Checkpoint only binds a draft

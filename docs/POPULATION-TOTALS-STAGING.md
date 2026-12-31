@@ -6,6 +6,12 @@ checkpoint (2026-12-31 JST), not a new download, data permission, or a human
 review. It implements five exact ordinary-download decoders for the v2.0.0
 staging contract. Continue #16; #10, #12 and #13 remain separate.
 
+**Jan 1 follow-up:** the [separate exact 2021–2024 owner review](POPULATION-TOTALS-REVIEW-V1.md)
+records a narrow four-source plan. The five-source draft below remains
+unapproved. Its previous missing-plan denial now may be an exact-plan
+mismatch; neither path grants publication. The text below documents the
+earlier bounded adapter/checkpoint.
+
 ## Exact scope and rights evidence
 
 Rechecked the [e-Stat terms §1](https://www.e-stat.go.jp/en/terms-of-use)
