@@ -18,16 +18,17 @@ import pyarrow.parquet as pq
 
 from . import comparability as c, federation as f, observations as o, rights, semantic as s
 from .rights import fields, nonblank, require
+from .population_totals import adapters as population_total_adapters
 
 CONTRACT = "2.0.0"
 DEPENDENCIES = {"release": CONTRACT, "semantic": s.MULTISOURCE_VERSION,
                 "normalizer": CONTRACT, "encoder": f.ENCODER, "joins": [], "datasets": []}
 # Protected core decisions, never populated from a manifest or a caller flag.
 PLAN_REVIEWS = {}
-# Official adapters are deliberately empty until reviewed source-specific code.
+# Source-specific candidate decoders only; registration is NOT plan or rights approval.
 # Keys are immutable adapter version IDs; values decode EXACT original bytes
 # into (legacy-shaped source envelope, original row locators).
-OFFICIAL_ADAPTERS = {}
+OFFICIAL_ADAPTERS = population_total_adapters()
 SYNTHETIC_ADAPTER = "fictional-json-v1"
 CLASSIFICATIONS = {"synthetic": "synthetic_multisource_staging",
                    "official_candidate": "official_candidate_staging"}

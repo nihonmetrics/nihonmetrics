@@ -298,10 +298,10 @@ class MultiSourceTests(unittest.TestCase):
             m.validate_release(reg,other,"1",reader)
         self.assertEqual(reads,[record["base_uri"]+"manifest.json"])
 
-    def test_no_production_approvals_or_adapters(self):
+    def test_no_production_approvals(self):
         self.assertEqual(rights.REVIEWS,{})
         self.assertEqual(m.PLAN_REVIEWS,{})
-        self.assertEqual(m.OFFICIAL_ADAPTERS,{})
+        self.assertNotIn(m.SYNTHETIC_ADAPTER,m.OFFICIAL_ADAPTERS)
         # Official-shaped candidate is not grandfathered by the legacy rights gate.
         candidate=deepcopy(self.manifest["rights"])
         candidate["dataset_id"]="demographics.population-estimates"
