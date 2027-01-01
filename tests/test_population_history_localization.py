@@ -33,6 +33,8 @@ class HistoricalLocalizationTests(TestCase):
         patch.object(hp,"MAPPING_SHA",s.digest(self.mapping)).start()
         patch.object(rights,"REVIEWS",review).start()
         patch.object(m,"PLAN_REVIEWS",plan).start()
+        # Isolate the strictly pre-review synthetic fixture from later real approval.
+        patch.object(s,"TRANSLATION_REVIEWS",{}).start()
         self.temp=TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name)

@@ -1,8 +1,9 @@
 # #16 — Corrected historical staging review and private public candidate
 
-**Corrected stage admitted only.** No separate public-quality or language
-review, historical public release, new source acquisition, or site change.
-The original four-year population release remains immutable.
+**Corrected stage admitted; exact C and EN/JA D now recorded.**
+The following A/B section documents the earlier staging-only decision.
+No new source acquisition or site change. Publication itself requires
+separate protected domain verification; the original four-year release remains immutable.
 
 ## Actual exact A/B decision
 
@@ -82,13 +83,13 @@ python -m nihonmetrics.historical_publication verify /private/new-candidate \
   demographics.estimates.historical.jacorrected 1
 ```
 
-Only the proposed release location is shown; it does not exist.
+The commands use the exact proposed immutable domain release location.
 The first command admits exactly 25 private staged observations, with
 publication disabled. Preparation replays the actual pinned PDF and
 current exact A/B, reconstructs the staged byte hashes, produces a
 separate private manifest, JSON, deterministic CSV.gz and Parquet.
-Inspection is QA **not admission**; verify must deny until actual C on
-the candidate and all twelve exact D language targets are recorded and
+Inspection is QA **not admission**; verify requires actual C on
+the candidate and all twelve exact D language targets to be recorded and
 valid. The old identity's actual review hold is independently enforced.
 All comparison policies remain default-deny.
 
@@ -100,11 +101,31 @@ The dossier and private artifacts are retained separately, not in Git.
 A separate actual human C review must affirm the exact manifest,
 25-source-cell parity, precision, methodology and artifact bytes.
 D requires competent human review of the six English and six Japanese
-exact target payloads and provenance under the new identity. Neither
-review has been granted. Chinese and Korean remain draft. No source
-facts or raw data committed, no synthetic approvals are real reviews.
-Protected immutable domain release and website integration follow
-independent verification and actual gate admission.
+exact target payloads and provenance under the new identity.
+
+### Actual C and D decision
+
+[Transcribed scoped owner attestation](https://github.com/nihonmetrics/nihonmetrics/issues/16#issuecomment-8275856089):
+following delivery of the corrected candidate and exact dossier, the
+repository owner selected “Reviewed and approve C, EN and JA” at
+2027-01-01T07:21:37Z (16:21:37 JST), answering the question requiring
+personal review against official Table 2 and competent independent
+verification of all six Japanese payloads. This is the actual owner
+attestation, not a peer or GitHub review, credentials claim, or claim
+of personally computing hashes. Rose separately checked all three
+encodings, all 25 observations and all twelve targets against approved
+staging and previously verified source evidence.
+
+The [separate inventory](../nihonmetrics/population_history_public_reviews.py)
+records C and twelve D records, using the repository owner handle,
+actual UTC date and evidence URL. C expires on 2027-03-31 00:00 UTC,
+no later than A/B; D is bound to the exact object/language payload
+and the dated C/A/B gates are mandatory for admission. The exact
+reviewed manifest, registry, target wrapper and assets are unchanged.
+Chinese and Korean remain draft, no other years, joins or comparisons.
+No source facts or raw data committed to core; no synthetic approvals
+are real reviews. Protected immutable domain release and website
+integration follow independent verification and actual gate admission.
 
 #16 stays open. Scope 2000–2024 is not the complete historical
 population series. Future 1920–1999 and 2025 onward require separate

@@ -89,15 +89,13 @@ class ExactCorrectedReviews(TestCase):
         with self.assertRaisesRegex(ValueError,"Semantic source/rights scope mismatch"):
             m.source_rights(self.manifest,changed)
 
-    def test_expiry_and_no_c_d_or_comparability_authority(self):
+    def test_staging_expiry_and_no_inferred_comparability_authority(self):
         for when in (date(2026,12,31),date(2027,3,31)):
             with self.assertRaisesRegex(ValueError,"Stale or inconsistent"):
                 rights.check_source(self.scope,rights.REVIEWS[KEY][h.SOURCE],when)
             with patch.object(s,"date_today",return_value=when), self.assertRaisesRegex(ValueError,"Expired"):
                 m.plan_review(self.record,self.manifest,self.entry)
-        self.assertNotIn(KEY,p.QUALITY_REVIEWS)
-        self.assertFalse(any(k[:2]==KEY for k in s.TRANSLATION_REVIEWS))
         self.assertEqual(s.JOIN_REVIEWS,{})
         self.assertFalse(m.VerifiedStaging.__dataclass_fields__["publication"].default)
-        with self.assertRaisesRegex(ValueError,"No trusted separate public release quality"):
+        with patch.object(p,"QUALITY_REVIEWS",{}), self.assertRaisesRegex(ValueError,"No trusted separate public release quality"):
             p.quality(self.record,{},contract=hp.CONTRACT)

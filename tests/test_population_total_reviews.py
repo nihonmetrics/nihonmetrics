@@ -147,8 +147,8 @@ class ExactPopulationReviewTests(unittest.TestCase):
                     m.plan_review(self.record, {}, self.entry)
 
     def test_no_other_translation_or_join_review_granted(self):
-        self.assertEqual(len(s.TRANSLATION_REVIEWS), 12)
-        self.assertEqual({(ds,v) for ds,v,_,_ in s.TRANSLATION_REVIEWS}, {KEY})
+        self.assertEqual(sum(k[:2] == KEY for k in s.TRANSLATION_REVIEWS), 12)
+        self.assertEqual({(ds,v) for ds,v,_,_ in s.TRANSLATION_REVIEWS if ds == KEY[0]}, {KEY})
         self.assertEqual({lang for _,_,_,lang in s.TRANSLATION_REVIEWS}, {"en", "ja"})
         self.assertEqual(s.JOIN_REVIEWS, {})
         self.assertEqual(m.DEPENDENCIES["joins"], [])

@@ -19,7 +19,7 @@ class ExactPublicReviewTests(unittest.TestCase):
         self.manifest = dict(semantic_sha256=SEMANTIC, staging_manifest_sha256=STAGING)
 
     def test_exact_scope_and_dates(self):
-        self.assertEqual(set(p.QUALITY_REVIEWS), {KEY})
+        self.assertEqual({k for k in p.QUALITY_REVIEWS if k[0] == KEY[0]}, {KEY})
         self.assertEqual(r.REVIEWED_AT, "2027-01-01T00:20:04Z")
         with patch.object(s, "date_today", return_value=date(2027,1,1)):
             record = p.quality(self.record, self.manifest)
@@ -47,9 +47,11 @@ class ExactPublicReviewTests(unittest.TestCase):
     def test_only_confirmed_language_payloads(self):
         expected = {KEY+(KEY[0]+suffix,lang) for suffix in
                     ("",".period",".geography",".value",".state",".count") for lang in ("en","ja")}
-        self.assertEqual(set(s.TRANSLATION_REVIEWS), expected)
+        self.assertEqual({k for k in s.TRANSLATION_REVIEWS if k[:2] == KEY}, expected)
         self.assertEqual(len(expected), 12)
         for key, record in s.TRANSLATION_REVIEWS.items():
+            if key[:2] != KEY:
+                continue
             self.assertEqual(record["reviewer"],r.REVIEWER)
             self.assertEqual(record["reviewed_at"],"2027-01-01")
             self.assertEqual(record["evidence_url"],EVIDENCE)

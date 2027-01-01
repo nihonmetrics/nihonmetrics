@@ -137,9 +137,9 @@ class ExactHistoricalReviews(unittest.TestCase):
 
     def test_no_historical_public_quality_display_or_join_authority(self):
         self.assertNotIn(KEY, publication.QUALITY_REVIEWS)
-        self.assertEqual(set(publication.QUALITY_REVIEWS), {V1})
+        self.assertIn(V1, publication.QUALITY_REVIEWS)
         self.assertFalse(any(key[:2] == KEY for key in s.TRANSLATION_REVIEWS))
-        self.assertEqual({key[:2] for key in s.TRANSLATION_REVIEWS}, {V1})
+        self.assertIn(V1, {key[:2] for key in s.TRANSLATION_REVIEWS})
         self.assertEqual(s.JOIN_REVIEWS, {})
         self.assertEqual(m.DEPENDENCIES["joins"], [])
         self.assertFalse(m.VerifiedStaging.__dataclass_fields__["publication"].default)
