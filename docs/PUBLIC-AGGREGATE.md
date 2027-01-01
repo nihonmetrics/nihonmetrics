@@ -101,8 +101,9 @@ profile; do not put raw or large assets in core or Pages Git history.
    workflow dependency.
 
 The quality and language gates run **before** reading the curated data
-artifacts in public admission. The production inventories are empty for
-these decisions until a genuine review is recorded on protected core.
+artifacts in public admission. Production inventories default to no decision for unlisted targets; the
+[exact confirmed C/EN/JA receipt](POPULATION-PUBLIC-REVIEW-V1.md) covers
+only the first four-row candidate. This is not a hosting workflow.
 Test-only official-shaped stand-ins use invented data, mock reviews and
 mock adapters inside tests; none authorize real publication.
 

@@ -23,7 +23,7 @@ LIMIT = 10 * 1024 * 1024  # strict small-artifact profile, not a hosting quota
 LANGUAGES = ("en", "ja")
 # A separate human decision on the actual curated manifest and artifact hashes.
 # Never populate from caller input, a staging review, or a test fixture.
-QUALITY_REVIEWS = {}
+from .population_public_reviews import QUALITY_REVIEWS
 FORMATS = {"facts.json": ("json", "none"), "facts.csv.gz": ("csv", "gzip"),
            "facts.parquet": ("parquet", "zstd")}
 COLUMNS = ("dataset_id", "data_version", "indicator_id", "period_id", "reference_date",
