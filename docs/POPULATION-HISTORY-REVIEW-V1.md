@@ -109,7 +109,10 @@ tests cover changes of scopes, digests, dataset/version, dates,
 coverage, precision, and absence of historical C/D or join reviews.
 Original v1 public review inventories, format and profile remain intact.
 
-## Deliberate next increment: a historical public profile (not implemented)
+## Separate historical public profile (implemented; publication remains gated)
+
+See [the historical profile contract](POPULATION-HISTORICAL-PUBLIC.md).
+The following requirements are preserved; A/B is still staging only.
 
 The original public-aggregate-1.0.0 profile rejects internal methodology
 breaks. Do NOT delete the breaks or repurpose the initial cohort's
@@ -142,7 +145,8 @@ must:
 - Only after the profile is implemented, prepare a private public
   candidate and require new exact human C (quality) and D (language)
   decisions on its digests and display targets before any immutable
-  release or site update. No such candidate or decision here.
+  release or site update. The candidate and review dossier are private;
+  no C/D decision is recorded here.
 
 Issue #16 remains open. Do not change the publisher or other domain
 assets in this review-admission increment.
