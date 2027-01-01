@@ -12,6 +12,7 @@ import pyarrow as pa
 
 from . import federation as f, multisource as m, observations as o
 from . import population_history as h, publication as p, semantic as s, rights
+from . import population_history_localization as loc, population_history_correction_reviews as corrected
 from .rights import fields, nonblank, require
 
 CONTRACT = "public-historical-aggregate-1.0.0"
@@ -20,6 +21,35 @@ VERSION = "1"
 STAGE_SHA = "e787b60f49db42241bbd84ab7bc00d2a04e0bfd0dc809581ea7d9d136a4315f2"
 SEMANTIC_SHA = "6f6db1e1a6bad0185099c96a073a75f5fb50c8ab69ff30c1aa2670d484975bcf"
 MAPPING_SHA = "9bce40f410a032bd0dc38d069a11c894c34daa2f9c5fdcc7699b8b095f94e6ce"
+# The obsolete definition remains inspectable for audit but cannot enter
+# public admission, even if a caller supplies a newly pinned candidate.
+OBSOLETE_SEMANTIC_SHA = SEMANTIC_SHA
+OBSOLETE_MANIFEST_SHA = "321eec90f188e3aef3294a29100b02228861a16f6ad115cb3cdf58a456ffd22a"
+CORRECTED_STAGE_SHA = corrected.STAGE_SHA
+CORRECTED_SEMANTIC_SHA = corrected.SEMANTIC_SHA
+CORRECTED_MAPPING_SHA = corrected.MAPPING_SHA
+
+
+@dataclass(frozen=True)
+class Profile:
+    dataset: str
+    indicator: str
+    adapter: str
+    stage_sha: str
+    semantic_sha: str
+    mapping_sha: str
+
+
+def binding(dataset, version):
+    """Only the two explicit exact identities; no profile inferred from caller pins."""
+    require(version == VERSION, "Unsupported historical version")
+    if dataset == DATASET:
+        return Profile(DATASET, h.INDICATOR, h.ADAPTER, STAGE_SHA, SEMANTIC_SHA, MAPPING_SHA)
+    require(dataset == loc.DATASET, "Unsupported historical identity")
+    return Profile(loc.DATASET, loc.INDICATOR, loc.ADAPTER,
+                   CORRECTED_STAGE_SHA, CORRECTED_SEMANTIC_SHA, CORRECTED_MAPPING_SHA)
+
+
 COLUMNS = p.COLUMNS + ("observation_type", "methodology_boundary", "segment_id")
 SCHEMA = pa.schema(list(p.SCHEMA) + [
     pa.field(k, pa.string(), nullable=False) for k in COLUMNS[len(p.COLUMNS):]])
@@ -38,19 +68,19 @@ def exact(a, b):
 
 
 def profile(entry, stage, mapping):
-    """One unchanged public historical profile; all dates/scope are exact pins."""
-    key = (DATASET, VERSION)
-    require((entry["dataset_id"], stage["version"]) == key and
+    """Two explicit immutable bindings for the same source cohort."""
+    bound = binding(entry["dataset_id"], stage["version"])
+    require(stage["dataset_id"] == bound.dataset and
             entry["classification"] == "official_candidate" and
             entry["semantic_version"] == VERSION and stage["previous_sha256"] is None and
             stage["overlaps"] == {} and stage["publication_enabled"] is False and
-            s.digest(entry) == SEMANTIC_SHA and s.digest(stage) == STAGE_SHA,
+            s.digest(entry) == bound.semantic_sha and s.digest(stage) == bound.stage_sha,
             "Unsupported or changed exact historical staging/semantic profile")
-    require(stage["semantic_sha256"] == SEMANTIC_SHA and
+    require(stage["semantic_sha256"] == bound.semantic_sha and
             stage["dependencies"] == m.DEPENDENCIES and
             entry["time"] == dict(calendar="gregorian",frequency="annual",grain="annual",period_basis="point") and
             entry["geography"]["level"] == "national" and entry["geography"]["codes"] == [h.p.GEO] and
-            len(entry["indicators"]) == 1 and entry["indicators"][0]["id"] == h.INDICATOR and
+            len(entry["indicators"]) == 1 and entry["indicators"][0]["id"] == bound.indicator and
             len(entry["fields"]) == 4 and {x["role"] for x in entry["fields"]} ==
             {"period","geography","value","state"}, "Unsupported historical data grain")
     ind = entry["indicators"][0]
@@ -77,14 +107,14 @@ def profile(entry, stage, mapping):
     scope = stage["rights"]["sources"][h.SOURCE]
     # Exact mapping metadata, no raw source material in this profile.
     fields(mapping, {"contract","adapter","coverage","series_gaps","interpretation","units","profile"})
-    require(f.digest(f.json_bytes(mapping)) == MAPPING_SHA and
+    require(f.digest(f.json_bytes(mapping)) == bound.mapping_sha and
             stage["raw"][h.SOURCE]["mapping"] ==
                 f.descriptor(stage["raw"][h.SOURCE]["mapping"]["path"], f.json_bytes(mapping)) and
             scope["coverage"] == m.scoped_coverage(mapping) and
-            mapping["adapter"] == h.ADAPTER and mapping["contract"] == m.CONTRACT and
+            mapping["adapter"] == bound.adapter and mapping["contract"] == m.CONTRACT and
             exact(mapping["coverage"],entry["coverage"]) and not mapping["series_gaps"] and
-            exact(mapping["units"],{h.INDICATOR:dict(source_unit="thousand_person",factor=1000)}) and
-            mapping["profile"]["semantic_sha256"] == SEMANTIC_SHA,
+            exact(mapping["units"],{bound.indicator:dict(source_unit="thousand_person",factor=1000)}) and
+            mapping["profile"]["semantic_sha256"] == bound.semantic_sha,
             "Historical mapping pin, coverage or precision mismatch")
     return periods, expected
 
@@ -124,6 +154,7 @@ def check_facts(rows, entry, stage, mapping):
     round-trip parity, distinct from prepare()'s full pinned-source replay.
     """
     periods, expected = profile(entry,stage,mapping)
+    bound = binding(entry["dataset_id"], stage["version"])
     require(type(rows) is list and len(rows) == len(h.YEARS), "Missing/extra historical facts")
     raw_rows = []
     locators = []
@@ -145,15 +176,15 @@ def check_facts(rows, entry, stage, mapping):
         locators.append(row["source_locator"])
     source = entry["sources"][0]
     payload = dict(synthetic=False,revision=h.REVISION,table_id=h.TABLE,
-        measures={h.INDICATOR:dict(original_unit=h.UNIT,original_denominator=None)},rows=raw_rows)
+        measures={bound.indicator:dict(original_unit=h.UNIT,original_denominator=None)},rows=raw_rows)
     restored, _ = o._normalize_entry(entry,mapping["profile"],source,payload,s.MULTISOURCE_VERSION,
         synthetic=False,expected_inventory=expected,
         value_reader=lambda ident, value, dtype: m.exact_value(value,dtype,mapping["units"][ident],"person"))
     # Match the v2 staging provenance computation, including its bound vintage.
     for record, loc in zip(restored,locators):
         record.update(contract=m.CONTRACT,classification=m.CLASSIFICATIONS["official_candidate"],
-                      mapping_sha256=MAPPING_SHA,data_version=VERSION,source_locator=loc)
-        record["vintage_id"] = s.digest([record["vintage_id"],MAPPING_SHA,VERSION,m.CONTRACT])
+                      mapping_sha256=bound.mapping_sha,data_version=VERSION,source_locator=loc)
+        record["vintage_id"] = s.digest([record["vintage_id"],bound.mapping_sha,VERSION,m.CONTRACT])
     require(exact(rows,[project(row) for row in restored]), "Historical fact identity/provenance mismatch")
     fields(stage["artifacts"],set(f.FORMATS))
     for fmt,(form,compression) in f.FORMATS.items():
@@ -173,14 +204,14 @@ def make_assets(rows):
 
 
 def prepare(root, dataset, version, base_uri):
-    require((dataset,version)==(DATASET,VERSION),"Unsupported historical identity")
+    bound = binding(dataset,version)
     verified = m.validate_local_bundle(root,dataset,version)
     require(verified.classification=="official_candidate_staging" and not verified.publication and
-            verified.manifest_sha256==STAGE_SHA and verified.semantic_sha256==SEMANTIC_SHA,
+            verified.manifest_sha256==bound.stage_sha and verified.semantic_sha256==bound.semantic_sha,
             "Historical staging not exact approved candidate")
     root = Path(root)
     entry = next(x for x in s.load_json(root/"registry.json")["semantic"]["entries"]
-                 if x["dataset_id"]==dataset and s.digest(x)==SEMANTIC_SHA)
+                 if x["dataset_id"]==dataset and s.digest(x)==bound.semantic_sha)
     directory = root/"releases"/dataset/version
     stage = p.canonical((directory/"manifest.json").read_bytes())
     mapping_path = stage["raw"][h.SOURCE]["mapping"]["path"]
@@ -192,7 +223,7 @@ def prepare(root, dataset, version, base_uri):
     check_facts(rows,entry,stage,mapping)
     assets,blobs = make_assets(rows)
     manifest = dict(contract=CONTRACT,dataset_id=dataset,version=version,semantic=entry,
-        semantic_sha256=SEMANTIC_SHA,staging_manifest_sha256=STAGE_SHA,
+        semantic_sha256=bound.semantic_sha,staging_manifest_sha256=bound.stage_sha,
         staging_plan_review_sha256=verified.plan_review_sha256,
         rights_review_sha256=s.digest(rights.REVIEWS[(dataset,version)]),
         private_staging_evidence=stage,source_mapping=mapping,
@@ -210,21 +241,23 @@ def prepare(root, dataset, version, base_uri):
 
 def read_manifest(record,dataset,version,reader):
     fields(record,{"contract","dataset_id","version","base_uri","manifest_sha256"})
-    require(record["contract"]==CONTRACT and (dataset,version)==(DATASET,VERSION)==
-            (record["dataset_id"],record["version"]),"Unsupported/unregistered historical contract or identity")
+    require(record["contract"]==CONTRACT and (dataset,version)==(record["dataset_id"],record["version"])
+            and (dataset,version) in {(DATASET,VERSION),(loc.DATASET,VERSION)},
+            "Unsupported/unregistered historical contract or identity")
+    bound = binding(dataset,version)
     f.base_uri(record["base_uri"])
     m.scoped_url(record["base_uri"],False)
     blob=reader(record["base_uri"]+"manifest.json")
-    require(type(blob) is bytes and f.digest(blob)==record["manifest_sha256"],"Historical manifest checksum mismatch")
+    require(type(blob) is bytes and 0<len(blob)<p.LIMIT and f.digest(blob)==record["manifest_sha256"],"Historical manifest checksum mismatch")
     manifest=p.canonical(blob)
     fields(manifest,MANIFEST_FIELDS)
     require(all(manifest[k]==record[k] for k in ("contract","dataset_id","version")) and
-            manifest["staging_manifest_sha256"]==STAGE_SHA and manifest["semantic_sha256"]==SEMANTIC_SHA,
+            manifest["staging_manifest_sha256"]==bound.stage_sha and manifest["semantic_sha256"]==bound.semantic_sha,
             "Historical manifest identity or evidence pin mismatch")
     entry=manifest["semantic"]
     s.validate_multisource_registry(dict(schema_version=s.MULTISOURCE_VERSION,
         binding_profile=s.MULTISOURCE_BINDING,entries=[entry],bindings=[]))
-    require(s.digest(entry)==SEMANTIC_SHA and exact(manifest["display_targets"],p.display_pins(entry)),
+    require(s.digest(entry)==bound.semantic_sha and exact(manifest["display_targets"],p.display_pins(entry)),
             "Changed historical semantics or display targets")
     stage=p.stage_evidence(manifest,entry)
     profile(entry,stage,manifest["source_mapping"])
@@ -270,6 +303,9 @@ class VerifiedHistorical:
 def validate(record,dataset,version,reader):
     """Only exact C/D can admit; no public fact assets read before both gates."""
     manifest=read_manifest(record,dataset,version,reader)
+    require(record["manifest_sha256"] != OBSOLETE_MANIFEST_SHA and
+            manifest["semantic_sha256"] != OBSOLETE_SEMANTIC_SHA,
+            "Obsolete historical JA definition is on review hold")
     quality=p.quality(record,manifest,contract=CONTRACT)
     display=p.verified_display(manifest["semantic"])
     # Exact language reviews belong to this semantic entry, not the earlier
