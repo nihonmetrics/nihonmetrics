@@ -26,6 +26,8 @@ from .population_history import ADAPTER as HISTORY_ADAPTER, decode_source as his
 
 from .population_history_localization import ADAPTER as HISTORY_JA_ADAPTER, decode_source as history_ja_adapter
 
+from .population_archive1972 import ADAPTER as ARCHIVE_1972_ADAPTER, decode_source as archive_1972_adapter
+
 PLAN_REVIEWS = TOTAL_PLAN_REVIEWS | HISTORY_PLAN_REVIEWS | CORRECTED_HISTORY_PLAN_REVIEWS
 
 CONTRACT = "2.0.0"
@@ -35,7 +37,8 @@ DEPENDENCIES = {"release": CONTRACT, "semantic": s.MULTISOURCE_VERSION,
 # Keys are immutable adapter version IDs; values decode EXACT original bytes
 # into (legacy-shaped source envelope, original row locators).
 OFFICIAL_ADAPTERS = population_total_adapters() | {HISTORY_ADAPTER: history_adapter,
-                                                   HISTORY_JA_ADAPTER: history_ja_adapter}
+                                                   HISTORY_JA_ADAPTER: history_ja_adapter,
+                                                   ARCHIVE_1972_ADAPTER: archive_1972_adapter}
 SYNTHETIC_ADAPTER = "fictional-json-v1"
 CLASSIFICATIONS = {"synthetic": "synthetic_multisource_staging",
                    "official_candidate": "official_candidate_staging"}
