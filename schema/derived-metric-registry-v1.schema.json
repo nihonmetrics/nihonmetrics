@@ -1,0 +1,857 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NihonMetrics derived metric registry, synthetic-bound profile 1.0.0",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,8}$"
+    },
+    "metric_id": {
+      "type": "string",
+      "pattern": "^mock\\.metrics(?:\\.[a-z][a-z0-9]*)+$"
+    },
+    "period_id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(?:-(?:0[1-9]|1[0-2]))?$"
+    },
+    "count_unit": {
+      "enum": [
+        "count",
+        "establishment",
+        "person",
+        "transaction"
+      ]
+    },
+    "output_unit": {
+      "enum": [
+        "count",
+        "dimensionless",
+        "establishment",
+        "index",
+        "percent",
+        "person",
+        "transaction"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "endpoint": {
+      "type": "object",
+      "properties": {
+        "dataset_id": {
+          "$ref": "#/$defs/text"
+        },
+        "indicator_id": {
+          "$ref": "#/$defs/text"
+        },
+        "semantic_schema_version": {
+          "$ref": "#/$defs/text"
+        },
+        "semantic_version": {
+          "$ref": "#/$defs/version"
+        },
+        "semantic_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "data_version": {
+          "$ref": "#/$defs/version"
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_id": {
+          "$ref": "#/$defs/text"
+        },
+        "source_revision": {
+          "$ref": "#/$defs/text"
+        },
+        "snapshot_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "rights_scope_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "mapping_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "observation_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "vintage_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "batch_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "indicator_id",
+        "semantic_schema_version",
+        "semantic_version",
+        "semantic_sha256",
+        "data_version",
+        "manifest_sha256",
+        "source_id",
+        "source_revision",
+        "snapshot_sha256",
+        "rights_scope_sha256",
+        "mapping_sha256",
+        "observation_id",
+        "vintage_id",
+        "batch_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "coordinate": {
+      "type": "object",
+      "properties": {
+        "geography_system": {
+          "$ref": "#/$defs/text"
+        },
+        "geography_version": {
+          "$ref": "#/$defs/text"
+        },
+        "geography_level": {
+          "$ref": "#/$defs/text"
+        },
+        "geography_code": {
+          "$ref": "#/$defs/text"
+        },
+        "calendar": {
+          "$ref": "#/$defs/text"
+        },
+        "grain": {
+          "$ref": "#/$defs/text"
+        },
+        "frequency": {
+          "$ref": "#/$defs/text"
+        },
+        "period_basis": {
+          "$ref": "#/$defs/text"
+        },
+        "dimensions_json": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "geography_system",
+        "geography_version",
+        "geography_level",
+        "geography_code",
+        "calendar",
+        "grain",
+        "frequency",
+        "period_basis",
+        "dimensions_json"
+      ],
+      "additionalProperties": false
+    },
+    "period_info": {
+      "type": "object",
+      "properties": {
+        "period_id": {
+          "$ref": "#/$defs/period_id"
+        },
+        "period_start": {
+          "$ref": "#/$defs/date"
+        },
+        "period_end": {
+          "$ref": "#/$defs/date"
+        },
+        "reference_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "period_id",
+        "period_start",
+        "period_end",
+        "reference_date"
+      ],
+      "additionalProperties": false
+    },
+    "source_scope": {
+      "type": "object",
+      "properties": {
+        "api_credit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "citation": {
+          "$ref": "#/$defs/text"
+        },
+        "coverage": {
+          "$ref": "#/$defs/text"
+        },
+        "gaps": {
+          "$ref": "#/$defs/text"
+        },
+        "license": {
+          "$ref": "#/$defs/text"
+        },
+        "publisher": {
+          "$ref": "#/$defs/text"
+        },
+        "released": {
+          "$ref": "#/$defs/text"
+        },
+        "retrieved": {
+          "$ref": "#/$defs/text"
+        },
+        "revision": {
+          "$ref": "#/$defs/text"
+        },
+        "route": {
+          "$ref": "#/$defs/text"
+        },
+        "snapshot_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_url": {
+          "$ref": "#/$defs/text"
+        },
+        "table_id": {
+          "$ref": "#/$defs/text"
+        },
+        "terms_revision": {
+          "$ref": "#/$defs/text"
+        },
+        "terms_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "terms_url": {
+          "$ref": "#/$defs/text"
+        },
+        "transformation": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "api_credit",
+        "citation",
+        "coverage",
+        "gaps",
+        "license",
+        "publisher",
+        "released",
+        "retrieved",
+        "revision",
+        "route",
+        "snapshot_sha256",
+        "source_url",
+        "table_id",
+        "terms_revision",
+        "terms_sha256",
+        "terms_url",
+        "transformation"
+      ],
+      "additionalProperties": false
+    },
+    "translation": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "definition": {
+          "$ref": "#/$defs/text"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "synthetic"
+            },
+            "author": {
+              "$ref": "#/$defs/text"
+            },
+            "created_at": {
+              "$ref": "#/$defs/date"
+            },
+            "source_definition_sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "method",
+            "author",
+            "created_at",
+            "source_definition_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "state": {
+          "enum": [
+            "draft",
+            "needs_review"
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "review": {
+          "const": null
+        }
+      },
+      "required": [
+        "label",
+        "definition",
+        "provenance",
+        "state",
+        "flags",
+        "review"
+      ],
+      "additionalProperties": false
+    },
+    "formula": {
+      "type": "object",
+      "properties": {
+        "operator": {
+          "enum": [
+            "difference",
+            "yoy_growth",
+            "ratio",
+            "share",
+            "per_capita",
+            "rolling_average",
+            "rebase"
+          ]
+        },
+        "window": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 60
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline_period": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/period_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "denominator_relationship": {
+          "enum": [
+            "none",
+            "same_unit",
+            "part_of_whole",
+            "population"
+          ]
+        },
+        "relationship_note": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "operator",
+        "window",
+        "baseline_period",
+        "denominator_relationship",
+        "relationship_note"
+      ],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "missing": {
+          "const": "reject"
+        },
+        "gap": {
+          "const": "reject"
+        },
+        "edge": {
+          "const": "reject"
+        },
+        "zero_denominator": {
+          "const": "reject"
+        },
+        "negative_denominator": {
+          "const": "reject"
+        },
+        "alignment": {
+          "const": "exact"
+        },
+        "revision": {
+          "const": "pinned"
+        },
+        "aggregation": {
+          "const": "none_except_declared_rolling_average"
+        },
+        "comparability": {
+          "const": "exact_pair_review"
+        }
+      },
+      "required": [
+        "missing",
+        "gap",
+        "edge",
+        "zero_denominator",
+        "negative_denominator",
+        "alignment",
+        "revision",
+        "aggregation",
+        "comparability"
+      ],
+      "additionalProperties": false
+    },
+    "rounding": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "half_even"
+        },
+        "decimal_places": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        }
+      },
+      "required": [
+        "mode",
+        "decimal_places"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "coordinate": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "unit": {
+          "$ref": "#/$defs/count_unit"
+        },
+        "source_scope": {
+          "$ref": "#/$defs/source_scope"
+        }
+      },
+      "required": [
+        "anchor",
+        "coordinate",
+        "unit",
+        "source_scope"
+      ],
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "object",
+      "properties": {
+        "metric_id": {
+          "$ref": "#/$defs/metric_id"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "previous_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision_note": {
+          "$ref": "#/$defs/text"
+        },
+        "classification": {
+          "const": "synthetic"
+        },
+        "origin": {
+          "const": "nihonmetrics_calculated"
+        },
+        "definition_ja": {
+          "$ref": "#/$defs/text"
+        },
+        "purpose": {
+          "$ref": "#/$defs/text"
+        },
+        "localized": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "$ref": "#/$defs/translation"
+            },
+            "ja": {
+              "$ref": "#/$defs/translation"
+            },
+            "zh": {
+              "$ref": "#/$defs/translation"
+            },
+            "ko": {
+              "$ref": "#/$defs/translation"
+            }
+          },
+          "required": [
+            "en",
+            "ja",
+            "zh",
+            "ko"
+          ],
+          "additionalProperties": false
+        },
+        "unit": {
+          "$ref": "#/$defs/output_unit"
+        },
+        "formula": {
+          "$ref": "#/$defs/formula"
+        },
+        "policy": {
+          "$ref": "#/$defs/policy"
+        },
+        "rounding": {
+          "$ref": "#/$defs/rounding"
+        },
+        "inputs": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "$ref": "#/$defs/input"
+            },
+            "denominator": {
+              "$ref": "#/$defs/input"
+            }
+          },
+          "required": [
+            "primary"
+          ],
+          "additionalProperties": false
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "metric_id",
+        "version",
+        "previous_sha256",
+        "revision_note",
+        "classification",
+        "origin",
+        "definition_ja",
+        "purpose",
+        "localized",
+        "unit",
+        "formula",
+        "policy",
+        "rounding",
+        "inputs",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "contract": {
+          "const": "1.0.0"
+        },
+        "metric_id": {
+          "$ref": "#/$defs/metric_id"
+        },
+        "metric_version": {
+          "$ref": "#/$defs/version"
+        },
+        "metric_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "target_period": {
+          "$ref": "#/$defs/period_id"
+        }
+      },
+      "required": [
+        "contract",
+        "metric_id",
+        "metric_version",
+        "metric_sha256",
+        "target_period"
+      ],
+      "additionalProperties": false
+    },
+    "lineage": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "enum": [
+            "primary",
+            "denominator"
+          ]
+        },
+        "usage": {
+          "enum": [
+            "baseline",
+            "current",
+            "continuity",
+            "window",
+            "numerator",
+            "denominator",
+            "baseline_current"
+          ]
+        },
+        "selector": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "coordinate": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "period": {
+          "$ref": "#/$defs/period_info"
+        },
+        "exact_value": {
+          "$ref": "#/$defs/text"
+        },
+        "unit": {
+          "$ref": "#/$defs/count_unit"
+        },
+        "measure_json": {
+          "$ref": "#/$defs/text"
+        },
+        "denominator_json": {
+          "$ref": "#/$defs/text"
+        },
+        "source_scope": {
+          "$ref": "#/$defs/source_scope"
+        },
+        "rights_review_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "role",
+        "usage",
+        "selector",
+        "coordinate",
+        "period",
+        "exact_value",
+        "unit",
+        "measure_json",
+        "denominator_json",
+        "source_scope",
+        "rights_review_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "enum": [
+            "temporal",
+            "join"
+          ]
+        },
+        "request_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "review_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "left_observation_id": {
+          "$ref": "#/$defs/sha256"
+        },
+        "right_observation_id": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "operation",
+        "request_sha256",
+        "review_sha256",
+        "left_observation_id",
+        "right_observation_id"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "contract": {
+          "const": "1.0.0"
+        },
+        "classification": {
+          "const": "synthetic_derived"
+        },
+        "origin": {
+          "const": "nihonmetrics_calculated"
+        },
+        "publication": {
+          "const": false
+        },
+        "metric_id": {
+          "$ref": "#/$defs/metric_id"
+        },
+        "metric_version": {
+          "$ref": "#/$defs/version"
+        },
+        "metric_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "request_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "target_period": {
+          "$ref": "#/$defs/period_info"
+        },
+        "coordinate": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "formula": {
+          "$ref": "#/$defs/formula"
+        },
+        "unit": {
+          "$ref": "#/$defs/output_unit"
+        },
+        "state": {
+          "const": "observed"
+        },
+        "exact": {
+          "type": "object",
+          "properties": {
+            "numerator": {
+              "type": "string",
+              "pattern": "^-?(?:0|[1-9][0-9]*)$"
+            },
+            "denominator": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "additionalProperties": false
+        },
+        "rounded": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$"
+            },
+            "rounding": {
+              "$ref": "#/$defs/rounding"
+            }
+          },
+          "required": [
+            "value",
+            "rounding"
+          ],
+          "additionalProperties": false
+        },
+        "lineage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lineage"
+          },
+          "minItems": 1,
+          "maxItems": 600
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/comparison"
+          },
+          "minItems": 0,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "contract",
+        "classification",
+        "origin",
+        "publication",
+        "metric_id",
+        "metric_version",
+        "metric_sha256",
+        "request_sha256",
+        "target_period",
+        "coordinate",
+        "formula",
+        "unit",
+        "state",
+        "exact",
+        "rounded",
+        "lineage",
+        "comparisons"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "1.0.0"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/metric"
+      },
+      "minItems": 1,
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "contract",
+    "metrics"
+  ],
+  "additionalProperties": false
+}
