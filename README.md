@@ -58,3 +58,11 @@ records the exact reviewed display and public quality scope; actual release
 publication is a separate protected demographics step.
 
 - [Public aggregate release admission (initial small profile)](docs/PUBLIC-AGGREGATE.md) — independent quality/language review and exact chart/table/download parity; no publication by preparation.
+
+## Derived metrics
+
+[ADR 021](docs/DERIVED-METRICS.md) defines versioned declarative derived metrics
+with exact immutable bound sources, rational arithmetic, and unchanged #11
+review requirements. Run `python -m nihonmetrics.metrics validate fixtures/metrics/registry.json`
+and `python -m tests.metrics_fixture` for the synthetic-only reference. No
+official derived comparisons or publication are enabled.

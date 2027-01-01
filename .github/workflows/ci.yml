@@ -27,3 +27,5 @@ jobs:
       - run: python3 -m tests.observations_fixture
       - run: python3 -m tests.comparability_fixture
       - run: python3 -m tests.multisource_fixture
+      - run: python3 -m nihonmetrics.metrics validate fixtures/metrics/registry.json
+      - run: python3 -m tests.metrics_fixture

@@ -32,3 +32,9 @@ publication integrity.
 synthetic normalized observations. Temporal comparisons and cross-series
 joins use separate rules; no real comparison is approved, no new
 joined release is supported and #16 remains separate.
+
+[#21](DERIVED-METRICS.md) defines the synthetic-bound versioned derived-metric
+registry and calculation engine (seven declarative operators, exact source
+replay and comparison evidence). #22 applies a domain pack only when a real
+reviewed comparison profile permits the operation; #23 consumes the exact
+verified result/source versions. No official derived facts approved here.
