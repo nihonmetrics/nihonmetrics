@@ -7,6 +7,11 @@ profile. Existing readers must reject the new contract until explicitly
 upgraded. This is not permission to publish or replace the immutable
 2021–2024 original-edition release.
 
+**Review hold:** the initial historical candidate has an authoritative JA
+geography wording error; do not request C/D on it. See the separate
+[private correction draft and exact review requirements](POPULATION-HISTORY-JA-CORRECTION.md).
+This profile remains unchanged and rejects the corrected identity.
+
 ## Source scope and scientific semantics
 
 The [exact A/B review](POPULATION-HISTORY-REVIEW-V1.md) binds a single
