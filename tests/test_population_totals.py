@@ -155,7 +155,7 @@ class PopulationTotalAdapterTests(unittest.TestCase):
     def test_changed_terms_denied_and_wider_candidate_not_admitted(self):
         with self.assertRaisesRegex(ValueError,"terms snapshot"):
             p.make_plan(b"fictional terms")
-        self.assertEqual({(ds,v,lang) for ds,v,_,lang in s.TRANSLATION_REVIEWS},
+        self.assertEqual({(ds,v,lang) for ds,v,_,lang in s.TRANSLATION_REVIEWS if ds == p.DATASET},
                          {(p.DATASET,"1","en"),(p.DATASET,"1","ja")})
         self.assertEqual(set(m.OFFICIAL_ADAPTERS),{e.adapter for e in p.EDITIONS} | {"bureau-pop-history-2024np-table2-v1",
             "bureau-pop-history-2024np-table2-v1-ja-corrected"})

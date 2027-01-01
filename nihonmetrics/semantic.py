@@ -31,7 +31,9 @@ MULTISOURCE_SCHEMA["properties"]["binding_profile"]["const"] = MULTISOURCE_BINDI
 MULTISOURCE_VALIDATOR = Draft202012Validator(MULTISOURCE_SCHEMA, format_checker=FormatChecker())
 STATES = ["observed", "missing", "unknown", "suppressed", "not_available", "not_applicable"]
 # Core-controlled review inventories. Exact reviewed display targets only.
-from .population_public_reviews import TRANSLATION_REVIEWS
+from .population_public_reviews import TRANSLATION_REVIEWS as ORIGINAL_TRANSLATION_REVIEWS
+from .population_history_public_reviews import TRANSLATION_REVIEWS as HISTORICAL_TRANSLATION_REVIEWS
+TRANSLATION_REVIEWS = {**ORIGINAL_TRANSLATION_REVIEWS, **HISTORICAL_TRANSLATION_REVIEWS}
 JOIN_REVIEWS = {}
 COUNTS = {"count", "person", "establishment", "transaction"}
 MEASURES = {
