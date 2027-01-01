@@ -100,7 +100,9 @@ itself. Recheck when the source meaning/text or the translation changes.
 Synthetic translations cannot claim verified state even with mock review
 data. An official candidate can be structurally valid without reviewed
 translations, but this fact never enables publication. Core trusted
-review maps remain empty. #10 owns actual multilingual reviewer
+review maps default to deny unlisted targets. The exact [C/EN/JA review
+receipt](POPULATION-PUBLIC-REVIEW-V1.md) covers only the first population
+release display projection. #10 owns actual multilingual reviewer
 authorization, evidence retention, workflow, editorial QA and status UI.
 No assertion of reviewer identity can be proven from metadata alone.
 

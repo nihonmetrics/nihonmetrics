@@ -155,7 +155,8 @@ class PopulationTotalAdapterTests(unittest.TestCase):
     def test_changed_terms_denied_and_wider_candidate_not_admitted(self):
         with self.assertRaisesRegex(ValueError,"terms snapshot"):
             p.make_plan(b"fictional terms")
-        self.assertEqual(s.TRANSLATION_REVIEWS,{})
+        self.assertEqual({(ds,v,lang) for ds,v,_,lang in s.TRANSLATION_REVIEWS},
+                         {(p.DATASET,"1","en"),(p.DATASET,"1","ja")})
         self.assertEqual(set(m.OFFICIAL_ADAPTERS),{e.adapter for e in p.EDITIONS})
         with self.assertRaisesRegex(ValueError,"No exact audited"):
             rights.check_rights({"dataset_id":p.DATASET,"version":"1","sources":{"fake":{}}})

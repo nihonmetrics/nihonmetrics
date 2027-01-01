@@ -146,8 +146,10 @@ class ExactPopulationReviewTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Expired or inconsistent staging plan review"):
                     m.plan_review(self.record, {}, self.entry)
 
-    def test_no_translation_or_join_review_granted(self):
-        self.assertEqual(s.TRANSLATION_REVIEWS, {})
+    def test_no_other_translation_or_join_review_granted(self):
+        self.assertEqual(len(s.TRANSLATION_REVIEWS), 12)
+        self.assertEqual({(ds,v) for ds,v,_,_ in s.TRANSLATION_REVIEWS}, {KEY})
+        self.assertEqual({lang for _,_,_,lang in s.TRANSLATION_REVIEWS}, {"en", "ja"})
         self.assertEqual(s.JOIN_REVIEWS, {})
         self.assertEqual(m.DEPENDENCIES["joins"], [])
         self.assertFalse(m.VerifiedStaging.__dataclass_fields__["publication"].default)

@@ -53,6 +53,8 @@ for fictional replay and compressed round trips. The [Population Estimates
 rights dossier](docs/POPULATION-ESTIMATES-RIGHTS-DOSSIER.md) is separately
 reviewable catalog/terms evidence, not blanket approval. The [exact four-source
 2021–2024 owner review](docs/POPULATION-TOTALS-REVIEW-V1.md) authorizes only
-its facts-only private staging plan. No official publication is enabled.
+its facts-only private staging plan. The [separate C/EN/JA receipt](docs/POPULATION-PUBLIC-REVIEW-V1.md)
+records the exact reviewed display and public quality scope; actual release
+publication is a separate protected demographics step.
 
 - [Public aggregate release admission (initial small profile)](docs/PUBLIC-AGGREGATE.md) — independent quality/language review and exact chart/table/download parity; no publication by preparation.
