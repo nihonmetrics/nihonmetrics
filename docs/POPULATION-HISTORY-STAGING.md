@@ -1,9 +1,12 @@
 # #16 — Single-vintage historical population totals (2000–2024)
 
-Status: **private candidate; not admitted, not published.** The existing
+Status: **private staging only; no publication.** This document describes
+the pre-review candidate preparation at PR #32. The subsequent
+[exact owner A/B review](POPULATION-HISTORY-REVIEW-V1.md) admits only that
+unchanged candidate when replay and the current review dates pass. The existing
 [2021–2024 release](https://github.com/nihonmetrics/demographics/releases/tag/population-totals-v1)
-remains immutable. No source PDF, workbook, observations, or human decisions
-are committed with this increment.
+remains immutable. No source PDF, workbook or official observations are
+committed.
 
 ## Source and exact scope
 
@@ -120,7 +123,8 @@ row grain are retained. No internal coverage gaps; no claim of coverage
 outside 2000–2024. EN/JA/ZH/KO definitions are draft, all needs_review;
 no verified labels or joins.
 
-From the checked-out core root (private authorized local paths only):
+For the original **pre-review** preparation from the checked-out core root
+(private authorized local paths only):
 
 ```sh
 python -m pip install -r requirements.txt
@@ -130,7 +134,7 @@ python -m unittest tests.test_population_history
 
 The CLI expects the earlier `raw/` and `evidence/bureau-terms.json`
 under the inspection root. It rejects changed pins, unexpected source
-layout or markers and primary diagnostic parity mismatches. It runs
+layout or markers and primary diagnostic parity mismatches. Before review, it ran
 the shared exact replay/mapping/inventory selector, deterministic
 gzip CSV and zstd Parquet round-trip checks, then the unchanged rights,
 plan, staging and public-profile denials. It writes a new private
@@ -140,13 +144,18 @@ includes private raw source and terms copies for replay. A separate
 review packet can contain the derived staging artifacts, metadata and
 precise digests, excluding source bytes.
 
+After A/B admission the pre-review builder intentionally stops on the
+changed review state; do not regenerate, repin or replace the exact reviewed
+packet. Use the existing production staging verifier on the unchanged private
+bundle (see the exact review document).
+
 Current public projection deliberately rejects internal methodology
 breaks. A future explicit historical public profile must preserve the
 breaks/markers in the manifest, chart, accessible table and downloads,
 ensure no unsupported comparisons and require separate exact quality
 and display-language review. Do not remove the breaks or reuse v1
 review entries to fit the original profile. The full source-specific
-rights and staging-plan decisions remain pending for this exact candidate;
-the public-release and translation decisions are distinct, later gates.
+rights and staging-plan decisions are now recorded separately for this exact
+candidate only; the public-release and translation decisions remain pending.
 Issue #16 remains open for historical coverage and subsequent approved
 release. No website or refresh/navigation changes in this increment.

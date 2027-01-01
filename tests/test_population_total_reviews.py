@@ -46,9 +46,9 @@ class ExactPopulationReviewTests(unittest.TestCase):
         self.record = {"dataset_id": KEY[0], "version": KEY[1], "manifest_sha256": MANIFEST_SHA,
                        "semantic_sha256": SEMANTIC_SHA}
 
-    def test_only_exact_four_scopes_and_two_decisions(self):
-        self.assertEqual(set(rights.REVIEWS), {KEY})
-        self.assertEqual(set(m.PLAN_REVIEWS), {KEY})
+    def test_exact_four_scopes_and_two_decisions_remain_unchanged(self):
+        self.assertEqual(set(rights.REVIEWS), {KEY, ("demographics.estimates.historical", "1")})
+        self.assertEqual(set(m.PLAN_REVIEWS), {KEY, ("demographics.estimates.historical", "1")})
         self.assertEqual(set(rights.REVIEWS[KEY]), set(SCOPE_HASHES))
         for ident, decision in rights.REVIEWS[KEY].items():
             with self.subTest(source=ident):

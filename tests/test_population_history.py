@@ -76,7 +76,7 @@ class HistoricalTableTests(unittest.TestCase):
             h.decode_source(b"%PDF-1.6\nfictional")
         self.assertIs(m.OFFICIAL_ADAPTERS[h.ADAPTER],h.decode_source)
 
-    def test_terms_pin_and_exact_pending_metadata(self):
+    def test_terms_pin_and_changed_metadata_denied(self):
         with self.assertRaisesRegex(ValueError,"Changed Bureau"):
             h.make_plan(b"fictional terms")
         terms=b"synthetic terms stand-in, not evidence or approval"
@@ -98,16 +98,19 @@ class HistoricalTableTests(unittest.TestCase):
         modified=deepcopy(mapping)
         modified["coverage"]["breaks"].pop()
         self.assertNotEqual(scope["coverage"],m.scoped_coverage(modified))
-        with self.assertRaisesRegex(ValueError,"No exact audited"):
+        with self.assertRaisesRegex(ValueError,"differs from audited scope"):
             rights.check_rights(dict(dataset_id=h.DATASET,version="1",sources={h.SOURCE:scope}))
-        with self.assertRaisesRegex(ValueError,"No trusted exact"):
-            m.plan_review(dict(dataset_id=h.DATASET,version="1"),{},entry)
+        with self.assertRaisesRegex(ValueError,"Changed or incomplete staging plan"):
+            m.plan_review(dict(dataset_id=h.DATASET,version="1",manifest_sha256="0"*64,semantic_sha256=s.digest(entry)),{},entry)
         with self.assertRaisesRegex(ValueError,"internal methodology"):
             publication.profile(entry,dict(version="1",previous_sha256=None,overlaps={},coverage=inventory))
 
-    def test_no_v1_review_reuse_or_release_profile_bypass(self):
-        self.assertNotIn((h.DATASET,"1"),rights.REVIEWS)
-        self.assertNotIn((h.DATASET,"1"),m.PLAN_REVIEWS)
+    def test_distinct_review_keys_and_no_release_profile_bypass(self):
+        self.assertIn((h.DATASET,"1"),rights.REVIEWS)
+        self.assertIn((h.DATASET,"1"),m.PLAN_REVIEWS)
+        self.assertEqual(set(rights.REVIEWS[(h.DATASET,"1")]), {h.SOURCE})
+        self.assertNotIn((h.DATASET,"1"),publication.QUALITY_REVIEWS)
+        self.assertFalse(any(k[:2]==(h.DATASET,"1") for k in s.TRANSLATION_REVIEWS))
         self.assertIn((h.p.DATASET,"1"),rights.REVIEWS)
         self.assertIn((h.p.DATASET,"1"),m.PLAN_REVIEWS)
 
