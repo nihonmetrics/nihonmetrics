@@ -38,3 +38,11 @@ registry and calculation engine (seven declarative operators, exact source
 replay and comparison evidence). #22 applies a domain pack only when a real
 reviewed comparison profile permits the operation; #23 consumes the exact
 verified result/source versions. No official derived facts approved here.
+
+
+[#16 corrected historical stage](POPULATION-HISTORY-JA-CORRECTION-REVIEW.md):
+25 October 1 national total rows (2000–2024, April 2025 historical
+vintage), distinct from the original immutable 2021–2024 public release.
+The explicit private candidate is ready for exact separate C/D review;
+no new public release or updated chart. Earlier/later years remain
+separate source/coverage/change-of-definition review work.

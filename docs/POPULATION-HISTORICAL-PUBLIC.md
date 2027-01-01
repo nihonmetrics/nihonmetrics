@@ -10,7 +10,12 @@ upgraded. This is not permission to publish or replace the immutable
 **Review hold:** the initial historical candidate has an authoritative JA
 geography wording error; do not request C/D on it. See the separate
 [private correction draft and exact review requirements](POPULATION-HISTORY-JA-CORRECTION.md).
-This profile remains unchanged and rejects the corrected identity.
+The obsolete semantic definition and exact initial candidate are now
+explicitly denied by public verification (private inspection remains
+available). The [corrected staging review and private candidate](POPULATION-HISTORY-JA-CORRECTION-REVIEW.md)
+extend this same facts schema by one explicit exact corrected-identity
+binding. Neither identity inherits any C/D decision; only the corrected
+candidate is eligible for future review.
 
 ## Source scope and scientific semantics
 
@@ -51,13 +56,13 @@ With the reviewed bundle and pinned dependencies:
 
 ```sh
 python -m nihonmetrics.historical_publication prepare /private/staging \
-  demographics.estimates.historical 1 \
-  https://github.com/nihonmetrics/demographics/releases/download/population-history-v1/ \
+  demographics.estimates.historical.jacorrected 1 \
+  https://github.com/nihonmetrics/demographics/releases/download/population-history-ja-corrected-v1/ \
   /private/candidate
 python -m nihonmetrics.historical_publication inspect-private /private/candidate \
-  demographics.estimates.historical 1
+  demographics.estimates.historical.jacorrected 1
 python -m nihonmetrics.historical_publication verify /private/candidate \
-  demographics.estimates.historical 1
+  demographics.estimates.historical.jacorrected 1
 ```
 
 The first command reruns the existing full source replay and current

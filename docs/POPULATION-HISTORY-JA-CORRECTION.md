@@ -1,6 +1,6 @@
 # #16 — historical geography localization correction (private draft)
 
-**Decision:** defer public admission of the old 2000–2024 candidate. Its
+**Original draft decision (PR #36):** defer public admission of the old 2000–2024 candidate. Its
 authoritative Japanese geography definition incorrectly includes the Chinese
 term 原字段. Correct only that wording:
 
@@ -81,3 +81,14 @@ may a new C (public quality) and D (six EN, six JA exact targets tied to
 new semantic identity) decision be requested. ZH/KO remain draft.
 No source facts, raw bytes or real approval records in this change.
 #16 remains open.
+
+
+## Follow-up — corrected staging admitted, publication still denied
+
+The [exact new A/B receipt and corrected-profile checkpoint](POPULATION-HISTORY-JA-CORRECTION-REVIEW.md)
+record the actual new staging-only decision. Do not rerun the private
+pre-review builder on the approved state; it deliberately stops when
+new review records exist. The unchanged corrected bundle now passes
+the production staging validator. The new historical binding prepares
+a private candidate, and public verification still requires new exact
+C/D decisions. The old candidate remains explicitly on review hold.

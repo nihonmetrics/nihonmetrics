@@ -21,11 +21,12 @@ from .rights import fields, nonblank, require
 from .population_totals import adapters as population_total_adapters
 from .population_total_reviews import PLAN_REVIEWS as TOTAL_PLAN_REVIEWS
 from .population_history_reviews import PLAN_REVIEWS as HISTORY_PLAN_REVIEWS
+from .population_history_correction_reviews import PLAN_REVIEWS as CORRECTED_HISTORY_PLAN_REVIEWS
 from .population_history import ADAPTER as HISTORY_ADAPTER, decode_source as history_adapter
 
 from .population_history_localization import ADAPTER as HISTORY_JA_ADAPTER, decode_source as history_ja_adapter
 
-PLAN_REVIEWS = TOTAL_PLAN_REVIEWS | HISTORY_PLAN_REVIEWS
+PLAN_REVIEWS = TOTAL_PLAN_REVIEWS | HISTORY_PLAN_REVIEWS | CORRECTED_HISTORY_PLAN_REVIEWS
 
 CONTRACT = "2.0.0"
 DEPENDENCIES = {"release": CONTRACT, "semantic": s.MULTISOURCE_VERSION,
