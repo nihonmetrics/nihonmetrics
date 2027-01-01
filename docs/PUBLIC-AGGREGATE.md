@@ -11,7 +11,9 @@ overlaps, no joins, no non-observed values, and precise integer values safe
 for a JavaScript consumer. Zero remains an observation. Other profiles,
 incremental versions and historical cohorts require explicit extensions,
 independent evidence and review (see #16). In particular, the historical
-inventory is not implied by the first narrow release.
+inventory is not implied by the first narrow release. The separate,
+explicit [historical admission profile](POPULATION-HISTORICAL-PUBLIC.md)
+does not dispatch through or alter this original profile.
 
 ## Prepare privately
 

@@ -133,24 +133,28 @@ def checked_facts(rows, entry, stage):
         seen.add(row["observation_id"])
 
 
-def encode(rows, path):
+def _encode(rows, path, columns, schema):
     if path == "facts.json":
         return f.json_bytes(rows)
     out = io.BytesIO()
     if path == "facts.csv.gz":
         data = io.StringIO(newline="")
-        writer = csv.DictWriter(data, fieldnames=COLUMNS, lineterminator="\n")
+        writer = csv.DictWriter(data, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
         with gzip.GzipFile(filename="", mode="wb", fileobj=out, mtime=0, compresslevel=9) as gz:
             gz.write(data.getvalue().encode("utf-8"))
     elif path == "facts.parquet":
-        pq.write_table(pa.Table.from_pylist(rows, schema=SCHEMA), out, compression="zstd",
+        pq.write_table(pa.Table.from_pylist(rows, schema=schema), out, compression="zstd",
                        compression_level=3, use_dictionary=False, version="2.6",
                        write_statistics=True, row_group_size=10000)
     else:
         raise ValueError("Unsupported public artifact")
     return out.getvalue()
+
+
+def encode(rows, path):
+    return _encode(rows, path, COLUMNS, SCHEMA)
 
 
 def make_assets(rows):
@@ -210,13 +214,13 @@ def prepare(root, dataset, version, base_uri):
     return record, {"manifest.json": blob, **blobs}
 
 
-def quality(record, manifest):
+def quality(record, manifest, *, contract=CONTRACT):
     key = record["dataset_id"],record["version"]
     review = QUALITY_REVIEWS.get(key)
     require(type(review) is dict, "No trusted separate public release quality review")
     fields(review, {"contract","status","manifest_sha256","semantic_sha256","staging_manifest_sha256",
                     "reviewer","evidence_url","reviewed","expires","rationale"})
-    require(review["contract"] == CONTRACT and review["status"] == "approved"
+    require(review["contract"] == contract and review["status"] == "approved"
             and review["manifest_sha256"] == record["manifest_sha256"]
             and all(review[k] == manifest[k] for k in ("semantic_sha256","staging_manifest_sha256"))
             and all(nonblank(review[k]) for k in ("reviewer","evidence_url","rationale")),
