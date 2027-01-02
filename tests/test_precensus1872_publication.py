@@ -14,6 +14,7 @@ import pyarrow.parquet as pq
 from nihonmetrics import precensus1872_publication as ap, federation as f, historical_publication as hp
 from nihonmetrics import multisource as m, population_precensus_original as a, population_precensus_reviews as r
 from nihonmetrics import publication as p, rights, semantic as s
+from nihonmetrics import population_precensus_public_reviews as cd
 from tests.multisource_fixture import write_bundle
 from tests.test_population_precensus_original import sheet, blob, NOTE_SHA, render
 
@@ -31,8 +32,8 @@ class PrecensusReviewTests(TestCase):
         self.assertEqual(m.PLAN_REVIEWS[KEY]["semantic_sha256"], r.SEMANTIC_SHA)
         self.assertEqual((r.REVIEWED, r.EXPIRES), ("2027-01-02", "2027-03-31"))
         self.assertIn("C13:C37 and C54:C76", r.RIGHTS_SCOPE["transformation"])
-        self.assertNotIn(KEY, p.QUALITY_REVIEWS)
-        self.assertFalse(any(key[:2] == KEY for key in s.TRANSLATION_REVIEWS))
+        self.assertEqual(p.QUALITY_REVIEWS[KEY],cd.QUALITY_REVIEWS[KEY])
+        self.assertEqual({k:v for k,v in s.TRANSLATION_REVIEWS.items() if k[:2] == KEY},cd.TRANSLATION_REVIEWS)
         self.assertEqual(s.JOIN_REVIEWS, {})
         self.assertNotIn(("demographics.estimates.archive1972", "1"), m.PLAN_REVIEWS)
         self.assertNotIn(("demographics.estimates.archive1972", "1"), p.QUALITY_REVIEWS)

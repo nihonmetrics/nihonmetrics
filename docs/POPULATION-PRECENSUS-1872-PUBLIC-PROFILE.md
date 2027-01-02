@@ -1,6 +1,18 @@
 # #16/#33 — Separate pre-census 1872–1919 profile
 
-**A/B staging only; C and EN/JA D pending. No public release or site change.**
+**A/B staging and exact C/EN/JA D owner decision recorded. Public release remains a separate protected domain step.**
+
+[Assistant-transcribed C/D receipt](https://github.com/nihonmetrics/nihonmetrics/issues/16#issuecomment-8301418903):
+2027-01-02T07:03:13.481527Z, selected “Reviewed and approve C, EN and JA” for the
+exact immutable candidate. Not independent expert, translator, or peer review.
+No new scope, ZH/KO approval or automatic comparability. C manifest
+`4e3eedbe572e79a36562380f56df69922ef11034a5e09a2a2f75fe0ae5fe6d30`,
+C target `77cd631e36ea1c2bdbb298d3f25fdafc331c79d1ff52d42affe04395324209c1`,
+D target inventory `62d1ac58540c5250bc01a0ab207f8233903c8c67e05d6e6926b4e82853ac7279`.
+Each of the twelve EN/JA digests binds a distinct object/language in core.
+The original candidate and A/B records are unchanged; the original
+semantic drafts remain immutable and verified display is a separate projection.
+Expiry policy no later than A/B (2027-03-31 UTC).
 
 ## Actual A/B scope
 
@@ -27,8 +39,8 @@ Exact original stage pins (SHA-256):
 
 `public-precensus1872-aggregate-1.0.0` only accepts
 `demographics.estimates.precensus1872` v1. Proposed immutable release
-location is `population-precensus-1872-v1` in demographics (not created or
-published here). This is *Japanese nationals in historical Japan proper*,
+location is `population-precensus-1872-v1` in demographics (published only
+by the separate protected domain workflow, not this core PR). This is *Japanese nationals in historical Japan proper*,
 all ages, both sexes, annual point references, not current national
 all-person totals. Historical source-only geography
 `JP-PROPER-PRECENSUS` has no verified row-specific territorial crosswalk.
@@ -83,10 +95,10 @@ are repinned. No permissive fallback for unsupported profiles.
 C must attest the exact candidate manifest, scientific meaning, 48 facts
 and checksums against source and unchanged A/B. D requires six precise
 English and six Japanese language payloads from the *same* metadata,
-separate from C. All EN/JA remain draft, ZH/KO remain draft with explicit
-English fallback *only after EN is independently admitted*. The real
+separate from C. EN/JA original draft bytes remain unchanged; exact owner-reviewed projection
+is admitted by the separate trusted D inventory. ZH/KO remain draft
+with explicit English fallback. The real
 verify command must fail before reading fact assets when C/D is absent,
-expired or mismatched. No publication until both actual review
-inventories, production replay/verification and protected domain CI
-satisfy all gates. No automatic translation approval or comparison
+expired or mismatched. No domain publication until actual review inventories, production
+replay/verification and protected domain CI satisfy all gates. No automatic translation approval or comparison
 permission. This PR supplies code and synthetic tests only.
