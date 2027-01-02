@@ -163,7 +163,7 @@ def decode(blob, fmt):
         require(tuple(r.fieldnames or ()) == COLUMNS, "Checkpoint CSV column drift")
         return [{k: int(v) if k in NUMERIC else v for k,v in row.items()} for row in r]
     require(fmt == "parquet", "Unsupported checkpoint format")
-    table = pq.read_table(io.BytesIO(blob))
+    table = pq.ParquetFile(io.BytesIO(blob)).read(use_threads=False)
     require(table.schema == SCHEMA, "Checkpoint Parquet schema drift")
     return table.to_pylist()
 
