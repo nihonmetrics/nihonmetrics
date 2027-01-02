@@ -1,7 +1,8 @@
 # #16 / #33 — Original-byte pre-census Yearbook 2-1A candidate
 
-**Private official candidate, not admitted.** No A/B review recorded, no
-C/D review or public profile, no publication, no site or prior cohort change.
+**Initial checkpoint (before A/B).** The exact original-byte candidate has since
+received a staging-only A/B decision; see the [separate public-candidate profile](POPULATION-PRECENSUS-1872-PUBLIC-PROFILE.md). C/D and public release are still pending.
+The descriptions and digests below document the original draft checkpoint.
 The previous [rendered-evidence checkpoint](POPULATION-PRECENSUS-1872-FEASIBILITY.md)
 remains immutable. The exact original XLSX is now available via an ordinary
 public download verified by Rose and a private authorized transfer.
@@ -87,18 +88,19 @@ python -m nihonmetrics.population_precensus_original \
   /private/new-output-directory
 ```
 
-Actual original-byte adapter registered only as candidate decoder; no rights
-or plan inventory additions. Replays 48 records into deterministic gzip CSV
-and Zstd Parquet; verifies exact decoded rows and original source locators,
-and requires denial by actual rights, plan, staging and generic/historical
-public profiles. The canonical manifest declares publication disabled.
+At the initial checkpoint the adapter was registered as a candidate decoder only.
+Replays 48 records into deterministic gzip CSV and Zstd Parquet; verifies exact
+decoded rows and original source locators. The builder now records actual
+current gate results (the exact original-byte A/B may pass); generic and
+historical public profiles still reject it. The prior ZIP and its original audit
+are retained unchanged; only the live audit result changes with review state. The canonical manifest declares publication disabled.
 Private review ZIP omits original workbook, held separately with exact
 source pin; it includes scoped evidence, receipt, semantic/manifest/mapping,
 compressed candidate and QA. Restore original at manifest snapshot path
 only in the private bundle directory for a future reviewed replay. This
 step commits only code, documentation, synthetic tests and metadata pins.
-A/B decision still pending; no C/D or public release, and no changes to
-other cohorts. #16/#33 remain open.
+Initial A/B decision was pending at this checkpoint. See the separate current
+profile for actual A/B and pending C/D. #16/#33 remain open.
 
 Private candidate hashes (all SHA-256):
 
