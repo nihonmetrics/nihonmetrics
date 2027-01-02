@@ -26,7 +26,8 @@ LANGUAGES = ("en", "ja")
 from .population_public_reviews import QUALITY_REVIEWS as ORIGINAL_QUALITY_REVIEWS
 from .population_history_public_reviews import QUALITY_REVIEWS as HISTORICAL_QUALITY_REVIEWS
 from .population_censusbase2025_public_reviews import QUALITY_REVIEWS as CENSUSBASE_QUALITY_REVIEWS
-QUALITY_REVIEWS = {**ORIGINAL_QUALITY_REVIEWS, **HISTORICAL_QUALITY_REVIEWS, **CENSUSBASE_QUALITY_REVIEWS}
+from .population_precensus_public_reviews import QUALITY_REVIEWS as PRECENSUS_QUALITY_REVIEWS
+QUALITY_REVIEWS = {**ORIGINAL_QUALITY_REVIEWS, **HISTORICAL_QUALITY_REVIEWS, **CENSUSBASE_QUALITY_REVIEWS, **PRECENSUS_QUALITY_REVIEWS}
 FORMATS = {"facts.json": ("json", "none"), "facts.csv.gz": ("csv", "gzip"),
            "facts.parquet": ("parquet", "zstd")}
 COLUMNS = ("dataset_id", "data_version", "indicator_id", "period_id", "reference_date",
