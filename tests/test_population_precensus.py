@@ -132,11 +132,12 @@ class TestPrecensus(unittest.TestCase):
         self.assertEqual([b["year"] for b in meta["coverage"]["breaks"]], [1872,1873,1899])
         self.assertEqual(set(meta["language_drafts"]), {"en","ja","zh","ko"})
         self.assertTrue(all(v["state"] == "needs_review" for v in meta["language_drafts"].values()))
-        self.assertEqual(audit["admission_denials"]["rights"], "No exact audited source inventory")
+        self.assertEqual(audit["admission_denials"]["rights"], "Missing or unexpected fields")
         with self.assertRaises(ValueError):
             m.check_registry(meta)
-        self.assertNotIn((p.DATASET,"1"), rights.REVIEWS)
-        self.assertNotIn((p.DATASET,"1"), m.PLAN_REVIEWS)
+        # Exact original-file A/B cannot make an observation-only checkpoint admissible.
+        self.assertIn((p.DATASET,"1"), rights.REVIEWS)
+        self.assertIn((p.DATASET,"1"), m.PLAN_REVIEWS)
         self.assertNotIn(p.extract, m.OFFICIAL_ADAPTERS.values())
         self.assertNotIn("manifest.json", artifacts)
         self.assertNotIn("registry.json", artifacts)

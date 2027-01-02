@@ -1,5 +1,7 @@
 # #16 / #33 — Pre-census population, Yearbook 2-1A, 1872–1919
 
+**Historical checkpoint:** the original XLSX was subsequently obtained and its exact, separate staging-only A/B approved. This rendered observation remains diagnostic only, not a release or rights-reviewed original payload. See [original-byte staging](POPULATION-PRECENSUS-1872-STAGING.md) and [current profile](POPULATION-PRECENSUS-1872-PUBLIC-PROFILE.md).
+
 **Private rendered-evidence checkpoint only; original-file acquisition hold.**
 No A/B, C/D, rights admission, canonical release, public data or site changes.
 Distinct proposed identity `demographics.estimates.precensus1872` v1 and

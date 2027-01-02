@@ -240,10 +240,9 @@ def build(capture_blob, terms_blob):
             denials[label] = str(e)
         else:
             raise ValueError("Unexpected admission: " + label)
-    require(not any(k == DATASET for k, _ in rights.REVIEWS)
-            and not any(k == DATASET for k, _ in m.PLAN_REVIEWS)
-            and denials["rights"] == "No exact audited source inventory",
-            "Unexpected review inventory")
+    # The rendered checkpoint is not a release and cannot inherit an original-byte review.
+    require(denials["rights"] in ("No exact audited source inventory", "Missing or unexpected fields"),
+            "Unexpected rendered checkpoint rights result")
     audit = dict(contract=CHECKPOINT, classification="private_checkpoint_not_release",
         dataset_id=DATASET, records=len(rows), rendered_rows=len(capture["observed_rows"]),
         adjacent_sex_parity_rows=len(capture["observed_rows"]), diagnostic_contributions=0,

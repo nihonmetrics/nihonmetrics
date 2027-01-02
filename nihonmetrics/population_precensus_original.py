@@ -269,7 +269,7 @@ def build(original,terms,receipt,rendered):
     registry=dict(contract=m.CONTRACT,semantic=semantic,releases=[record])
     m.check_registry(registry)
     blobs["manifest.json"]=manifest_blob
-    denials={}
+    denials,passed={},[]
     for name,check in (("rights",lambda:rights.check_rights(manifest["rights"])),
                        ("plan",lambda:m.plan_review(record,manifest,entry)),
                        ("staging",lambda:m.validate_release(registry,DATASET,"1",lambda uri:blobs[uri.removeprefix(BASE)])),
@@ -280,15 +280,19 @@ def build(original,terms,receipt,rendered):
         except ValueError as error:
             denials[name]=str(error)
         else:
-            raise ValueError("Unexpected admission/profile: "+name)
-    require(denials==dict(rights="No exact audited source inventory",plan="No trusted exact staging plan review",
-        staging="No exact audited source inventory",public_profile="Unsupported geography, time or series profile",
-        historical_profile="Unsupported historical identity"),"Unexpected denial; investigate")
-    return registry,blobs,dict(purpose="PRIVATE draft; no admission/publication or comparison approval",records=len(rows),
+            passed.append(name)
+    # Staging is determined by the current production inventories, never by this builder.
+    # The two older public profiles must continue to reject even the reviewed stage.
+    require("public_profile" in denials and "historical_profile" in denials,
+            "Unexpected generic or historical public admission")
+    require("staging" not in passed or {"rights","plan"} <= set(passed),
+            "Unexpected partial staging admission")
+    return registry,blobs,dict(purpose="PRIVATE original-byte replay; no publication or comparison approval",records=len(rows),
         manifest_sha256=record["manifest_sha256"],semantic_sha256=s.digest(entry),rights_scope_sha256=s.digest(scope),
         mapping_sha256=s.digest(mapping),receipt=f.parse(receipt),receipt_sha256=RECEIPT_SHA,terms_sha256=TERMS_SHA,
         rendered_sha256=RENDERED_SHA,source_qa=qa,corroboration=diag,methodology_breaks=breaks(),
-        sex_parity_exact=49,gate_denials=denials,proposed_artifacts=artifacts)
+        sex_parity_exact=49,gate_denials=denials,gate_passes=passed,
+        staging_admitted="staging" in passed,proposed_artifacts=artifacts)
 
 
 def main():
@@ -307,7 +311,8 @@ def main():
         (dest/name).write_bytes(blob)
     (out/"registry.json").write_bytes(f.json_bytes(reg))
     (out/"review.json").write_bytes(f.json_bytes(qa))
-    print("PRIVATE: 48 original-byte replayed rows; 49 exact sex and rendering matches; admission and publication denied.")
+    print("PRIVATE: 48 original-byte replayed rows; 49 exact sex and rendering matches; "
+          f"staging admitted={qa['staging_admitted']}; publication not approved.")
 
 
 if __name__=="__main__":

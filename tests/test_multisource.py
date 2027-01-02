@@ -299,8 +299,8 @@ class MultiSourceTests(unittest.TestCase):
         self.assertEqual(reads,[record["base_uri"]+"manifest.json"])
 
     def test_no_unscoped_production_approvals(self):
-        self.assertEqual(set(rights.REVIEWS),{("demographics.estimates.total","1"),("demographics.estimates.historical","1"), ("demographics.estimates.historical.jacorrected", "1"), ("demographics.estimates.archive1920", "1"), ("demographics.estimates.censusbase2025", "1")})
-        self.assertEqual(set(m.PLAN_REVIEWS),{("demographics.estimates.total","1"),("demographics.estimates.historical","1"), ("demographics.estimates.historical.jacorrected", "1"), ("demographics.estimates.archive1920", "1"), ("demographics.estimates.censusbase2025", "1")})
+        self.assertEqual(set(rights.REVIEWS),{("demographics.estimates.total","1"),("demographics.estimates.historical","1"), ("demographics.estimates.historical.jacorrected", "1"), ("demographics.estimates.archive1920", "1"), ("demographics.estimates.censusbase2025", "1"), ("demographics.estimates.precensus1872", "1")})
+        self.assertEqual(set(m.PLAN_REVIEWS),{("demographics.estimates.total","1"),("demographics.estimates.historical","1"), ("demographics.estimates.historical.jacorrected", "1"), ("demographics.estimates.archive1920", "1"), ("demographics.estimates.censusbase2025", "1"), ("demographics.estimates.precensus1872", "1")})
         self.assertNotIn(m.SYNTHETIC_ADAPTER,m.OFFICIAL_ADAPTERS)
         # Official-shaped candidate is not grandfathered by the legacy rights gate.
         candidate=deepcopy(self.manifest["rights"])
