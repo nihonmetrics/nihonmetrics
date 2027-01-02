@@ -36,7 +36,7 @@ class EarlyArchiveReviewTests(TestCase):
         self.assertFalse(any(key[:2] == KEY for key in s.TRANSLATION_REVIEWS))
         self.assertEqual(s.JOIN_REVIEWS, {})
         self.assertNotIn(("demographics.estimates.archive1972", "1"), m.PLAN_REVIEWS)
-        self.assertNotIn(("demographics.estimates.censusbase2025", "1"), p.QUALITY_REVIEWS)
+        self.assertNotIn(("demographics.estimates.archive1972", "1"), p.QUALITY_REVIEWS)
         for key in ("snapshot_sha256", "terms_sha256", "coverage", "citation", "transformation"):
             changed = deepcopy(r.RIGHTS_SCOPE)
             changed[key] = "changed"
