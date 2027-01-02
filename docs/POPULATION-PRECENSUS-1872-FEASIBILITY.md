@@ -140,3 +140,10 @@ semantic, normalization, comparison and publication gate registries unchanged.
    1872–1919 candidate as released.
 
 Every previous cohort, review and public edition is unchanged.
+
+## Subsequent acquisition (2027-01-02 JST)
+
+The earlier rendered checkpoint remains unchanged. See the distinct
+[original-byte private staging candidate](POPULATION-PRECENSUS-1872-STAGING.md)
+for the verified original XLSX, exact scoped evidence and pending A/B review.
+No public release or approval is implied.
