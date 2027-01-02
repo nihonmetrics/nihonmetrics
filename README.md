@@ -66,3 +66,10 @@ with exact immutable bound sources, rational arithmetic, and unchanged #11
 review requirements. Run `python -m nihonmetrics.metrics validate fixtures/metrics/registry.json`
 and `python -m tests.metrics_fixture` for the synthetic-only reference. No
 official derived comparisons or publication are enabled.
+
+## Publication watch (#30)
+
+[ADR 030](docs/PUBLICATION-CALENDAR.md) describes the read-only calendar;
+[ADR 030-B](docs/PUBLICATION-TRANSPORT.md) adds local atomic watch state,
+a notification outbox and real synthetic loopback HTTP tests. Default
+dry-run; official origin transport and scheduling remain disabled.
