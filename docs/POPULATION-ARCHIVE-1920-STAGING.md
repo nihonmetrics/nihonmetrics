@@ -139,3 +139,12 @@ candidate and competent review; existing public profiles intentionally deny
 this dataset identity/geography. Any later public profile must explicitly
 handle these dates, partitions, and no unsupported comparisons, preserving
 all originals and immutable prior editions. Neither #16 nor #33 is closed.
+
+## Subsequent exact A/B staging decision
+
+The pre-approval instructions and denial evidence above describe the original
+immutable draft. After the scoped owner A/B receipt on 2027-01-02, do not
+rerun the draft CLI expecting those denials or overwrite its reviewed bytes.
+See [dedicated archive public profile](POPULATION-ARCHIVE-1920-PUBLIC-PROFILE.md)
+for the exact approved stage replay and separate private C/D candidate.
+Publication remains disabled until independent C/D review and release gates.
