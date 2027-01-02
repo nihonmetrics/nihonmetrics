@@ -46,3 +46,9 @@ vintage), distinct from the original immutable 2021–2024 public release.
 The explicit private candidate is ready for exact separate C/D review;
 no new public release or updated chart. Earlier/later years remain
 separate source/coverage/change-of-definition review work.
+
+[#30](PUBLICATION-CALENDAR.md) adds the v1 read-only population publication
+calendar and metadata-change pilot: separate product identities, pinned
+source metadata/terms projections, immutable release bindings, JST
+planning, cache/backoff and fail-closed review candidates. No scheduled
+acquisition, refresh or publication yet; #30 remains open.
