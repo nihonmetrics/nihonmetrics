@@ -128,3 +128,13 @@ population estimates for Japan proper, different date concepts (including
 Analyze these as a separate edition later, not as the modern all-person
 October 1 totals, and treat the table's 1920 overlap independently. No
 acquisition, normalization or candidate for those years in this increment.
+
+## Subsequent exact A/B decision
+
+The pre-approval denials above are the original immutable draft audit.
+After the exact 2027-01-02 owner A/B decision, replay the retained approved
+stage via the production validator rather than replacing its reviewed bytes
+or recreating the pre-approval audit. See the
+[dedicated 2025 public profile](POPULATION-CENSUSBASE-2025-PUBLIC-PROFILE.md)
+for the exact private QA candidate, separate C/D gates and the
+notice-only monthly revision metadata. Publication remains denied.

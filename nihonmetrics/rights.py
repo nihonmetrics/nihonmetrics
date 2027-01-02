@@ -8,9 +8,10 @@ from .population_total_reviews import RIGHTS_REVIEWS as TOTAL_REVIEWS
 from .population_history_reviews import RIGHTS_REVIEWS as HISTORY_REVIEWS
 from .population_history_correction_reviews import RIGHTS_REVIEWS as CORRECTED_HISTORY_REVIEWS
 from .population_archive1920_reviews import RIGHTS_REVIEWS as EARLY_ARCHIVE_RIGHTS_REVIEWS
+from .population_censusbase2025_reviews import RIGHTS_REVIEWS as CENSUSBASE_2025_RIGHTS_REVIEWS
 
 # Distinct dataset IDs; one reviewed cohort never inherits another's decision.
-REVIEWS = TOTAL_REVIEWS | HISTORY_REVIEWS | CORRECTED_HISTORY_REVIEWS | EARLY_ARCHIVE_RIGHTS_REVIEWS
+REVIEWS = TOTAL_REVIEWS | HISTORY_REVIEWS | CORRECTED_HISTORY_REVIEWS | EARLY_ARCHIVE_RIGHTS_REVIEWS | CENSUSBASE_2025_RIGHTS_REVIEWS
 SCOPE = {
     "publisher", "table_id", "source_url", "revision", "released", "retrieved",
     "snapshot_sha256", "coverage", "gaps", "terms_url", "terms_revision",

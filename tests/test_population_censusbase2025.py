@@ -147,10 +147,10 @@ class CensusBase2025Tests(TestCase):
                 a.decode_source(blob+b"wrong")
             with self.assertRaisesRegex(ValueError,"Changed"):
                 a.make_plan(terms,b"wrong")
-            with self.assertRaisesRegex(ValueError,"No exact audited"):
+            with self.assertRaisesRegex(ValueError,"differs from audited scope"):
                 rights.check_rights(dict(dataset_id=a.DATASET,version="1",sources={a.SOURCE:scope}))
-            with self.assertRaisesRegex(ValueError,"No trusted exact"):
-                m.plan_review(dict(dataset_id=a.DATASET,version="1"),{},entry)
+            with self.assertRaisesRegex(ValueError,"Changed or incomplete staging plan review"):
+                m.plan_review(dict(dataset_id=a.DATASET,version="1",manifest_sha256="0"*64,semantic_sha256=s.digest(entry)),{},entry)
             with self.assertRaisesRegex(ValueError,"requires its own public profile"):
                 publication.profile(entry,dict(coverage=coverage,version="1",previous_sha256=None,overlaps={}))
             with self.assertRaisesRegex(ValueError,"Unsupported historical identity"):
