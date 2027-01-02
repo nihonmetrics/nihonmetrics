@@ -158,7 +158,8 @@ class PopulationTotalAdapterTests(unittest.TestCase):
         self.assertEqual({(ds,v,lang) for ds,v,_,lang in s.TRANSLATION_REVIEWS if ds == p.DATASET},
                          {(p.DATASET,"1","en"),(p.DATASET,"1","ja")})
         self.assertEqual(set(m.OFFICIAL_ADAPTERS),{e.adapter for e in p.EDITIONS} | {"bureau-pop-history-2024np-table2-v1",
-            "bureau-pop-history-2024np-table2-v1-ja-corrected","estat-pop-archive-1972-1999-v1","estat-pop-archive-1920-1971-v1"})
+            "bureau-pop-history-2024np-table2-v1-ja-corrected","estat-pop-archive-1972-1999-v1","estat-pop-archive-1920-1971-v1",
+            "estat-pop-2025-census-base-table1-v1"})
         with self.assertRaisesRegex(ValueError,"No exact audited"):
             rights.check_rights({"dataset_id":p.DATASET,"version":"1","sources":{"fake":{}}})
         with self.assertRaisesRegex(ValueError,"Changed or incomplete staging plan"):

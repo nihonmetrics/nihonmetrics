@@ -79,6 +79,9 @@ def verified_display(entry):
 
 
 def profile(entry, stage):
+    # The distinct Census-base benchmark must retain its own edition/precision boundary.
+    from .population_censusbase2025 import DATASET as CENSUSBASE_2025
+    require(entry["dataset_id"] != CENSUSBASE_2025, "2025 Census-base requires its own public profile")
     require(entry["classification"] == "official_candidate" and stage["version"] == "1"
             and stage["previous_sha256"] is None and stage["overlaps"] == {},
             "Unsupported initial official release profile")
