@@ -40,8 +40,8 @@ class ExactHistoricalReviews(unittest.TestCase):
                            manifest_sha256=MANIFEST_SHA, semantic_sha256=SEMANTIC_SHA)
 
     def test_distinct_exact_named_review_records(self):
-        self.assertEqual(set(rights.REVIEWS), {KEY, V1, ("demographics.estimates.historical.jacorrected", "1")})
-        self.assertEqual(set(m.PLAN_REVIEWS), {KEY, V1, ("demographics.estimates.historical.jacorrected", "1")})
+        self.assertEqual(set(rights.REVIEWS), {KEY, V1, ("demographics.estimates.historical.jacorrected", "1"), ("demographics.estimates.archive1920", "1")})
+        self.assertEqual(set(m.PLAN_REVIEWS), {KEY, V1, ("demographics.estimates.historical.jacorrected", "1"), ("demographics.estimates.archive1920", "1")})
         self.assertEqual(set(rights.REVIEWS[KEY]), {SOURCE})
         decision = rights.REVIEWS[KEY][SOURCE]
         self.assertEqual(s.digest(decision["scope"]), SCOPE_SHA)

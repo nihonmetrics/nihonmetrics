@@ -158,10 +158,10 @@ class EarlyArchiveTests(TestCase):
                 a.decode_source(blob+b"tampered")
             with self.assertRaisesRegex(ValueError,"Changed"):
                 a.make_plan(terms,b"tampered")
-            with self.assertRaisesRegex(ValueError,"No exact audited"):
+            with self.assertRaisesRegex(ValueError,"scope"):
                 rights.check_rights(dict(dataset_id=a.DATASET,version="1",sources={a.SOURCE:scope}))
-            with self.assertRaisesRegex(ValueError,"No trusted exact"):
-                m.plan_review(dict(dataset_id=a.DATASET,version="1"),{},entry)
+            with self.assertRaisesRegex(ValueError,"Changed or incomplete staging plan review"):
+                m.plan_review(dict(dataset_id=a.DATASET,version="1",manifest_sha256="0"*64,semantic_sha256=s.digest(entry)),{},entry)
             with self.assertRaisesRegex(ValueError,"Unsupported geography"):
                 publication.profile(entry,dict(coverage=coverage,version="1",previous_sha256=None,overlaps={}))
             with self.assertRaisesRegex(ValueError,"Unsupported historical identity"):
