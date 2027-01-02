@@ -30,6 +30,8 @@ from .population_archive1972 import ADAPTER as ARCHIVE_1972_ADAPTER, decode_sour
 
 from .population_archive1920 import ADAPTER as ARCHIVE_1920_ADAPTER, decode_source as archive_1920_adapter
 
+from .population_censusbase2025 import ADAPTER as CENSUSBASE_2025_ADAPTER, decode_source as censusbase_2025_adapter
+
 PLAN_REVIEWS = TOTAL_PLAN_REVIEWS | HISTORY_PLAN_REVIEWS | CORRECTED_HISTORY_PLAN_REVIEWS
 
 CONTRACT = "2.0.0"
@@ -41,7 +43,8 @@ DEPENDENCIES = {"release": CONTRACT, "semantic": s.MULTISOURCE_VERSION,
 OFFICIAL_ADAPTERS = population_total_adapters() | {HISTORY_ADAPTER: history_adapter,
                                                    HISTORY_JA_ADAPTER: history_ja_adapter,
                                                    ARCHIVE_1972_ADAPTER: archive_1972_adapter,
-                                                   ARCHIVE_1920_ADAPTER: archive_1920_adapter}
+                                                   ARCHIVE_1920_ADAPTER: archive_1920_adapter,
+                                                   CENSUSBASE_2025_ADAPTER: censusbase_2025_adapter}
 SYNTHETIC_ADAPTER = "fictional-json-v1"
 CLASSIFICATIONS = {"synthetic": "synthetic_multisource_staging",
                    "official_candidate": "official_candidate_staging"}
