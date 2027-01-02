@@ -106,3 +106,17 @@ domain PR, immutable release creation, download/readback checks and separate
 publisher integration require their own verified steps. Prior two published
 releases, 1920–1971 C/D-held private candidate and 1972–1999 A/B-held
 candidate are not changed. #16 and #33 remain open.
+
+## Scoped owner C/D receipt — 2027-01-02
+
+The owner selected “Reviewed and approve C, EN and JA” at
+2027-01-02T02:44:42.974140Z for the exact previously delivered candidate.
+[Assistant-transcribed receipt](https://github.com/nihonmetrics/nihonmetrics/issues/16#issuecomment-8297161293).
+This records the actual owner confirmation, not independent expert, peer,
+or credentialed translation review. The approved C manifest digest is
+`09fbcc2b910d956f4b6a86561017453dbdb510aad2ab9f401a8308181e1ac055`.
+Twelve exact D payloads are separately bound in the trusted review inventory;
+ZH and KO remain unreviewed. No changes to A/B, candidate bytes, comparison
+policy, or other cohorts. C administrative validity ends no later than A/B
+(2027-03-31 UTC). Protected domain publication is independently gated;
+this receipt alone does not establish an actual public release.

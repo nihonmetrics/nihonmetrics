@@ -3,6 +3,7 @@ from datetime import date
 from unittest import TestCase
 from unittest.mock import patch
 from nihonmetrics import population_history_public_reviews as r, publication as p
+from nihonmetrics import population_censusbase2025_public_reviews as censusbase
 from nihonmetrics import population_public_reviews as original, semantic as s
 from nihonmetrics import historical_publication as hp, population_history as h
 
@@ -11,8 +12,8 @@ class ExactHistoricalPublicReviews(TestCase):
         self.record = dict(dataset_id=r.DATASET, version=r.VERSION, manifest_sha256=r.MANIFEST_SHA)
         self.manifest = dict(semantic_sha256=r.SEMANTIC_SHA, staging_manifest_sha256=r.STAGE_SHA)
 
-    def test_only_exact_two_quality_scopes_and_dates(self):
-        self.assertEqual(p.QUALITY_REVIEWS, original.QUALITY_REVIEWS | r.QUALITY_REVIEWS)
+    def test_only_exact_three_quality_scopes_and_dates(self):
+        self.assertEqual(p.QUALITY_REVIEWS, original.QUALITY_REVIEWS | r.QUALITY_REVIEWS | censusbase.QUALITY_REVIEWS)
         self.assertEqual(set(r.QUALITY_REVIEWS), {r.KEY})
         self.assertEqual(r.REVIEWED_AT, "2027-01-01T07:21:37Z")
         with patch.object(s, "date_today", return_value=date(2027,1,1)):
@@ -39,7 +40,7 @@ class ExactHistoricalPublicReviews(TestCase):
                 p.quality(self.record,self.manifest,contract=hp.CONTRACT)
 
     def test_exact_twelve_separate_language_keys(self):
-        self.assertEqual(s.TRANSLATION_REVIEWS, original.TRANSLATION_REVIEWS | r.TRANSLATION_REVIEWS)
+        self.assertEqual(s.TRANSLATION_REVIEWS, original.TRANSLATION_REVIEWS | r.TRANSLATION_REVIEWS | censusbase.TRANSLATION_REVIEWS)
         expected = {r.KEY+(r.DATASET+suffix,lang) for suffix in
                     ("",".period",".geography",".value",".state",".count") for lang in ("en","ja")}
         self.assertEqual(set(r.TRANSLATION_REVIEWS),expected)

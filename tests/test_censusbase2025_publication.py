@@ -25,7 +25,7 @@ EVIDENCE = BASE+"INVENTED-review"
 
 
 class CensusBaseReviewTests(TestCase):
-    def test_exact_real_a_b_and_public_hold(self):
+    def test_exact_real_a_b_and_scoped_c_d(self):
         self.assertEqual(s.digest(r.RIGHTS_SCOPE), r.SCOPE_SHA)
         self.assertEqual(rights.REVIEWS[KEY], r.RIGHTS_REVIEWS[KEY])
         self.assertEqual(m.PLAN_REVIEWS[KEY], r.PLAN_REVIEWS[KEY])
@@ -33,8 +33,25 @@ class CensusBaseReviewTests(TestCase):
         self.assertEqual(m.PLAN_REVIEWS[KEY]["semantic_sha256"], r.SEMANTIC_SHA)
         self.assertEqual((r.REVIEWED, r.EXPIRES), ("2027-01-02", "2027-03-31"))
         self.assertIn("J19", r.RIGHTS_SCOPE["transformation"])
-        self.assertNotIn(KEY, p.QUALITY_REVIEWS)
-        self.assertFalse(any(key[:2] == KEY for key in s.TRANSLATION_REVIEWS))
+        from nihonmetrics import population_censusbase2025_public_reviews as cd
+        self.assertEqual(p.QUALITY_REVIEWS[KEY], cd.QUALITY_REVIEWS[KEY])
+        self.assertEqual(cd.QUALITY_REVIEWS[KEY]["manifest_sha256"], cd.MANIFEST_SHA)
+        self.assertEqual(cd.QUALITY_REVIEWS[KEY]["staging_manifest_sha256"], r.STAGE_SHA)
+        self.assertEqual(cd.QUALITY_REVIEWS[KEY]["semantic_sha256"], r.SEMANTIC_SHA)
+        self.assertEqual(cd.QUALITY_REVIEWS[KEY]["reviewer"], r.REVIEWER)
+        self.assertEqual(cd.QUALITY_REVIEWS[KEY]["expires"], r.EXPIRES)
+        self.assertEqual(cd.REVIEWED_AT, "2027-01-02T02:44:42.974140Z")
+        expected = {KEY + (KEY[0]+suffix, lang)
+                    for suffix in ("", ".period", ".geography", ".value", ".state", ".count")
+                    for lang in ("en", "ja")}
+        self.assertEqual(set(cd.TRANSLATION_REVIEWS), expected)
+        self.assertEqual({k:v for k,v in s.TRANSLATION_REVIEWS.items() if k[:2] == KEY},
+                         cd.TRANSLATION_REVIEWS)
+        for review in cd.TRANSLATION_REVIEWS.values():
+            self.assertEqual(review["reviewer"], r.REVIEWER)
+            self.assertEqual(review["reviewed_at"], cd.REVIEWED)
+            self.assertEqual(review["evidence_url"], cd.EVIDENCE)
+            self.assertRegex(review["translation_sha256"], r"^[0-9a-f]{64}$")
         self.assertNotIn(ap.r.KEY, p.QUALITY_REVIEWS)
         self.assertFalse(any(key[:2] == ap.r.KEY for key in s.TRANSLATION_REVIEWS))
         self.assertEqual(s.JOIN_REVIEWS, {})
